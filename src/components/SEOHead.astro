@@ -88,6 +88,10 @@ const articleSchema = type === 'article' ? {
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   
+  <!-- Google AdSense Verification & Ad Library -->
+  <meta name="google-adsense-account" content="ca-pub-2791325015173516" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2791325015173516" crossorigin="anonymous"></script>
+  
   {noindex && <meta name="robots" content="noindex, follow" />}
   {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
   
