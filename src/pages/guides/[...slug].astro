@@ -1,0 +1,35 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', ({ data }) => !data.draft);
+  return guides.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, allGuides: guides },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+  allGuides: CollectionEntry<'guides'>[];
+}
+
+const { entry, allGuides } = Astro.props;
+const { Content, headings } = await entry.render();
+
+// Select related guides from same category or nearest matching topics
+const relatedGuides = allGuides
+  .filter((g) => g.slug !== entry.slug)
+  .sort((a, b) => {
+    // Prioritize same category
+    if (a.data.category === entry.data.category && b.data.category !== entry.data.category) return -1;
+    if (b.data.category === entry.data.category && a.data.category !== entry.data.category) return 1;
+    return b.data.publishedDate.getTime() - a.data.publishedDate.getTime();
+  })
+  .slice(0, 2);
+---
+
+<ArticleLayout entry={entry} headings={headings} relatedGuides={relatedGuides}>
+  <Content />
+</ArticleLayout>

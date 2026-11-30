@@ -1,0 +1,105 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+
+// Sort alphabetically
+const sortedGuides = guides.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const mainPages = [
+  { title: 'Homepage', url: '/', desc: 'Document Knowledge & Learning Centre home.' },
+  { title: 'File Extension Directory (A-Z)', url: '/file-extensions/', desc: 'Comprehensive searchable index of 60+ file extensions.' },
+  { title: 'About iFlexPDF', url: '/about/', desc: 'Our mission, independence, and technical editorial principles.' },
+  { title: 'Editorial Policy', url: '/editorial-policy/', desc: 'Fact-checking standards, source citations, and verification.' },
+  { title: 'Contact Us', url: '/contact/', desc: 'Editorial inquiries, errata reporting, and publisher correspondence.' },
+  { title: 'Privacy Policy', url: '/privacy-policy/', desc: 'Data privacy, log handling, and cookie disclosure.' },
+  { title: 'Terms and Conditions', url: '/terms-and-conditions/', desc: 'Educational terms of use and trademark attributions.' },
+  { title: 'Disclaimer', url: '/disclaimer/', desc: 'Technical troubleshooting liability and public sector notices.' },
+  { title: 'HTML Sitemap', url: '/sitemap/', desc: 'This complete directory of all pages and guides.' },
+];
+
+const categories = [
+  { title: 'PDF Guides & Standards', url: '/pdf-guides/', description: 'ISO 32000 specs, page boxes, linearization, and PDF/X.' },
+  { title: 'File Formats & Data', url: '/file-formats/', description: 'Office XML, spreadsheet architectures (ODS, XLSM, XLSB, CSV).' },
+  { title: 'Image Formats & Codecs', url: '/image-formats/', description: 'Next-gen compression: WEBP, HEIC, AVIF, RAW sensor dumps, and PSD.' },
+  { title: 'Document Technology & OCR', url: '/document-technology/', description: 'OCR coordinate layers and ISO 19005 PDF/A archiving standards.' },
+  { title: 'Document Security & Privacy', url: '/document-security/', description: 'XMP metadata sanitization and true redaction.' },
+  { title: 'Document Troubleshooting', url: '/document-troubleshooting/', description: 'Fixing blurry text, tofu square glyphs, unsearchable PDFs, and missing fonts.' },
+  { title: 'Document Management', url: '/document-management/', description: 'Long-term digital preservation and records governance.' },
+];
+---
+
+<PageLayout
+  title="HTML Sitemap & Complete Topic Directory | iFlexPDF"
+  description="Comprehensive index of all 30 educational guides, file extension directories, subject tracks, and institutional pages on iFlexPDF."
+  heading="Site Overview & Topic Directory"
+  subheading="Complete index of all educational guides, file extension reference pages, and institutional policies on iFlexPDF."
+  breadcrumbItems={[{ name: 'Sitemap', url: '/sitemap/' }]}
+  lastUpdated="November 2026"
+>
+  <h2>Core Institutional & Reference Pages</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4 not-prose">
+    {mainPages.map((page) => (
+      <a
+        href={page.url}
+        class="block p-3.5 rounded border border-slate-200 bg-white hover:border-blue-600 hover:shadow-xs transition-all group"
+      >
+        <div class="font-serif font-bold text-navy-950 group-hover:text-blue-700 text-sm mb-1">
+          {page.title}
+        </div>
+        <p class="text-[11px] text-slate-500 m-0 leading-normal">
+          {page.desc}
+        </p>
+      </a>
+    ))}
+  </div>
+
+  <h2>Subject Tracks</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4 not-prose">
+    {categories.map((cat) => (
+      <a
+        href={cat.url}
+        class="block p-4 rounded border border-slate-200 bg-white hover:border-blue-600 transition-colors group"
+      >
+        <div class="font-serif font-bold text-navy-900 group-hover:text-blue-700 text-base mb-1">
+          {cat.title}
+        </div>
+        <p class="text-xs text-slate-500 m-0">
+          {cat.description}
+        </p>
+      </a>
+    ))}
+  </div>
+
+  <h2>All Published Educational Guides ({sortedGuides.length})</h2>
+  <p class="text-sm text-slate-600 mb-4">
+    Browse our growing library of verified, educational articles covering digital document technology and format standards:
+  </p>
+  
+  <div class="bg-white border border-slate-200 rounded-lg p-5">
+    <ol class="space-y-2.5 text-sm m-0 p-0 list-none">
+      {sortedGuides.map((guide, idx) => (
+        <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-2 border-b border-slate-100 last:border-b-0">
+          <div class="flex items-baseline gap-2">
+            <span class="text-xs font-mono text-slate-400 w-6 text-right flex-shrink-0">{idx + 1}.</span>
+            <a href={`/guides/${guide.slug}/`} class="text-blue-800 font-medium hover:underline hover:text-navy-950">
+              {guide.data.title}
+            </a>
+          </div>
+          <span class="text-xs text-slate-400 font-sans uppercase pl-8 sm:pl-0">
+            {guide.data.categoryLabel || guide.data.category.replace(/-/g, ' ')}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="mt-8 pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap gap-4">
+    <span>XML Crawler Sitemaps: <a href="/sitemap-index.xml" class="text-blue-700 underline">/sitemap-index.xml</a></span>
+    <span>&bull;</span>
+    <span>RSS Newsfeed: <a href="/rss.xml" class="text-blue-700 underline">/rss.xml</a></span>
+    <span>&bull;</span>
+    <span>A-Z File Directory: <a href="/file-extensions/" class="text-blue-700 underline">/file-extensions/</a></span>
+  </div>
+</PageLayout>

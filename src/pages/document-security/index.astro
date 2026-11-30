@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const category = 'document-security';
+const categoryTitle = 'Document Security & Metadata Privacy';
+const categoryDescription = 'Learn how to secure digital files, sanitize hidden metadata, prevent data leaks, and understand PDF encryption dictionaries.';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+const categoryGuides = allGuides
+  .filter((g) => g.data.category === category)
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+
+const relatedGuides = allGuides
+  .filter((g) => ['what-is-a-flattened-pdf', 'what-is-an-xlsm-file', 'what-is-a-doc-file'].includes(g.slug));
+
+const relatedTracks = [
+  { title: 'PDF Guides & Standards', path: '/pdf-guides/', desc: 'ISO 32000 specifications and flattened documents.' },
+  { title: 'Document Troubleshooting', path: '/document-troubleshooting/', desc: 'Diagnose permissions, text lockouts, and font bugs.' },
+  { title: 'File Extension Directory', path: '/file-extensions/', desc: 'Verify 60+ extensions and safe software handlers.' },
+];
+---
+
+<BaseLayout
+  title={`${categoryTitle} | iFlexPDF`}
+  description={categoryDescription}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <Breadcrumbs items={[{ name: categoryTitle, url: `/${category}/` }]} />
+
+    <header class="my-6 pb-6 border-b border-slate-200">
+      <div class="text-xs uppercase font-bold tracking-wider text-blue-700 mb-1 font-sans">
+        Subject Track
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-navy-950 mb-3">
+        {categoryTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed font-sans">
+        {categoryDescription} Uncover hidden data risks lurking inside document streams, including XMP metadata packages, author footprints, revisions, and the differences between true redaction and cosmetic black highlighting.
+      </p>
+    </header>
+
+    <div class="mb-10 p-5 bg-slate-50 border border-slate-200 rounded-md">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-navy-900 mb-2 font-sans">
+        True Document Sanitization vs Optical Masks
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        One of the most dangerous misconceptions in document workflows is drawing a black rectangle over sensitive text. In a PDF, placing a black vector over text merely occludes the visual layer; the underlying text characters remain fully selectable and searchable. Learn true metadata purging, cryptographically sound permissions, and verifiable document sanitization.
+      </p>
+    </div>
+
+    <section aria-labelledby="articles-heading">
+      <h2 id="articles-heading" class="text-xl font-serif font-bold text-navy-900 mb-6">
+        Published Articles in This Track ({categoryGuides.length})
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categoryGuides.map((guide) => (
+          <ArticleCard
+            title={guide.data.title}
+            description={guide.data.description}
+            slug={guide.slug}
+            category={guide.data.category}
+            categoryLabel={guide.data.categoryLabel}
+            publishedDate={guide.data.publishedDate}
+            readingTime={guide.data.readingTime}
+            tags={guide.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+
+    {relatedGuides.length > 0 && (
+      <section class="mt-14 pt-8 border-t border-slate-200">
+        <h2 class="text-lg font-serif font-bold text-navy-900 mb-4">
+          Recommended Security & Structural Reading
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedGuides.map((guide) => (
+            <ArticleCard
+              title={guide.data.title}
+              description={guide.data.description}
+              slug={guide.slug}
+              category={guide.data.category}
+              categoryLabel={guide.data.categoryLabel}
+              publishedDate={guide.data.publishedDate}
+              readingTime={guide.data.readingTime}
+              tags={guide.data.tags}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Related Subject Tracks -->
+    <section class="mt-14 pt-8 border-t border-slate-200">
+      <h2 class="text-lg font-serif font-bold text-navy-900 mb-4">
+        Explore Related Tracks
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {relatedTracks.map((track) => (
+          <a
+            href={track.path}
+            class="block p-4 rounded border border-slate-200 bg-white hover:border-blue-600 transition-colors group"
+          >
+            <div class="font-serif font-bold text-navy-900 group-hover:text-blue-700 text-base mb-1">
+              {track.title}
+            </div>
+            <p class="text-xs text-slate-500 m-0">
+              {track.desc}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

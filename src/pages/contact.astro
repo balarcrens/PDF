@@ -1,0 +1,55 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Contact Us | iFlexPDF"
+  description="Contact the editorial team at iFlexPDF for technical feedback, errata submissions, editorial queries, or suggestions."
+  heading="Contact the iFlexPDF Editorial Desk"
+  subheading="We welcome technical feedback, corrections, errata notices, and general inquiries from our readers."
+  breadcrumbItems={[{ name: 'Contact', url: '/contact/' }]}
+  lastUpdated="November 2026"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-6 not-prose">
+    <div class="bg-white border border-slate-200 rounded-md p-6">
+      <h3 class="text-lg font-serif font-bold text-navy-900 mb-2">Editorial Inquiries & Errata</h3>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        Did you notice a technical discrepancy or an outdated specification in one of our guides? We value precision and verify all errata submissions within 48 business hours.
+      </p>
+      <div class="text-sm font-medium text-slate-800">
+        Email: <a href="mailto:editorial@iflexpdf.online" class="text-blue-700 underline">editorial@iflexpdf.online</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-md p-6">
+      <h3 class="text-lg font-serif font-bold text-navy-900 mb-2">General & Privacy Questions</h3>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        For inquiries regarding our terms, privacy practices, republishing permissions, or general feedback about the learning centre.
+      </p>
+      <div class="text-sm font-medium text-slate-800">
+        Email: <a href="mailto:contact@iflexpdf.online" class="text-blue-700 underline">contact@iflexpdf.online</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>How We Handle Inquiries</h2>
+  <p>
+    When submitting technical feedback or asking questions regarding document formats, please include:
+  </p>
+  <ul>
+    <li>The exact URL of the article you are referencing.</li>
+    <li>The specific section, code snippet, or technical claim in question.</li>
+    <li>Relevant authoritative citations (such as ISO standard paragraph, RFC document number, or official software documentation).</li>
+  </ul>
+  <p>
+    We review every inquiry with technical rigor. If an error is confirmed, we update the article and record the update in the article's revision metadata.
+  </p>
+
+  <h2>Mailing & Publisher Information</h2>
+  <p>
+    <strong>Website:</strong> https://iflexpdf.online<br />
+    <strong>Publisher:</strong> iFlexPDF Educational Media<br />
+    <strong>Direct Correspondence:</strong> contact@iflexpdf.online<br />
+    <strong>Operating Hours:</strong> Monday – Friday, 09:00 – 17:00 UTC
+  </p>
+</PageLayout>

@@ -1,0 +1,128 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  type?: 'website' | 'article';
+  publishedDate?: Date;
+  updatedDate?: Date;
+  author?: string;
+  image?: string;
+  category?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl = Astro.url.href,
+  type = 'website',
+  publishedDate,
+  updatedDate,
+  author = 'iFlexPDF Editorial Team',
+  image = 'https://iflexpdf.online/images/og-default.png',
+  category,
+  noindex = false,
+} = Astro.props;
+
+const siteName = 'iFlexPDF';
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+
+// Build JSON-LD structured data
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'iFlexPDF',
+  url: 'https://iflexpdf.online',
+  logo: 'https://iflexpdf.online/logo.png',
+  description: 'Independent digital educational resource for PDF technology, file extensions, and document management.',
+  publishingPrinciples: 'https://iflexpdf.online/editorial-policy/',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'iFlexPDF',
+  url: 'https://iflexpdf.online',
+  description: 'Document Knowledge & Learning Centre for PDFs, file extensions, and document technology.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'iFlexPDF',
+  },
+};
+
+const articleSchema = type === 'article' ? {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: description,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  author: {
+    '@type': 'Organization',
+    name: author,
+    url: 'https://iflexpdf.online/about/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'iFlexPDF',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://iflexpdf.online/logo.png',
+    },
+  },
+  datePublished: publishedDate ? publishedDate.toISOString() : undefined,
+  dateModified: updatedDate ? updatedDate.toISOString() : (publishedDate ? publishedDate.toISOString() : undefined),
+  articleSection: category,
+} : null;
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="canonical" href={canonicalUrl} />
+  
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:image" content={image} />
+  
+  {type === 'article' && publishedDate && (
+    <meta property="article:published_time" content={publishedDate.toISOString()} />
+  )}
+  {type === 'article' && updatedDate && (
+    <meta property="article:modified_time" content={updatedDate.toISOString()} />
+  )}
+  {type === 'article' && category && (
+    <meta property="article:section" content={category} />
+  )}
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content={canonicalUrl} />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+
+  <!-- RSS Feed Link -->
+  <link rel="alternate" type="application/rss+xml" title="iFlexPDF Document Guides RSS Feed" href="/rss.xml" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+  {articleSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  )}
+</head>

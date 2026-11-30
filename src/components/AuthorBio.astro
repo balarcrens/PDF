@@ -1,0 +1,28 @@
+---
+interface Props {
+  author?: string;
+  role?: string;
+}
+
+const {
+  author = 'iFlexPDF Editorial Team',
+  role = 'Document Technology Research Group',
+} = Astro.props;
+---
+
+<div class="bg-slate-50 border border-slate-200 rounded-md p-5 sm:p-6 my-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+  <div class="w-12 h-12 rounded-full bg-navy-900 text-white flex-shrink-0 flex items-center justify-center font-serif font-bold text-lg">
+    {author.slice(0, 2).toUpperCase()}
+  </div>
+  <div class="flex-1">
+    <div class="flex flex-wrap items-center gap-2 mb-1">
+      <span class="font-bold text-navy-900 text-base">{author}</span>
+      <span class="text-xs text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded">
+        {role}
+      </span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+      The iFlexPDF Editorial Team is dedicated to creating transparent, independently verified educational documentation regarding digital file architectures, open document standards (ISO 32000 / PDF 2.0), image compression, and desktop interoperability. Read our <a href="/editorial-policy/" class="text-blue-700 underline hover:text-navy-900">editorial standards and verification workflow</a>.
+    </p>
+  </div>
+</div>

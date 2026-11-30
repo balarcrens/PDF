@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const category = 'pdf-guides';
+const categoryTitle = 'PDF Guides & Standards';
+const categoryDescription = 'Authoritative technical guides covering PDF architecture, ISO 32000 specifications, linearization (Fast Web View), page boxes, and prepress printing standards.';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+const categoryGuides = allGuides
+  .filter((g) => g.data.category === category)
+  .sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+
+const relatedTracks = [
+  { title: 'File Extension Directory', path: '/file-extensions/', desc: 'Lookup 60+ extensions and verified software compatibility.' },
+  { title: 'Document Technology & Archiving', path: '/document-technology/', desc: 'OCR text extraction and ISO 19005 preservation.' },
+  { title: 'Document Troubleshooting', path: '/document-troubleshooting/', desc: 'Fix blurry text, missing fonts, and search issues.' },
+];
+---
+
+<BaseLayout
+  title={`${categoryTitle} | iFlexPDF`}
+  description={categoryDescription}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <Breadcrumbs items={[{ name: categoryTitle, url: `/${category}/` }]} />
+
+    <header class="my-6 pb-6 border-b border-slate-200">
+      <div class="text-xs uppercase font-bold tracking-wider text-blue-700 mb-1 font-sans">
+        Subject Track
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-navy-950 mb-3">
+        {categoryTitle}
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed font-sans">
+        {categoryDescription} Explore how Portable Document Format files are constructed, how page content streams render across platforms, and how to maintain document integrity.
+      </p>
+    </header>
+
+    <div class="mb-10 p-5 bg-slate-50 border border-slate-200 rounded-md">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-navy-900 mb-2 font-sans">
+        What You Will Learn in This Track
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+        The PDF standard (standardized as ISO 32000) was engineered to decouple visual presentation from physical hardware and operating systems. These guides break down the internal anatomy of PDF files, explaining font dictionary embedding, vector drawing operators, page bounding boxes (MediaBox, CropBox, BleedBox, TrimBox), linearization byte streaming, and the crucial differences between raw scanned image files and searchable dual-layer documents.
+      </p>
+    </div>
+
+    <section aria-labelledby="articles-heading">
+      <h2 id="articles-heading" class="text-xl font-serif font-bold text-navy-900 mb-6">
+        Published Articles in This Track ({categoryGuides.length})
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categoryGuides.map((guide) => (
+          <ArticleCard
+            title={guide.data.title}
+            description={guide.data.description}
+            slug={guide.slug}
+            category={guide.data.category}
+            categoryLabel={guide.data.categoryLabel}
+            publishedDate={guide.data.publishedDate}
+            readingTime={guide.data.readingTime}
+            tags={guide.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Related Subject Tracks -->
+    <section class="mt-14 pt-8 border-t border-slate-200">
+      <h2 class="text-lg font-serif font-bold text-navy-900 mb-4">
+        Explore Related Subject Tracks
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {relatedTracks.map((track) => (
+          <a
+            href={track.path}
+            class="block p-4 rounded border border-slate-200 bg-white hover:border-blue-600 transition-colors group"
+          >
+            <div class="font-serif font-bold text-navy-900 group-hover:text-blue-700 text-base mb-1">
+              {track.title}
+            </div>
+            <p class="text-xs text-slate-500 m-0">
+              {track.desc}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

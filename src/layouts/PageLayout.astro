@@ -1,0 +1,48 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+  subheading?: string;
+  breadcrumbItems?: { name: string; url: string }[];
+  lastUpdated?: string;
+}
+
+const {
+  title,
+  description,
+  heading = title,
+  subheading,
+  breadcrumbItems = [],
+  lastUpdated,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} />}
+
+    <header class="border-b border-slate-200 pb-6 mb-8 mt-4">
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-navy-950 mb-3 tracking-tight">
+        {heading}
+      </h1>
+      {subheading && (
+        <p class="text-lg text-slate-600 font-sans leading-relaxed">
+          {subheading}
+        </p>
+      )}
+      {lastUpdated && (
+        <div class="text-xs text-slate-400 mt-3">
+          Last reviewed and verified: {lastUpdated}
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-slate max-w-none article-body">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

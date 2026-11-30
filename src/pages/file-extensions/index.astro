@@ -1,0 +1,328 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdPlacement from '../../components/AdPlacement.astro';
+import { fileExtensionsData } from '../../data/fileExtensions';
+
+// Alphabetical letters available
+const letters = Array.from(new Set(
+  fileExtensionsData.map(item => item.ext.replace('.', '').charAt(0).toUpperCase())
+)).sort();
+
+const categories = [
+  { id: 'all', label: 'All Categories' },
+  { id: 'document', label: 'Document Formats' },
+  { id: 'spreadsheet', label: 'Spreadsheet Formats' },
+  { id: 'presentation', label: 'Presentation Formats' },
+  { id: 'image', label: 'Image Formats' },
+  { id: 'audio', label: 'Audio Formats' },
+  { id: 'video', label: 'Video Formats' },
+  { id: 'archive', label: 'Archive Formats' },
+  { id: 'ebook', label: 'Ebook Formats' },
+  { id: 'data', label: 'Data & Markup' },
+];
+
+const totalExtensions = fileExtensionsData.length;
+---
+
+<BaseLayout
+  title="Complete File Extension Directory (A-Z) | iFlexPDF"
+  description="Comprehensive, verified directory of file extensions, document formats, image codecs, office formats, and compatible software. Search and filter by category."
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={[{ name: 'File Extension Directory', url: '/file-extensions/' }]} />
+
+    <!-- Page Header -->
+    <header class="my-6 pb-6 border-b border-slate-200">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-xs font-semibold mb-3">
+        <span>Verified Reference Database &bull; {totalExtensions} Formats Documented</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight mb-4">
+        File Extension Directory
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed font-sans">
+        Browse, search, and verify digital file extensions across all standard document, spreadsheet, presentation, image, audio, video, and data formats. Discover underlying specifications and compatible software.
+      </p>
+    </header>
+
+    <!-- Search & Filter Controls -->
+    <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 mb-8 shadow-xs">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <!-- Live Search Field -->
+        <div class="md:col-span-2 relative">
+          <label for="ext-search-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 font-sans">
+            Search File Extensions or Names
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <input
+              type="search"
+              id="ext-search-input"
+              class="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-md text-sm placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+              placeholder="Search by extension (e.g. .pdf, .webp, .xlsx) or format name..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Category Dropdown Filter -->
+        <div>
+          <label for="ext-category-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 font-sans">
+            Filter by Format Type
+          </label>
+          <select
+            id="ext-category-select"
+            class="block w-full py-2.5 px-3 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all font-medium"
+          >
+            {categories.map(c => (
+              <option value={c.id}>{c.label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <!-- Alphabetical Jump Pills -->
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 font-sans">
+          Jump to Letter:
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="alphabet-pills">
+          <button
+            type="button"
+            data-letter="ALL"
+            class="letter-filter-btn px-2.5 py-1 text-xs font-semibold rounded bg-navy-900 text-white transition-colors"
+          >
+            All
+          </button>
+          {letters.map((l) => (
+            <button
+              type="button"
+              data-letter={l}
+              class="letter-filter-btn px-2.5 py-1 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-blue-100 hover:text-blue-900 transition-colors"
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Counter -->
+    <div class="flex items-center justify-between text-xs text-slate-500 mb-4 px-1">
+      <div>
+        Showing <span id="visible-count" class="font-bold text-navy-950">{totalExtensions}</span> of {totalExtensions} extensions
+      </div>
+      <div id="active-filter-label" class="hidden text-blue-700 font-medium"></div>
+    </div>
+
+    <!-- Ad Placement Unit -->
+    <AdPlacement slotId="directory-top" format="horizontal" />
+
+    <!-- File Extension Grid -->
+    <div
+      id="extensions-container"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+      role="region"
+      aria-live="polite"
+    >
+      {fileExtensionsData.map((item) => {
+        const firstLetter = item.ext.replace('.', '').charAt(0).toUpperCase();
+        return (
+          <article
+            class="ext-card bg-white border border-slate-200 rounded-md p-5 flex flex-col justify-between hover:border-slate-300 hover:shadow-xs transition-all duration-150"
+            data-ext={item.ext.toLowerCase()}
+            data-name={item.name.toLowerCase()}
+            data-desc={item.description.toLowerCase()}
+            data-compat={item.compatibility.toLowerCase()}
+            data-category={item.category}
+            data-letter={firstLetter}
+          >
+            <div>
+              <!-- Header with Extension Badge -->
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-block px-2.5 py-1 rounded bg-navy-900 text-white font-mono text-sm font-bold tracking-tight">
+                    {item.ext}
+                  </span>
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 font-sans">
+                    {item.categoryLabel}
+                  </span>
+                </div>
+                {item.standard && (
+                  <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono truncate max-w-[120px]" title={item.standard}>
+                    {item.standard}
+                  </span>
+                )}
+              </div>
+
+              <!-- Format Name -->
+              <h2 class="text-base font-serif font-bold text-navy-900 leading-snug mb-2">
+                {item.name}
+              </h2>
+
+              <!-- Description -->
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                {item.description}
+              </p>
+
+              <!-- Compatibility Info -->
+              <div class="bg-slate-50 rounded p-2.5 border border-slate-100 text-[11px] text-slate-600 mb-3">
+                <span class="font-semibold text-slate-700 block mb-0.5">Compatible Software:</span>
+                <span class="text-slate-500">{item.compatibility}</span>
+              </div>
+            </div>
+
+            <!-- Card Bottom: Link to Guide if available -->
+            <div class="pt-3 border-t border-slate-100 mt-auto flex items-center justify-between text-xs">
+              {item.guideSlug ? (
+                <a
+                  href={`/guides/${item.guideSlug}/`}
+                  class="text-blue-700 hover:text-navy-950 font-semibold inline-flex items-center gap-1 transition-colors group"
+                >
+                  <span>Read Full Technical Guide</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                </a>
+              ) : (
+                <span class="text-slate-400 text-[11px]">Standard Format Reference</span>
+              )}
+
+              {item.mimeType && (
+                <span class="text-[10px] text-slate-400 font-mono truncate max-w-[110px]" title={item.mimeType}>
+                  {item.mimeType.split('/').pop()}
+                </span>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Empty State -->
+    <div id="no-results" class="hidden bg-white border border-slate-200 rounded-lg p-12 text-center my-8">
+      <div class="text-navy-900 font-serif font-bold text-lg mb-2">No matching file extensions found</div>
+      <p class="text-slate-500 text-sm max-w-md mx-auto mb-4">
+        Try adjusting your search query, clearing your letter filter, or resetting the category dropdown.
+      </p>
+      <button
+        id="reset-filter-btn"
+        type="button"
+        class="px-4 py-2 bg-blue-700 text-white text-xs font-semibold rounded hover:bg-navy-900 transition-colors"
+      >
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Directory Info & Editorial Context -->
+    <section class="mt-16 bg-slate-50 border border-slate-200 rounded-lg p-6 sm:p-8">
+      <h2 class="text-xl font-serif font-bold text-navy-950 mb-3 border-none p-0">
+        About the iFlexPDF File Extension Directory
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+        A file extension is a suffix separated by a period from the primary filename (for example, <code>.pdf</code> or <code>.xlsx</code>). Operating systems and desktop applications use file extensions as metadata hints to identify the internal encoding schema, choose appropriate default handler applications, and map correct MIME types for internet transmission.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+        All compatibility specifications in this directory are verified against current software releases. For deep architectural explorations of internal streams, byte structures, and compression algorithms, consult our linked <a href="/file-formats/" class="text-blue-700 underline">File Format Guides</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Client-side instant filter and search engine
+  const searchInput = document.getElementById('ext-search-input') as HTMLInputElement | null;
+  const categorySelect = document.getElementById('ext-category-select') as HTMLSelectElement | null;
+  const letterButtons = document.querySelectorAll('.letter-filter-btn');
+  const cards = document.querySelectorAll('.ext-card') as NodeListOf<HTMLElement>;
+  const visibleCount = document.getElementById('visible-count');
+  const noResults = document.getElementById('no-results');
+  const resetBtn = document.getElementById('reset-filter-btn');
+
+  let activeLetter = 'ALL';
+
+  function applyFilters() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const selectedCategory = categorySelect?.value || 'all';
+
+    let count = 0;
+
+    cards.forEach((card) => {
+      const ext = card.getAttribute('data-ext') || '';
+      const name = card.getAttribute('data-name') || '';
+      const desc = card.getAttribute('data-desc') || '';
+      const compat = card.getAttribute('data-compat') || '';
+      const category = card.getAttribute('data-category') || '';
+      const letter = card.getAttribute('data-letter') || '';
+
+      const matchesSearch = !query || 
+        ext.includes(query) || 
+        name.includes(query) || 
+        desc.includes(query) || 
+        compat.includes(query);
+
+      const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+      const matchesLetter = activeLetter === 'ALL' || letter === activeLetter;
+
+      if (matchesSearch && matchesCategory && matchesLetter) {
+        card.style.display = '';
+        count++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (visibleCount) {
+      visibleCount.textContent = count.toString();
+    }
+
+    if (noResults) {
+      if (count === 0) {
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+      }
+    }
+  }
+
+  // Search input event
+  searchInput?.addEventListener('input', applyFilters);
+
+  // Category select event
+  categorySelect?.addEventListener('change', applyFilters);
+
+  // Letter filter events
+  letterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      letterButtons.forEach(b => {
+        b.classList.remove('bg-navy-900', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      btn.classList.remove('bg-slate-100', 'text-slate-700');
+      btn.classList.add('bg-navy-900', 'text-white');
+
+      activeLetter = btn.getAttribute('data-letter') || 'ALL';
+      applyFilters();
+    });
+  });
+
+  // Reset filter event
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (categorySelect) categorySelect.value = 'all';
+    activeLetter = 'ALL';
+    letterButtons.forEach(b => {
+      if (b.getAttribute('data-letter') === 'ALL') {
+        b.classList.remove('bg-slate-100', 'text-slate-700');
+        b.classList.add('bg-navy-900', 'text-white');
+      } else {
+        b.classList.remove('bg-navy-900', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      }
+    });
+    applyFilters();
+  });
+</script>

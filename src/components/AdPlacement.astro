@@ -1,0 +1,27 @@
+---
+interface Props {
+  slotId?: string;
+  format?: 'horizontal' | 'sidebar' | 'in-article';
+  className?: string;
+}
+
+const {
+  slotId = 'default',
+  format = 'horizontal',
+  className = '',
+} = Astro.props;
+---
+
+<!-- AdSense Readiness Placeholder: Explicitly reserved for future compliant advertising units -->
+<div
+  class={`my-6 mx-auto rounded border border-dashed border-slate-200 bg-slate-50/50 p-4 text-center ${className}`}
+  data-ad-slot={slotId}
+  data-ad-format={format}
+>
+  <div class="text-[11px] font-medium uppercase tracking-widest text-slate-400">
+    Advertisement Space
+  </div>
+  <p class="text-xs text-slate-400 mt-1">
+    Sponsorship & Educational Support Area
+  </p>
+</div>

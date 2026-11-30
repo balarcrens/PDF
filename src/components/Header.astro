@@ -1,0 +1,247 @@
+---
+const currentPath = Astro.url.pathname;
+
+const primaryNav = [
+  { label: 'Home', href: '/' },
+  { label: 'File Directory', href: '/file-extensions/', highlight: true },
+  { label: 'PDF Guides', href: '/pdf-guides/' },
+  { label: 'File Formats', href: '/file-formats/' },
+  { label: 'Image Formats', href: '/image-formats/' },
+  { label: 'Document Tech', href: '/document-technology/' },
+  { label: 'Troubleshooting', href: '/document-troubleshooting/' },
+];
+
+const secondaryNav = [
+  { label: 'Document Security', href: '/document-security/' },
+  { label: 'Document Management', href: '/document-management/' },
+  { label: 'Editorial Policy', href: '/editorial-policy/' },
+  { label: 'About iFlexPDF', href: '/about/' },
+];
+---
+
+<header class="bg-white border-b border-editorial-border sticky top-0 z-40 shadow-xs">
+  <!-- Top editorial bar -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-1.5 px-4 hidden sm:block border-b border-navy-900">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="font-medium">Document Knowledge & Learning Centre</span>
+        <span class="text-slate-500">&bull;</span>
+        <span class="text-slate-400">Open Standards & Practical Troubleshooting</span>
+      </div>
+      <div class="flex items-center space-x-5 text-[11px]">
+        <a href="/file-extensions/" class="text-blue-300 hover:text-white transition-colors font-medium">A-Z File Directory</a>
+        <a href="/editorial-policy/" class="text-slate-400 hover:text-white transition-colors">Editorial Standards</a>
+        <a href="/about/" class="text-slate-400 hover:text-white transition-colors">About Us</a>
+        <a href="/contact/" class="text-slate-400 hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main header navigation bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+      <!-- Brand Logo -->
+      <a href="/" class="group flex items-center gap-3 text-decoration-none flex-shrink-0" aria-label="iFlexPDF Home">
+        <div class="w-10 h-10 rounded bg-navy-900 text-white flex items-center justify-center font-serif text-2xl font-bold tracking-tight group-hover:bg-blue-700 transition-colors shadow-xs">
+          iF
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-bold text-navy-900 tracking-tight leading-none group-hover:text-blue-800 transition-colors">
+            iFlex<span class="text-blue-600">PDF</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mt-1">
+            Learning Centre
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden xl:flex items-center space-x-1" aria-label="Main Navigation">
+        {primaryNav.map((item) => {
+          const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              class={`px-3 py-2 text-sm font-medium rounded transition-colors whitespace-nowrap ${
+                item.highlight
+                  ? isActive
+                    ? 'bg-blue-700 text-white font-semibold'
+                    : 'bg-blue-50 text-blue-800 hover:bg-blue-100 font-semibold border border-blue-200'
+                  : isActive
+                    ? 'text-navy-950 bg-slate-100 font-semibold'
+                    : 'text-slate-700 hover:text-navy-950 hover:bg-slate-50'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+
+        <!-- Desktop "More" Dropdown Menu -->
+        <div class="relative group ml-1">
+          <button
+            type="button"
+            class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-950 hover:bg-slate-50 rounded inline-flex items-center gap-1 focus:outline-none"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span>More</span>
+            <svg class="w-4 h-4 text-slate-500 group-hover:rotate-180 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          
+          <div class="absolute right-0 top-full mt-1 w-56 bg-white border border-slate-200 rounded-md shadow-lg py-2 hidden group-hover:block z-50">
+            <div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              More Tracks
+            </div>
+            {secondaryNav.map((item) => (
+              <a
+                href={item.href}
+                class="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-950 transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <div class="border-t border-slate-100 my-1"></div>
+            <a href="/sitemap/" class="block px-3 py-2 text-xs text-blue-700 hover:bg-blue-50 font-medium">
+              Browse Complete Sitemap &rarr;
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Desktop Medium Screen (lg: 1024px to 1279px) compact nav -->
+      <nav class="hidden lg:flex xl:hidden items-center space-x-1 text-sm font-medium" aria-label="Medium Screen Navigation">
+        <a href="/" class={`px-2.5 py-1.5 rounded ${currentPath === '/' ? 'bg-slate-100 text-navy-900 font-semibold' : 'text-slate-700 hover:bg-slate-50'}`}>Home</a>
+        <a href="/file-extensions/" class="px-2.5 py-1.5 rounded bg-blue-50 text-blue-800 font-semibold hover:bg-blue-100">Directory</a>
+        <a href="/pdf-guides/" class="px-2.5 py-1.5 rounded text-slate-700 hover:bg-slate-50">PDF</a>
+        <a href="/file-formats/" class="px-2.5 py-1.5 rounded text-slate-700 hover:bg-slate-50">Formats</a>
+        <a href="/image-formats/" class="px-2.5 py-1.5 rounded text-slate-700 hover:bg-slate-50">Images</a>
+        <a href="/document-troubleshooting/" class="px-2.5 py-1.5 rounded text-slate-700 hover:bg-slate-50">Fixes</a>
+        
+        <div class="relative group">
+          <button class="px-2.5 py-1.5 text-slate-700 hover:bg-slate-50 rounded flex items-center gap-1">
+            <span>More</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute right-0 top-full mt-1 w-52 bg-white border border-slate-200 rounded-md shadow-lg py-2 hidden group-hover:block z-50">
+            <a href="/document-technology/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Technology</a>
+            <a href="/document-security/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Security</a>
+            <a href="/document-management/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Management</a>
+            <a href="/about/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">About iFlexPDF</a>
+            <a href="/sitemap/" class="block px-3 py-1.5 text-xs text-blue-700 hover:bg-blue-50 font-medium">All Topics</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Right Action / Mobile Trigger -->
+      <div class="flex items-center gap-2">
+        <a
+          href="/file-extensions/"
+          class="hidden sm:inline-flex lg:hidden items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded bg-blue-50 text-blue-800 border border-blue-200"
+        >
+          <span>A-Z Directory</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-md text-slate-700 hover:text-navy-950 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="menu-icon-bars" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer Navigation -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-editorial-border bg-white shadow-xl max-h-[85vh] overflow-y-auto">
+    <div class="px-4 py-4 space-y-4">
+      <!-- Prominent File Directory banner in mobile -->
+      <a
+        href="/file-extensions/"
+        class="flex items-center justify-between p-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 hover:bg-blue-100 transition-colors"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded bg-blue-700 text-white flex items-center justify-center text-xs font-bold font-mono">.EXT</span>
+          <div>
+            <div class="text-sm font-bold">File Extension Directory</div>
+            <div class="text-xs text-blue-700">Search 60+ document, image & office formats</div>
+          </div>
+        </div>
+        <span class="text-xs font-bold text-blue-800">&rarr;</span>
+      </a>
+
+      <!-- Category Links Group -->
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">
+          Knowledge Tracks
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <a href="/pdf-guides/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            PDF Guides & Standards
+          </a>
+          <a href="/file-formats/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            File Formats & Data
+          </a>
+          <a href="/image-formats/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            Image Formats & Codecs
+          </a>
+          <a href="/document-technology/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            Document Tech & OCR
+          </a>
+          <a href="/document-troubleshooting/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            Document Troubleshooting
+          </a>
+          <a href="/document-security/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            Document Security & Privacy
+          </a>
+          <a href="/document-management/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded">
+            Document Management
+          </a>
+        </div>
+      </div>
+
+      <!-- Institutional Links Group -->
+      <div class="border-t border-slate-100 pt-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">
+          Editorial & Transparency
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+          <a href="/about/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">About Us</a>
+          <a href="/editorial-policy/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">Editorial Policy</a>
+          <a href="/contact/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">Contact Us</a>
+          <a href="/sitemap/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">Complete Sitemap</a>
+          <a href="/privacy-policy/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">Privacy</a>
+          <a href="/terms-and-conditions/" class="px-2.5 py-1.5 rounded bg-slate-50 hover:bg-slate-100">Terms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconBars = document.getElementById('menu-icon-bars');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', (!isExpanded).toString());
+      menu.classList.toggle('hidden');
+      iconBars?.classList.toggle('hidden');
+      iconClose?.classList.toggle('hidden');
+    });
+  }
+</script>

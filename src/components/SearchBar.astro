@@ -1,0 +1,108 @@
+---
+interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = 'Search 30+ document guides (e.g. PDF, Fast Web View, WEBP, OCR, XLSM, Raw, Tofu)...' } = Astro.props;
+---
+
+<div class="relative w-full max-w-2xl mx-auto my-4">
+  <form id="guide-search-form" class="relative" onsubmit="event.preventDefault();">
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <input
+        type="search"
+        id="search-input"
+        class="block w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all shadow-xs"
+        placeholder={placeholder}
+        autocomplete="off"
+        aria-label="Search guides"
+      />
+    </div>
+  </form>
+  <div id="search-results-box" class="hidden absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-lg shadow-lg z-50 max-h-80 overflow-y-auto">
+    <!-- Results populated dynamically -->
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const resultsBox = document.getElementById('search-results-box');
+
+  const guidesIndex = [
+    { title: 'What Is a PDF File?', slug: 'what-is-a-pdf-file', category: 'PDF Guides', desc: 'Universal portable document format created by Adobe and standardized under ISO 32000.' },
+    { title: 'What Is a Linearized PDF?', slug: 'what-is-a-linearized-pdf', category: 'PDF Guides', desc: 'Fast Web View architecture, HTTP 206 byte-range requests, and hint stream streaming.' },
+    { title: 'What Is a PDF/X File?', slug: 'what-is-a-pdf-x-file', category: 'PDF Guides', desc: 'Prepress graphic arts printing standard, ISO 15930, CMYK color spaces, and bleed requirements.' },
+    { title: 'What Are PDF Page Boxes?', slug: 'what-are-pdf-page-boxes', category: 'PDF Guides', desc: 'MediaBox, CropBox, BleedBox, TrimBox, and ArtBox coordinate nesting hierarchy.' },
+    { title: 'What Is a Flattened PDF?', slug: 'what-is-a-flattened-pdf', category: 'PDF Guides', desc: 'Locking interactive form fields, annotations, and transparency into permanent base page graphics.' },
+    { title: 'What Is a Tagged PDF?', slug: 'what-is-a-tagged-pdf', category: 'PDF Guides', desc: 'Logical structure trees, Section 508 compliance, screen readers, and PDF/UA accessibility.' },
+    { title: 'PDF vs PDF/A: What’s the Difference?', slug: 'pdf-vs-pdf-a', category: 'Document Technology', desc: 'Long-term digital preservation ISO standards and strict compliance rules for PDF/A.' },
+    { title: 'Searchable PDF vs Scanned PDF', slug: 'searchable-pdf-vs-scanned-pdf', category: 'PDF Guides', desc: 'Direct structural comparison between raster scanned images and two-layer OCR searchable PDFs.' },
+    { title: 'What Is OCR Technology in PDF?', slug: 'what-is-ocr-technology-in-pdf', category: 'Document Technology', desc: 'Optical Character Recognition and how it builds searchable invisible text layers in PDFs.' },
+    { title: 'What Is PDF Metadata?', slug: 'what-is-pdf-metadata', category: 'Document Security', desc: 'Document properties, XMP streams, author footprints, redaction risks, and sanitization.' },
+    { title: 'What Is an XLSX File?', slug: 'what-is-an-xlsx-file', category: 'File Formats', desc: 'Office Open XML Spreadsheet format structure, zipped XML files, and formula handling.' },
+    { title: 'What Is an XLSM File?', slug: 'what-is-an-xlsm-file', category: 'File Formats', desc: 'Excel Macro-Enabled Spreadsheet, VBA automation code, and security sandboxing.' },
+    { title: 'What Is an XLSB File?', slug: 'what-is-an-xlsb-file', category: 'File Formats', desc: 'High-performance Excel Binary Workbook format for massive datasets and faster opening.' },
+    { title: 'What Is an ODT File?', slug: 'what-is-an-odt-file', category: 'File Formats', desc: 'OpenDocument Text format, an ISO-standardized open alternative to proprietary office word processor formats.' },
+    { title: 'What Is an ODS File?', slug: 'what-is-an-ods-file', category: 'File Formats', desc: 'OpenDocument Spreadsheet open standard, OpenFormula calculation, and LibreOffice Calc.' },
+    { title: 'What Is a DOC File?', slug: 'what-is-a-doc-file', category: 'File Formats', desc: 'Microsoft Word 97-2003 Compound File Binary Format (CFBF), OLE2 structure, and DOCX transition.' },
+    { title: 'What Is an ODP File?', slug: 'what-is-an-odp-file', category: 'File Formats', desc: 'OpenDocument Presentation format slide structure and compatibility with PowerPoint.' },
+    { title: 'What Is a CSV File?', slug: 'what-is-a-csv-file', category: 'File Formats', desc: 'Comma-Separated Values plain text tabular data format, parsing rules, and delimiters.' },
+    { title: 'What Is a TIFF File?', slug: 'what-is-a-tiff-file', category: 'File Formats', desc: 'Tagged Image File Format used for archival scanning, high-resolution prepress, and multi-page graphics.' },
+    { title: 'What Is a WEBP File and How Do You Open It?', slug: 'what-is-a-webp-file', category: 'Image Formats', desc: 'Google modern web image format providing superior lossy and lossless compression.' },
+    { title: 'What Is a HEIC File?', slug: 'what-is-a-heic-file', category: 'Image Formats', desc: 'High Efficiency Image Container format used by Apple iOS and modern digital cameras.' },
+    { title: 'What Is an AVIF File?', slug: 'what-is-an-avif-file', category: 'Image Formats', desc: 'Next-generation open image compression format derived from the AV1 video codec.' },
+    { title: 'What Is a RAW Image File?', slug: 'what-is-a-raw-image-file', category: 'Image Formats', desc: 'Camera sensor dump, Bayer filter mosaic, demosaicing algorithms, and 14-bit dynamic range.' },
+    { title: 'What Is a GIF File?', slug: 'what-is-a-gif-file', category: 'Image Formats', desc: 'Graphics Interchange Format, 256-color indexed palettes, and LZW animation mechanics.' },
+    { title: 'What Is a PSD File?', slug: 'what-is-a-psd-file', category: 'Image Formats', desc: 'Adobe Photoshop Document architecture, raster layers, channel masks, and adjustment layers.' },
+    { title: 'Why Can’t I Search Text Inside a PDF?', slug: 'why-cant-i-search-text-in-a-pdf', category: 'Troubleshooting', desc: 'Understand bitmap image rasterization, missing OCR text layers, and font embedding issues.' },
+    { title: 'Why Can’t I Select Text in a PDF?', slug: 'why-cant-i-select-text-in-a-pdf', category: 'Troubleshooting', desc: 'Security permissions, scanned images without OCR, outlined glyphs, and how to fix them.' },
+    { title: 'Why Does My PDF Look Blurry?', slug: 'why-does-my-pdf-look-blurry', category: 'Troubleshooting', desc: 'Diagnose resolution (DPI) downsampling, vector vs raster graphics, and display scaling.' },
+    { title: 'Why Is PDF Text Showing as Squares?', slug: 'why-is-pdf-text-showing-as-squares', category: 'Troubleshooting', desc: 'The tofu glitch, missing .notdef character glyphs, and broken ToUnicode CMaps.' },
+    { title: 'Why Are Fonts Missing in My PDF?', slug: 'why-are-fonts-missing-in-my-pdf', category: 'Troubleshooting', desc: 'Font embedding versus font referencing, subsetting, missing glyph fallbacks, and repairs.' }
+  ];
+
+  if (input && resultsBox) {
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      if (!query || query.length < 2) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      const matches = guidesIndex.filter(g =>
+        g.title.toLowerCase().includes(query) ||
+        g.desc.toLowerCase().includes(query) ||
+        g.category.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = '<div class="p-4 text-xs text-slate-500 text-center">No matching document guides found.</div>';
+        resultsBox.classList.remove('hidden');
+        return;
+      }
+
+      resultsBox.innerHTML = matches.map(m => `
+        <a href="/guides/${m.slug}/" class="block p-3 border-b border-slate-100 hover:bg-slate-50 transition-colors">
+          <div class="flex items-center justify-between text-[11px] text-blue-700 font-semibold mb-0.5">
+            <span>${m.category}</span>
+          </div>
+          <div class="text-sm font-serif font-bold text-navy-900">${m.title}</div>
+          <div class="text-xs text-slate-500 truncate mt-0.5">${m.desc}</div>
+        </a>
+      `).join('');
+      resultsBox.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!input.contains(e.target as Node) && !resultsBox.contains(e.target as Node)) {
+        resultsBox.classList.add('hidden');
+      }
+    });
+  }
+</script>

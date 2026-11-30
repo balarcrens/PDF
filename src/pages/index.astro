@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBar from '../components/SearchBar.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import AdPlacement from '../components/AdPlacement.astro';
+import { getCollection } from 'astro:content';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+
+// Sort by published date descending
+const sortedGuides = allGuides.sort(
+  (a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime()
+);
+
+// Featured articles (top editorial picks)
+const featuredGuide = sortedGuides.find((g) => g.slug === 'what-is-a-pdf-file') || sortedGuides[0];
+const secondaryFeatured = sortedGuides
+  .filter((g) => ['what-is-a-linearized-pdf', 'what-is-a-pdf-x-file', 'what-is-a-webp-file', 'what-is-an-xlsm-file'].includes(g.slug))
+  .slice(0, 2);
+
+// Latest articles
+const latestGuides = sortedGuides.slice(0, 6);
+
+// Popular format guides
+const formatGuides = sortedGuides.filter((g) =>
+  ['pdf-vs-pdf-a', 'what-is-a-webp-file', 'what-is-a-heic-file', 'what-is-an-avif-file', 'what-is-a-tiff-file', 'what-is-a-csv-file', 'what-is-an-xlsb-file'].includes(g.slug)
+);
+
+// Popular troubleshooting guides
+const troubleshootGuides = sortedGuides.filter((g) =>
+  ['why-cant-i-search-text-in-a-pdf', 'why-is-pdf-text-showing-as-squares', 'why-does-my-pdf-look-blurry', 'why-are-fonts-missing-in-my-pdf'].includes(g.slug)
+);
+
+const categories = [
+  { name: 'PDF Guides', path: '/pdf-guides/', count: allGuides.filter(g => g.data.category === 'pdf-guides').length, desc: 'ISO 32000 specs, linearization, page boxes, PDF/X, and flattening.' },
+  { name: 'File Formats', path: '/file-formats/', count: allGuides.filter(g => g.data.category === 'file-formats').length, desc: 'Office XML, spreadsheet architectures (ODT, XLSX, XLSM, XLSB, CSV, ODS).' },
+  { name: 'Image Formats', path: '/image-formats/', count: allGuides.filter(g => g.data.category === 'image-formats').length, desc: 'Next-generation codecs: WEBP, HEIC, AVIF, RAW sensor dumps, and PSD.' },
+  { name: 'Document Technology', path: '/document-technology/', count: allGuides.filter(g => g.data.category === 'document-technology').length, desc: 'OCR engines, invisible coordinate layers, and PDF/A archiving.' },
+  { name: 'Document Security', path: '/document-security/', count: allGuides.filter(g => g.data.category === 'document-security').length, desc: 'Metadata sanitization, XMP streams, and true redaction vs optical masks.' },
+  { name: 'Troubleshooting', path: '/document-troubleshooting/', count: allGuides.filter(g => g.data.category === 'document-troubleshooting').length, desc: 'Fixing blurry text, tofu square glyphs, unsearchable PDFs, and missing fonts.' },
+  { name: 'Management', path: '/document-management/', count: allGuides.filter(g => g.data.category === 'document-management').length, desc: 'Archival governance, retention compliance, and document lifecycles.' },
+];
+---
+
+<BaseLayout
+  title="iFlexPDF | Document Knowledge & Learning Centre"
+  description="Independent digital educational publication dedicated to PDF standards, document formats, image compression, OCR technology, and troubleshooting."
+>
+  <!-- Hero Section with Search -->
+  <section class="bg-gradient-to-b from-slate-50 to-[#fdfdfc] border-b border-slate-200 py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-xs font-semibold mb-4">
+        <span>Authoritative Standards &bull; 30 In-Depth Guides &bull; Zero Filler</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight leading-[1.15] mb-4">
+        Authoritative Document Intelligence & Troubleshooting
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
+        Understand how digital files actually work. Explore ISO 32000 PDF internals, Fast Web View streaming, next-gen image codecs, macro-enabled spreadsheets, and practical troubleshooting.
+      </p>
+
+      <!-- Prominent Search Bar -->
+      <SearchBar />
+
+      <!-- Quick topic pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-500">
+        <span class="font-medium text-slate-400">Popular lookups:</span>
+        <a href="/file-extensions/" class="text-blue-700 font-semibold underline">File Directory (A-Z)</a>
+        <span>&bull;</span>
+        <a href="/guides/what-is-a-linearized-pdf/" class="hover:text-blue-700 underline">Fast Web View</a>
+        <span>&bull;</span>
+        <a href="/guides/what-is-a-pdf-x-file/" class="hover:text-blue-700 underline">PDF/X Prepress</a>
+        <span>&bull;</span>
+        <a href="/guides/what-is-an-xlsm-file/" class="hover:text-blue-700 underline">XLSM Macros</a>
+        <span>&bull;</span>
+        <a href="/guides/why-is-pdf-text-showing-as-squares/" class="hover:text-blue-700 underline">Tofu Text Glitch</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Featured Educational Articles Section -->
+    <section class="mb-14" aria-labelledby="featured-heading">
+      <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+        <h2 id="featured-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Featured Educational Guides
+        </h2>
+        <span class="text-xs uppercase tracking-wider text-slate-500 font-sans font-medium">
+          Editorial Highlights
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {featuredGuide && (
+          <div class="lg:col-span-2">
+            <ArticleCard
+              title={featuredGuide.data.title}
+              description={featuredGuide.data.description}
+              slug={featuredGuide.slug}
+              category={featuredGuide.data.category}
+              categoryLabel={featuredGuide.data.categoryLabel}
+              publishedDate={featuredGuide.data.publishedDate}
+              readingTime={featuredGuide.data.readingTime}
+              tags={featuredGuide.data.tags}
+              featured={true}
+            />
+          </div>
+        )}
+
+        <div class="flex flex-col gap-6">
+          {secondaryFeatured.map((guide) => (
+            <ArticleCard
+              title={guide.data.title}
+              description={guide.data.description}
+              slug={guide.slug}
+              category={guide.data.category}
+              categoryLabel={guide.data.categoryLabel}
+              publishedDate={guide.data.publishedDate}
+              readingTime={guide.data.readingTime}
+              tags={guide.data.tags}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Prominent File Extension Directory Feature Callout -->
+    <section class="my-14 bg-gradient-to-r from-navy-950 to-navy-900 text-white rounded-lg p-6 sm:p-10 shadow-sm">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-3">
+            <span>Reference Database</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white mb-2 border-none p-0">
+            A-Z File Extension Directory
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed m-0">
+            Looking up an unknown extension? Explore our comprehensive directory covering document, spreadsheet, presentation, image, audio, video, archive, and data formats with verified compatibility information.
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <a
+            href="/file-extensions/"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors shadow-xs"
+          >
+            <span>Explore 60+ Extensions</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Placement Unit -->
+    <AdPlacement slotId="homepage-middle" format="horizontal" />
+
+    <!-- Browse By Category Section -->
+    <section class="my-14" aria-labelledby="categories-heading">
+      <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+        <h2 id="categories-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Browse by Subject Track
+        </h2>
+        <span class="text-xs uppercase tracking-wider text-slate-500 font-sans font-medium">
+          7 Document Domains
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {categories.map((cat) => (
+          <a
+            href={cat.path}
+            class="group block p-5 bg-white rounded-md border border-slate-200 hover:border-blue-600 hover:shadow-xs transition-all duration-150"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif font-bold text-navy-900 group-hover:text-blue-700 text-lg transition-colors m-0">
+                {cat.name}
+              </h3>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-sans font-medium">
+                {cat.count} {cat.count === 1 ? 'guide' : 'guides'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed m-0 font-sans">
+              {cat.desc}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Popular Troubleshooting Guides -->
+    <section class="my-14" aria-labelledby="troubleshoot-heading">
+      <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+        <h2 id="troubleshoot-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Document Troubleshooting & Diagnostics
+        </h2>
+        <a href="/document-troubleshooting/" class="text-xs font-semibold text-blue-700 hover:underline">
+          View All Troubleshooting Guides &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {troubleshootGuides.slice(0, 3).map((guide) => (
+          <ArticleCard
+            title={guide.data.title}
+            description={guide.data.description}
+            slug={guide.slug}
+            category={guide.data.category}
+            categoryLabel={guide.data.categoryLabel}
+            publishedDate={guide.data.publishedDate}
+            readingTime={guide.data.readingTime}
+            tags={guide.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Popular Document Format Guides -->
+    {formatGuides.length > 0 && (
+      <section class="my-14" aria-labelledby="formats-heading">
+        <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+          <h2 id="formats-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+            Essential Document & Image Format Guides
+          </h2>
+          <a href="/file-formats/" class="text-xs font-semibold text-blue-700 hover:underline">
+            View All Formats &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {formatGuides.slice(0, 3).map((guide) => (
+            <ArticleCard
+              title={guide.data.title}
+              description={guide.data.description}
+              slug={guide.slug}
+              category={guide.data.category}
+              categoryLabel={guide.data.categoryLabel}
+              publishedDate={guide.data.publishedDate}
+              readingTime={guide.data.readingTime}
+              tags={guide.data.tags}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Latest Educational Articles -->
+    <section class="my-14" aria-labelledby="latest-heading">
+      <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+        <h2 id="latest-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Latest Published Articles
+        </h2>
+        <a href="/sitemap/" class="text-xs font-semibold text-blue-700 hover:underline">
+          View Complete Index ({allGuides.length} articles) &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {latestGuides.map((guide) => (
+          <ArticleCard
+            title={guide.data.title}
+            description={guide.data.description}
+            slug={guide.slug}
+            category={guide.data.category}
+            categoryLabel={guide.data.categoryLabel}
+            publishedDate={guide.data.publishedDate}
+            readingTime={guide.data.readingTime}
+            tags={guide.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Explanatory About Section (Editorial Transparency) -->
+    <section class="mt-16 bg-slate-50 border border-slate-200 rounded-lg p-8 sm:p-10">
+      <div class="max-w-3xl">
+        <div class="text-xs uppercase font-bold tracking-wider text-blue-700 mb-2 font-sans">
+          About the Learning Centre
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-navy-950 mb-4">
+          Why Document Knowledge Matters
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+          Every organization, student, and legal team handles digital documents daily, yet when a font refuses to render, an image bloats a file to 50MB, or a government portal rejects an unstandardized PDF, most users find only surface-level marketing advice.
+        </p>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          <strong>iFlexPDF</strong> bridges this gap. We dissect underlying specifications such as ISO 32000 (PDF), ISO 19005 (PDF/A), and W3C image codecs into accessible, actionable guidance so you can make informed decisions about storage, transmission, and archival permanence.
+        </p>
+        <div class="flex flex-wrap gap-4 text-xs font-semibold">
+          <a href="/file-extensions/" class="text-blue-700 hover:text-navy-950 underline">Search File Extension Directory &rarr;</a>
+          <a href="/about/" class="text-blue-700 hover:text-navy-950 underline">Read Our Complete Story &rarr;</a>
+          <a href="/editorial-policy/" class="text-blue-700 hover:text-navy-950 underline">Our Editorial Verification Standards &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

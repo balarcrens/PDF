@@ -1,0 +1,190 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+import AdPlacement from '../components/AdPlacement.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'guides'>;
+  headings: { depth: number; slug: string; text: string }[];
+  relatedGuides?: CollectionEntry<'guides'>[];
+}
+
+const { entry, headings, relatedGuides = [] } = Astro.props;
+const {
+  title,
+  description,
+  category,
+  categoryLabel,
+  publishedDate,
+  updatedDate,
+  author,
+  authorRole,
+  readingTime,
+  tags = [],
+  references = [],
+} = entry.data;
+
+const formattedPublishDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(publishedDate);
+
+const formattedUpdateDate = updatedDate ? new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(updatedDate) : null;
+
+const displayCategory = categoryLabel || category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+const categoryUrl = `/${category}/`;
+
+const breadcrumbItems = [
+  { name: displayCategory, url: categoryUrl },
+  { name: title, url: `/guides/${entry.slug}/` },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  publishedDate={publishedDate}
+  updatedDate={updatedDate}
+  author={author}
+  category={displayCategory}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Breadcrumb Navigation -->
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <!-- Article Header -->
+    <header class="mt-4 pb-8 border-b border-slate-200">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold mb-3">
+        <a
+          href={categoryUrl}
+          class="bg-blue-50 text-blue-800 hover:bg-blue-100 px-3 py-1 rounded transition-colors uppercase tracking-wider font-sans"
+        >
+          {displayCategory}
+        </a>
+        <span class="text-slate-400">&bull;</span>
+        <span class="text-slate-500">{readingTime}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-navy-950 leading-[1.18] mb-4">
+        {title}
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-600 font-sans leading-relaxed mb-6">
+        {description}
+      </p>
+
+      <!-- Byline & Verification Meta -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs">
+            {author.slice(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <div class="font-bold text-navy-900">{author}</div>
+            <div class="text-[11px] text-slate-500">{authorRole}</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:items-end text-xs">
+          <div>Published: <time datetime={publishedDate.toISOString()} class="text-slate-700 font-medium">{formattedPublishDate}</time></div>
+          {formattedUpdateDate && (
+            <div class="text-[11px] text-slate-400 mt-0.5">
+              Verified & updated: <time datetime={updatedDate?.toISOString()}>{formattedUpdateDate}</time>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <!-- Top Ad Placeholder -->
+    <AdPlacement slotId="article-top" format="horizontal" />
+
+    <!-- Table of Contents -->
+    <TableOfContents headings={headings} />
+
+    <!-- Article Content Body -->
+    <div class="article-body max-w-none prose prose-slate mt-8">
+      <slot />
+    </div>
+
+    <!-- Tags -->
+    {tags.length > 0 && (
+      <div class="mt-10 pt-6 border-t border-slate-200">
+        <span class="text-xs uppercase font-bold tracking-wider text-slate-500 mr-2">Topics:</span>
+        <div class="inline-flex flex-wrap gap-2 mt-2 sm:mt-0">
+          {tags.map((tag) => (
+            <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- References & External Standards -->
+    {references && references.length > 0 && (
+      <section class="mt-10 bg-slate-50 border border-slate-200 rounded-md p-6" aria-labelledby="references-heading">
+        <h2 id="references-heading" class="text-base font-serif font-bold text-navy-900 mb-3 border-none p-0 m-0">
+          References & Technical Standards
+        </h2>
+        <p class="text-xs text-slate-500 mb-3">
+          This article is compiled strictly from published specifications, RFCs, and international document standards:
+        </p>
+        <ul class="space-y-1.5 text-xs text-slate-600 m-0 p-0 list-none">
+          {references.map((ref) => (
+            <li class="flex items-start gap-2">
+              <span class="text-blue-700 font-bold">&bull;</span>
+              <a
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-blue-700 hover:text-navy-900 underline break-all"
+              >
+                {ref.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Author Attribution Box -->
+    <AuthorBio author={author} role={authorRole} />
+
+    <!-- Bottom Ad Placeholder -->
+    <AdPlacement slotId="article-bottom" format="horizontal" />
+
+    <!-- Related Articles -->
+    {relatedGuides.length > 0 && (
+      <section class="mt-12 pt-10 border-t border-slate-200">
+        <h2 class="text-2xl font-serif font-bold text-navy-900 mb-6">
+          Related Educational Guides
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {relatedGuides.slice(0, 2).map((guide) => (
+            <ArticleCard
+              title={guide.data.title}
+              description={guide.data.description}
+              slug={guide.slug}
+              category={guide.data.category}
+              categoryLabel={guide.data.categoryLabel}
+              publishedDate={guide.data.publishedDate}
+              readingTime={guide.data.readingTime}
+              tags={guide.data.tags}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
