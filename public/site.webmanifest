@@ -1,0 +1,21 @@
+{
+  "name": "iFlexPDF - Document Knowledge & Learning Centre",
+  "short_name": "iFlexPDF",
+  "description": "Independent digital educational resource for PDF technology, file extensions, and document management.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfdfc",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
