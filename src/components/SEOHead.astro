@@ -92,6 +92,14 @@ const articleSchema = type === 'article' ? {
   <meta name="google-adsense-account" content="ca-pub-2791325015173516" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2791325015173516" crossorigin="anonymous"></script>
   
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCJWX3WS"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  
   {noindex && <meta name="robots" content="noindex, follow" />}
   {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
   
