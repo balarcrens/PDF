@@ -6,38 +6,39 @@ interface Props {
 }
 
 const {
-  slotId = 'default',
+  slotId = '',
   format = 'horizontal',
   className = '',
 } = Astro.props;
 
 const publisherId = 'ca-pub-2791325015173516';
+const hasValidNumericSlot = /^\d+$/.test(slotId);
 ---
 
-<!-- Google AdSense Compliant Unit -->
-<div class={`ad-container my-8 mx-auto text-center ${className}`}>
-  <!-- Policy-compliant label (Google permits only 'Advertisement' or 'Sponsored Links') -->
-  <div class="text-[10px] uppercase tracking-widest text-slate-400 font-sans mb-1 select-none">
-    Advertisement
-  </div>
+{hasValidNumericSlot && (
+  <!-- Google AdSense Compliant Unit -->
+  <aside class={`ad-container my-8 mx-auto text-center ${className}`} aria-label="Advertisement">
+    <div class="text-[10px] uppercase tracking-widest text-slate-400 font-sans mb-1 select-none">
+      Advertisement
+    </div>
 
-  <div class="min-h-[100px] sm:min-h-[250px] w-full flex items-center justify-center bg-slate-50/60 rounded border border-slate-100 overflow-hidden">
-    <!-- Google AdSense Ad Unit -->
-    <ins
-      class="adsbygoogle"
-      style="display:block; text-align:center;"
-      data-ad-client={publisherId}
-      data-ad-slot={slotId !== 'default' ? slotId : undefined}
-      data-ad-format={format === 'in-article' ? 'fluid' : 'auto'}
-      data-ad-layout={format === 'in-article' ? 'in-article' : undefined}
-      data-full-width-responsive="true"
-    ></ins>
-    <script is:inline>
-      try {
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (e) {
-        // Suppress errors if blocked by browser ad-blockers
-      }
-    </script>
-  </div>
-</div>
+    <div class="min-h-[90px] w-full flex items-center justify-center bg-slate-50/40 rounded border border-slate-100 overflow-hidden">
+      <ins
+        class="adsbygoogle"
+        style="display:block; text-align:center;"
+        data-ad-client={publisherId}
+        data-ad-slot={slotId}
+        data-ad-format={format === 'in-article' ? 'fluid' : 'auto'}
+        data-ad-layout={format === 'in-article' ? 'in-article' : undefined}
+        data-full-width-responsive="true"
+      ></ins>
+      <script is:inline>
+        try {
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (e) {
+          // Suppress errors if blocked by browser ad-blockers
+        }
+      </script>
+    </div>
+  </aside>
+)}

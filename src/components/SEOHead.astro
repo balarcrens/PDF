@@ -8,8 +8,11 @@ interface Props {
   updatedDate?: Date;
   author?: string;
   image?: string;
+  imageAlt?: string;
   category?: string;
+  keywords?: string[];
   noindex?: boolean;
+  extraSchemas?: Record<string, any>[];
 }
 
 const {
@@ -21,79 +24,216 @@ const {
   updatedDate,
   author = 'iFlexPDF Editorial Team',
   image = 'https://iflexpdf.online/images/og-default.png',
+  imageAlt = 'iFlexPDF — Document Knowledge & Learning Centre',
   category,
+  keywords = [],
   noindex = false,
+  extraSchemas = [],
 } = Astro.props;
 
+const siteUrl = 'https://iflexpdf.online';
 const siteName = 'iFlexPDF';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 
-// Build JSON-LD structured data
+const defaultKeywords = [
+  'PDF guide',
+  'what is a PDF file',
+  'PDF/A archival standard',
+  'searchable PDF OCR',
+  'file extension directory',
+  'document formats',
+  'WEBP vs AVIF',
+  'HEIC file format',
+  'XLSX vs XLSB',
+  'fix unsearchable PDF',
+];
+
+const metaKeywords = keywords.length > 0 ? keywords : (isHome ? defaultKeywords : []);
+
+// Normalize canonical URL (keep query string out, consistent trailing slash)
+const cleanCanonical = (() => {
+  try {
+    const u = new URL(canonicalUrl, siteUrl);
+    u.search = '';
+    u.hash = '';
+    if (!u.pathname.endsWith('/') && !u.pathname.includes('.')) {
+      u.pathname = `${u.pathname}/`;
+    }
+    return u.toString();
+  } catch {
+    return canonicalUrl;
+  }
+})();
+
 const organizationSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
   name: 'iFlexPDF',
-  url: 'https://iflexpdf.online',
-  logo: 'https://iflexpdf.online/favicon.png',
-  description: 'Independent digital educational resource for PDF technology, file extensions, and document management.',
-  publishingPrinciples: 'https://iflexpdf.online/editorial-policy/',
+  alternateName: 'iFlexPDF Document Knowledge & Learning Centre',
+  url: siteUrl,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${siteUrl}/#logo`,
+    url: `${siteUrl}/favicon.png`,
+    contentUrl: `${siteUrl}/favicon.png`,
+    width: 512,
+    height: 512,
+    caption: 'iFlexPDF Logo',
+  },
+  image: { '@id': `${siteUrl}/#logo` },
+  description:
+    'Independent digital educational publication covering PDF standards (ISO 32000), file extensions, document formats, OCR technology, and document troubleshooting.',
+  publishingPrinciples: `${siteUrl}/editorial-policy/`,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      email: 'editorial@iflexpdf.online',
+      url: `${siteUrl}/contact/`,
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'contact@iflexpdf.online',
+      url: `${siteUrl}/contact/`,
+      availableLanguage: ['English'],
+    },
+  ],
 };
 
 const websiteSchema = {
-  '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
   name: 'iFlexPDF',
-  url: 'https://iflexpdf.online',
-  description: 'Document Knowledge & Learning Centre for PDFs, file extensions, and document technology.',
-  publisher: {
-    '@type': 'Organization',
-    name: 'iFlexPDF',
+  alternateName: 'iFlexPDF Learning Centre',
+  url: siteUrl,
+  inLanguage: 'en-US',
+  description:
+    'Document Knowledge & Learning Centre for PDFs, file extensions, image codecs, OCR technology, and document management.',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${siteUrl}/file-extensions/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
   },
 };
 
-const articleSchema = type === 'article' ? {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline: title,
-  description: description,
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': canonicalUrl,
-  },
-  author: {
-    '@type': 'Organization',
-    name: author,
-    url: 'https://iflexpdf.online/about/',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'iFlexPDF',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://iflexpdf.online/favicon.png',
+const primaryImageSchema = {
+  '@type': 'ImageObject',
+  '@id': `${cleanCanonical}#primaryimage`,
+  url: image,
+  contentUrl: image,
+  width: 1200,
+  height: 630,
+  caption: imageAlt,
+};
+
+const webPageSchema = {
+  '@type': isHome ? 'CollectionPage' : 'WebPage',
+  '@id': `${cleanCanonical}#webpage`,
+  url: cleanCanonical,
+  name: fullTitle,
+  description,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${siteUrl}/#website` },
+  about: { '@id': `${siteUrl}/#organization` },
+  primaryImageOfPage: { '@id': `${cleanCanonical}#primaryimage` },
+  ...(isHome && {
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Core Document & File Format Knowledge Tracks',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      numberOfItems: 8,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'A-Z File Extension Directory', url: `${siteUrl}/file-extensions/` },
+        { '@type': 'ListItem', position: 2, name: 'PDF Guides & ISO 32000 Standards', url: `${siteUrl}/pdf-guides/` },
+        { '@type': 'ListItem', position: 3, name: 'Office & Open Document File Formats', url: `${siteUrl}/file-formats/` },
+        { '@type': 'ListItem', position: 4, name: 'Modern Image Formats & Codecs (WEBP, AVIF, HEIC)', url: `${siteUrl}/image-formats/` },
+        { '@type': 'ListItem', position: 5, name: 'Document Technology & OCR Engines', url: `${siteUrl}/document-technology/` },
+        { '@type': 'ListItem', position: 6, name: 'Document Security, Redaction & Metadata', url: `${siteUrl}/document-security/` },
+        { '@type': 'ListItem', position: 7, name: 'PDF & Document Troubleshooting', url: `${siteUrl}/document-troubleshooting/` },
+        { '@type': 'ListItem', position: 8, name: 'Document Archiving & Retention Management', url: `${siteUrl}/document-management/` },
+      ],
     },
-  },
-  datePublished: publishedDate ? publishedDate.toISOString() : undefined,
-  dateModified: updatedDate ? updatedDate.toISOString() : (publishedDate ? publishedDate.toISOString() : undefined),
-  articleSection: category,
-} : null;
+  }),
+};
+
+const articleSchema =
+  type === 'article'
+    ? {
+        '@type': 'TechArticle',
+        '@id': `${cleanCanonical}#article`,
+        headline: title,
+        description,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntityOfPage: { '@id': `${cleanCanonical}#webpage` },
+        image: { '@id': `${cleanCanonical}#primaryimage` },
+        author: {
+          '@type': 'Organization',
+          name: author,
+          url: `${siteUrl}/about/`,
+        },
+        publisher: { '@id': `${siteUrl}/#organization` },
+        ...(publishedDate && { datePublished: publishedDate.toISOString() }),
+        ...(updatedDate
+          ? { dateModified: updatedDate.toISOString() }
+          : publishedDate
+            ? { dateModified: publishedDate.toISOString() }
+            : {}),
+        ...(category && { articleSection: category }),
+        ...(metaKeywords.length > 0 && { keywords: metaKeywords.join(', ') }),
+      }
+    : null;
+
+const graphNodes: Record<string, any>[] = [
+  organizationSchema,
+  websiteSchema,
+  primaryImageSchema,
+  webPageSchema,
+  ...(articleSchema ? [articleSchema] : []),
+  ...extraSchemas,
+];
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+};
 ---
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1d3a" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="canonical" href={cleanCanonical} />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-  
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+
+  <!-- Performance & Font Loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  
+  {metaKeywords.length > 0 && <meta name="keywords" content={metaKeywords.join(', ')} />}
+  <meta name="author" content={author} />
+
   <!-- Google AdSense Verification & Ad Library -->
   <meta name="google-adsense-account" content="ca-pub-2791325015173516" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2791325015173516" crossorigin="anonymous"></script>
-  
+
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCJWX3WS"></script>
   <script is:inline>
@@ -101,18 +241,25 @@ const articleSchema = type === 'article' ? {
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  
-  {noindex && <meta name="robots" content="noindex, follow" />}
-  {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
-  
+
+  {noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  )}
+
   <!-- Open Graph / Facebook -->
+  <meta property="og:locale" content="en_US" />
   <meta property="og:type" content={type} />
-  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:url" content={cleanCanonical} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:site_name" content={siteName} />
   <meta property="og:image" content={image} />
-  
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+
   {type === 'article' && publishedDate && (
     <meta property="article:published_time" content={publishedDate.toISOString()} />
   )}
@@ -125,18 +272,15 @@ const articleSchema = type === 'article' ? {
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content={canonicalUrl} />
+  <meta name="twitter:url" content={cleanCanonical} />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
 
   <!-- RSS Feed Link -->
   <link rel="alternate" type="application/rss+xml" title="iFlexPDF Document Guides RSS Feed" href="/rss.xml" />
 
-  <!-- Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-  {articleSchema && (
-    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  )}
+  <!-- Structured Data (JSON-LD @graph) -->
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
 </head>

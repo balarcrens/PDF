@@ -25,8 +25,16 @@ const {
   authorRole,
   readingTime,
   tags = [],
+  keywords = [],
+  primaryKeyword,
   references = [],
 } = entry.data;
+
+const allKeywords = Array.from(new Set([
+  ...(primaryKeyword ? [primaryKeyword] : []),
+  ...keywords,
+  ...tags,
+]));
 
 const formattedPublishDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -57,6 +65,7 @@ const breadcrumbItems = [
   updatedDate={updatedDate}
   author={author}
   category={displayCategory}
+  keywords={allKeywords}
 >
   <article class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
     <!-- Breadcrumb Navigation -->

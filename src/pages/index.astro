@@ -32,31 +32,89 @@ const troubleshootGuides = sortedGuides.filter((g) =>
 );
 
 const categories = [
-  { name: 'PDF Guides', path: '/pdf-guides/', count: allGuides.filter(g => g.data.category === 'pdf-guides').length, desc: 'ISO 32000 specs, linearization, page boxes, PDF/X, and flattening.' },
-  { name: 'File Formats', path: '/file-formats/', count: allGuides.filter(g => g.data.category === 'file-formats').length, desc: 'Office XML, spreadsheet architectures (ODT, XLSX, XLSM, XLSB, CSV, ODS).' },
-  { name: 'Image Formats', path: '/image-formats/', count: allGuides.filter(g => g.data.category === 'image-formats').length, desc: 'Next-generation codecs: WEBP, HEIC, AVIF, RAW sensor dumps, and PSD.' },
-  { name: 'Document Technology', path: '/document-technology/', count: allGuides.filter(g => g.data.category === 'document-technology').length, desc: 'OCR engines, invisible coordinate layers, and PDF/A archiving.' },
-  { name: 'Document Security', path: '/document-security/', count: allGuides.filter(g => g.data.category === 'document-security').length, desc: 'Metadata sanitization, XMP streams, and true redaction vs optical masks.' },
-  { name: 'Troubleshooting', path: '/document-troubleshooting/', count: allGuides.filter(g => g.data.category === 'document-troubleshooting').length, desc: 'Fixing blurry text, tofu square glyphs, unsearchable PDFs, and missing fonts.' },
-  { name: 'Management', path: '/document-management/', count: allGuides.filter(g => g.data.category === 'document-management').length, desc: 'Archival governance, retention compliance, and document lifecycles.' },
+  { name: 'PDF Guides', path: '/pdf-guides/', count: allGuides.filter(g => g.data.category === 'pdf-guides').length, desc: 'ISO 32000 specs, Fast Web View linearization, page boxes, PDF/X, and flattening.' },
+  { name: 'File Formats', path: '/file-formats/', count: allGuides.filter(g => g.data.category === 'file-formats').length, desc: 'Office Open XML & spreadsheets (DOC, ODT, XLSX, XLSM, XLSB, CSV, ODS).' },
+  { name: 'Image Formats', path: '/image-formats/', count: allGuides.filter(g => g.data.category === 'image-formats').length, desc: 'Next-gen web & mobile codecs: WEBP, HEIC, AVIF, RAW sensor files, GIF, and PSD.' },
+  { name: 'Document Technology', path: '/document-technology/', count: allGuides.filter(g => g.data.category === 'document-technology').length, desc: 'OCR text recognition engines, invisible text layers, and ISO 19005 PDF/A archiving.' },
+  { name: 'Document Security', path: '/document-security/', count: allGuides.filter(g => g.data.category === 'document-security').length, desc: 'PDF metadata sanitization, XMP streams, and true redaction vs visual masking.' },
+  { name: 'Troubleshooting', path: '/document-troubleshooting/', count: allGuides.filter(g => g.data.category === 'document-troubleshooting').length, desc: 'Fix blurry PDFs, square tofu glyphs, unsearchable scans, and missing fonts.' },
+  { name: 'Management', path: '/document-management/', count: allGuides.filter(g => g.data.category === 'document-management').length, desc: 'Archival governance, retention compliance, and digital document lifecycles.' },
+];
+
+const formatComparisonRows = [
+  { ext: '.PDF', slug: 'what-is-a-pdf-file', standard: 'ISO 32000-2', bestFor: 'Fixed-layout sharing, contracts & forms', compression: 'Flate / JPEG / JBIG2', searchable: 'Yes (vector text or OCR)' },
+  { ext: '.PDF/A', slug: 'pdf-vs-pdf-a', standard: 'ISO 19005', bestFor: 'Legal, tax & long-term archiving', compression: 'Lossless / embedded fonts', searchable: 'Yes (self-contained)' },
+  { ext: '.XLSX / .XLSB', slug: 'what-is-an-xlsx-file', standard: 'ECMA-376 / Binary', bestFor: 'Financial models & large workbooks', compression: 'ZIP XML / Binary BIFF12', searchable: 'Yes (structured cells)' },
+  { ext: '.AVIF', slug: 'what-is-an-avif-file', standard: 'AV1 Image (AOM)', bestFor: 'Ultra-compact modern web photography', compression: 'Lossy & Lossless AV1', searchable: 'N/A (Raster)' },
+  { ext: '.WEBP', slug: 'what-is-a-webp-file', standard: 'VP8 / RIFF', bestFor: 'Fast-loading website graphics & SEO', compression: 'Lossy, Lossless & Alpha', searchable: 'N/A (Raster)' },
+  { ext: '.HEIC', slug: 'what-is-a-heic-file', standard: 'ISO/IEC 23008-12', bestFor: 'iPhone & iOS high-efficiency photos', compression: 'HEVC (H.265)', searchable: 'N/A (Container)' },
+];
+
+const homepageFaqs = [
+  {
+    q: 'What is the difference between a standard PDF and a PDF/A file?',
+    a: 'A standard PDF (ISO 32000) can reference external fonts, include JavaScript, or rely on device-dependent color profiles. PDF/A (ISO 19005) is an archival subset that requires all fonts, color profiles, and metadata to be embedded inside the file so it renders identically decades from now.',
+  },
+  {
+    q: 'Why can’t I search or select text inside some PDF documents?',
+    a: 'When a paper document is scanned or exported as a flat image, the PDF only stores a raster picture of the page with zero character data. Running Optical Character Recognition (OCR) adds an invisible Unicode text layer aligned behind the image, or fixing missing ToUnicode CMaps restores Ctrl+F search.',
+  },
+  {
+    q: 'Which image format is smaller and better for web performance: WEBP or AVIF?',
+    a: 'AVIF (based on the AV1 video codec) generally achieves 20–30% smaller file sizes than WEBP at equivalent visual quality and supports 10-bit/12-bit HDR color, while WEBP offers near-universal legacy browser support and faster encoding speeds.',
+  },
+  {
+    q: 'How do I identify an unknown file extension safely?',
+    a: 'Check our A-Z File Extension Directory to verify a file extension’s official MIME type, underlying ISO or vendor specification, and trusted compatible applications before opening an unfamiliar attachment.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': 'https://iflexpdf.online/#faq',
+  mainEntity: homepageFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const homepageKeywords = [
+  'PDF guide',
+  'what is a PDF file',
+  'PDF vs PDF/A',
+  'searchable PDF OCR',
+  'fix unsearchable PDF',
+  'linearized PDF Fast Web View',
+  'file extension directory',
+  'WEBP vs AVIF',
+  'HEIC file format',
+  'XLSX XLSM XLSB comparison',
+  'PDF text showing as squares',
+  'document formats knowledge base',
 ];
 ---
 
 <BaseLayout
-  title="iFlexPDF | Document Knowledge & Learning Centre"
-  description="Independent digital educational publication dedicated to PDF standards, document formats, image compression, OCR technology, and troubleshooting."
+  title="iFlexPDF | PDF Standards, File Extensions & Document Knowledge Centre"
+  description="Authoritative guides on PDF standards (ISO 32000), PDF/A archiving, searchable OCR PDFs, file extensions (XLSX, XLSM, WEBP, AVIF, HEIC), and document troubleshooting."
+  keywords={homepageKeywords}
+  extraSchemas={[faqSchema]}
 >
   <!-- Hero Section with Search -->
   <section class="bg-gradient-to-b from-slate-50 to-[#fdfdfc] border-b border-slate-200 py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-xs font-semibold mb-4">
-        <span>Authoritative Standards &bull; 30 In-Depth Guides &bull; Zero Filler</span>
+        <span>ISO Standards &bull; {allGuides.length} In-Depth Guides &bull; 60+ File Extensions</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight leading-[1.15] mb-4">
-        Authoritative Document Intelligence & Troubleshooting
+        Authoritative PDF Standards, File Formats &amp; Document Intelligence
       </h1>
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
-        Understand how digital files actually work. Explore ISO 32000 PDF internals, Fast Web View streaming, next-gen image codecs, macro-enabled spreadsheets, and practical troubleshooting.
+        Understand how digital files actually work. Explore ISO 32000 PDF internals, PDF/A archival compliance, OCR text layers, modern image codecs (WEBP, AVIF, HEIC), Excel formats, and practical troubleshooting.
       </p>
 
       <!-- Prominent Search Bar -->
@@ -69,11 +127,11 @@ const categories = [
         <span>&bull;</span>
         <a href="/guides/what-is-a-linearized-pdf/" class="hover:text-blue-700 underline">Fast Web View</a>
         <span>&bull;</span>
-        <a href="/guides/what-is-a-pdf-x-file/" class="hover:text-blue-700 underline">PDF/X Prepress</a>
+        <a href="/guides/pdf-vs-pdf-a/" class="hover:text-blue-700 underline">PDF vs PDF/A</a>
         <span>&bull;</span>
-        <a href="/guides/what-is-an-xlsm-file/" class="hover:text-blue-700 underline">XLSM Macros</a>
+        <a href="/guides/what-is-an-avif-file/" class="hover:text-blue-700 underline">AVIF vs WEBP</a>
         <span>&bull;</span>
-        <a href="/guides/why-is-pdf-text-showing-as-squares/" class="hover:text-blue-700 underline">Tofu Text Glitch</a>
+        <a href="/guides/why-cant-i-search-text-in-a-pdf/" class="hover:text-blue-700 underline">Fix Unsearchable PDF</a>
       </div>
     </div>
   </section>
@@ -124,7 +182,7 @@ const categories = [
       </div>
     </section>
 
-    <!-- NEW: Prominent File Extension Directory Feature Callout -->
+    <!-- Prominent File Extension Directory Feature Callout -->
     <section class="my-14 bg-gradient-to-r from-navy-950 to-navy-900 text-white rounded-lg p-6 sm:p-10 shadow-sm">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="max-w-2xl">
@@ -135,7 +193,7 @@ const categories = [
             A-Z File Extension Directory
           </h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed m-0">
-            Looking up an unknown extension? Explore our comprehensive directory covering document, spreadsheet, presentation, image, audio, video, archive, and data formats with verified compatibility information.
+            Looking up an unknown extension? Explore our comprehensive directory covering document, spreadsheet, presentation, image, audio, video, archive, and data formats with verified compatibility and MIME type details.
           </p>
         </div>
         <div class="flex-shrink-0">
@@ -150,8 +208,47 @@ const categories = [
       </div>
     </section>
 
-    <!-- Ad Placement Unit -->
-    <AdPlacement slotId="homepage-middle" format="horizontal" />
+    <!-- Responsive Quick Comparison Table -->
+    <section class="my-14" aria-labelledby="comparison-heading">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <h2 id="comparison-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Popular Document &amp; Image Format Reference
+        </h2>
+        <span class="text-xs text-slate-500 font-sans">
+          Swipe horizontally on mobile &rarr;
+        </span>
+      </div>
+
+      <div class="table-container" role="region" tabindex="0" aria-label="Popular Document and Image Format Comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Specification</th>
+              <th>Primary Use Case</th>
+              <th>Compression / Engine</th>
+              <th>Searchable Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            {formatComparisonRows.map((row) => (
+              <tr>
+                <td class="font-mono font-bold text-navy-900">
+                  <a href={`/guides/${row.slug}/`} class="text-blue-700 hover:underline">{row.ext}</a>
+                </td>
+                <td>{row.standard}</td>
+                <td>{row.bestFor}</td>
+                <td>{row.compression}</td>
+                <td>{row.searchable}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ad Placement Unit (renders only when numeric AdSense slot is set; Auto Ads active in head) -->
+    <AdPlacement format="horizontal" />
 
     <!-- Browse By Category Section -->
     <section class="my-14" aria-labelledby="categories-heading">
@@ -190,7 +287,7 @@ const categories = [
     <section class="my-14" aria-labelledby="troubleshoot-heading">
       <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
         <h2 id="troubleshoot-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
-          Document Troubleshooting & Diagnostics
+          Document Troubleshooting &amp; Diagnostics
         </h2>
         <a href="/document-troubleshooting/" class="text-xs font-semibold text-blue-700 hover:underline">
           View All Troubleshooting Guides &rarr;
@@ -218,7 +315,7 @@ const categories = [
       <section class="my-14" aria-labelledby="formats-heading">
         <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
           <h2 id="formats-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
-            Essential Document & Image Format Guides
+            Essential Document &amp; Image Format Guides
           </h2>
           <a href="/file-formats/" class="text-xs font-semibold text-blue-700 hover:underline">
             View All Formats &rarr;
@@ -265,6 +362,31 @@ const categories = [
             readingTime={guide.data.readingTime}
             tags={guide.data.tags}
           />
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ Section (Matches FAQPage JSON-LD in <head>) -->
+    <section class="my-14" aria-labelledby="faq-heading">
+      <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
+        <h2 id="faq-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          Frequently Asked Questions
+        </h2>
+        <span class="text-xs uppercase tracking-wider text-slate-500 font-sans font-medium">
+          Quick Answers
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {homepageFaqs.map((faq) => (
+          <div class="bg-white border border-slate-200 rounded-md p-5">
+            <h3 class="text-base font-serif font-bold text-navy-950 mb-2 mt-0">
+              {faq.q}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed m-0">
+              {faq.a}
+            </p>
+          </div>
         ))}
       </div>
     </section>

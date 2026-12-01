@@ -288,6 +288,13 @@ const totalExtensions = fileExtensionsData.length;
     }
   }
 
+  // Initialize from ?q= URL search parameter (supports WebSite SearchAction)
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && searchInput) {
+    searchInput.value = initialQuery;
+    applyFilters();
+  }
+
   // Search input event
   searchInput?.addEventListener('input', applyFilters);
 
