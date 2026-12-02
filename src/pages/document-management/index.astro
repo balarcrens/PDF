@@ -40,13 +40,27 @@ const relatedTracks = [
       </p>
     </header>
 
-    <div class="mb-10 p-5 bg-slate-50 border border-slate-200 rounded-md">
+    <div class="mb-10 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-md space-y-3">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-navy-900 mb-2 font-sans">
-        Digital Archiving & Institutional Continuity
+        Digital Archiving, Compression &amp; Institutional Continuity
       </h2>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Enterprise and academic repositories cannot afford format obsolescence. Document management combines rigorous indexing, machine-readable OCR layers, and open standards like PDF/A and ODF to guarantee that files created today will remain legible and legally admissible thirty years from now.
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+        Enterprise and academic repositories cannot afford format obsolescence or bloated storage. Effective document management pairs deterministic ISO 8601 naming conventions and smart PDF optimization (150–300 DPI, font subsetting) with open archival standards like PDF/A and ODF so files created today remain legible decades from now.
       </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">ISO 8601 Naming</div>
+          <div class="text-slate-500">Start filenames with <code>YYYY-MM-DD</code> and padded versions (<code>v01</code>) for chronological sorting.</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">Lossless Optimization</div>
+          <div class="text-slate-500">Subset embedded fonts and strip app edit blobs while keeping vector typography crisp.</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">Archival Retention</div>
+          <div class="text-slate-500">Convert finalized compliance records to PDF/A-1b or PDF/A-2b with embedded metadata.</div>
+        </div>
+      </div>
     </div>
 
     <section aria-labelledby="articles-heading">

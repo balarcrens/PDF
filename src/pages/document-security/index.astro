@@ -42,13 +42,27 @@ const relatedTracks = [
       </p>
     </header>
 
-    <div class="mb-10 p-5 bg-slate-50 border border-slate-200 rounded-md">
+    <div class="mb-10 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-md space-y-3">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-navy-900 mb-2 font-sans">
         True Document Sanitization vs Optical Masks
       </h2>
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        One of the most dangerous misconceptions in document workflows is drawing a black rectangle over sensitive text. In a PDF, placing a black vector over text merely occludes the visual layer; the underlying text characters remain fully selectable and searchable. Learn true metadata purging, cryptographically sound permissions, and verifiable document sanitization.
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+        One of the most dangerous misconceptions in document workflows is drawing a black rectangle over sensitive text. In a PDF, placing a black vector over text merely occludes the visual layer; the underlying text characters remain fully selectable and searchable. Learn true metadata purging, AES-256 encryption standards, owner vs user password differences, and verifiable document sanitization.
       </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">1. AES-256 Encryption</div>
+          <div class="text-slate-500">Use a strong document open password with PDF 2.0 / Acrobat X compatibility; avoid legacy RC4.</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">2. True Stream Redaction</div>
+          <div class="text-slate-500">Excise glyph operators from the content stream rather than drawing black annotation boxes.</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded p-3">
+          <div class="font-bold text-navy-900 mb-1">3. XMP &amp; Revision Scrubbing</div>
+          <div class="text-slate-500">Purge author footprints, comments, and incremental updates before external distribution.</div>
+        </div>
+      </div>
     </div>
 
     <section aria-labelledby="articles-heading">

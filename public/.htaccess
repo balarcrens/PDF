@@ -20,14 +20,24 @@
 # Custom Error Document
 ErrorDocument 404 /404.html
 
-# Correct MIME Types for AdSense, Sitemaps, and Feeds
+# Correct MIME Types for AdSense, Sitemaps, Icons, and Feeds
 <IfModule mod_mime.c>
   AddType text/plain .txt
   AddType application/xml .xml
   AddType application/rss+xml .xml
   AddType image/svg+xml .svg
+  AddType image/x-icon .ico
   AddType application/manifest+json .webmanifest .json
 </IfModule>
+
+# Service Worker (Monetag)
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Content-Type "application/javascript; charset=utf-8"
+    Header set Service-Worker-Allowed "/"
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </IfModule>
+</Files>
 
 # AdSense ads.txt Configuration
 <Files "ads.txt">

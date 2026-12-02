@@ -87,27 +87,29 @@ const secondaryNav = [
             aria-expanded="false"
           >
             <span>More</span>
-            <svg class="w-4 h-4 text-slate-500 group-hover:rotate-180 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-500 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           
-          <div class="absolute right-0 top-full mt-1 w-56 bg-white border border-slate-200 rounded-md shadow-lg py-2 hidden group-hover:block z-50">
-            <div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              More Tracks
-            </div>
-            {secondaryNav.map((item) => (
-              <a
-                href={item.href}
-                class="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-950 transition-colors"
-              >
-                {item.label}
+          <div class="absolute right-0 top-full pt-1 w-56 hidden group-hover:block group-focus-within:block z-50">
+            <div class="bg-white border border-slate-200 rounded-md shadow-lg py-2">
+              <div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                More Tracks
+              </div>
+              {secondaryNav.map((item) => (
+                <a
+                  href={item.href}
+                  class="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-navy-950 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div class="border-t border-slate-100 my-1"></div>
+              <a href="/sitemap/" class="block px-3 py-2 text-xs text-blue-700 hover:bg-blue-50 font-medium">
+                Browse Complete Sitemap &rarr;
               </a>
-            ))}
-            <div class="border-t border-slate-100 my-1"></div>
-            <a href="/sitemap/" class="block px-3 py-2 text-xs text-blue-700 hover:bg-blue-50 font-medium">
-              Browse Complete Sitemap &rarr;
-            </a>
+            </div>
           </div>
         </div>
       </nav>
@@ -122,16 +124,18 @@ const secondaryNav = [
         <a href="/document-troubleshooting/" class="px-2.5 py-1.5 rounded text-slate-700 hover:bg-slate-50">Fixes</a>
         
         <div class="relative group">
-          <button class="px-2.5 py-1.5 text-slate-700 hover:bg-slate-50 rounded flex items-center gap-1">
+          <button type="button" class="px-2.5 py-1.5 text-slate-700 hover:bg-slate-50 rounded flex items-center gap-1 focus:outline-none">
             <span>More</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div class="absolute right-0 top-full mt-1 w-52 bg-white border border-slate-200 rounded-md shadow-lg py-2 hidden group-hover:block z-50">
-            <a href="/document-technology/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Technology</a>
-            <a href="/document-security/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Security</a>
-            <a href="/document-management/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Management</a>
-            <a href="/about/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">About iFlexPDF</a>
-            <a href="/sitemap/" class="block px-3 py-1.5 text-xs text-blue-700 hover:bg-blue-50 font-medium">All Topics</a>
+          <div class="absolute right-0 top-full pt-1 w-52 hidden group-hover:block group-focus-within:block z-50">
+            <div class="bg-white border border-slate-200 rounded-md shadow-lg py-2">
+              <a href="/document-technology/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Technology</a>
+              <a href="/document-security/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Security</a>
+              <a href="/document-management/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">Document Management</a>
+              <a href="/about/" class="block px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50">About iFlexPDF</a>
+              <a href="/sitemap/" class="block px-3 py-1.5 text-xs text-blue-700 hover:bg-blue-50 font-medium">All Topics</a>
+            </div>
           </div>
         </div>
       </nav>

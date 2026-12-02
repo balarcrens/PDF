@@ -3,6 +3,10 @@ import type { APIRoute } from 'astro';
 const robotsTxt = `User-agent: *
 Allow: /
 
+# Google Favicon & Image Crawlers
+User-agent: Googlebot-Image
+Allow: /
+
 # Google AdSense Crawlers
 User-agent: Mediapartners-Google
 Allow: /
