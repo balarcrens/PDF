@@ -18,7 +18,7 @@ interface Props {
 const {
   title,
   description,
-  canonicalUrl = Astro.url.href,
+  canonicalUrl = new URL(Astro.url.pathname, "https://iflexpdf.online").href;
   type = 'website',
   publishedDate,
   updatedDate,
