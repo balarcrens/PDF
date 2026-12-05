@@ -100,5 +100,5 @@ Default export profiles in some software tools configure font embedding to "subs
 ## Practical Recommendations
 
 1. **Always Embed Fonts:** When exporting from desktop publishing or office suites, verify that font embedding is enabled.
-2. **Use PDF/A for Legal & Government Records:** If documents must be preserved for decades, choose PDF/A-1b or PDF/A-2b.
-3. **Compress Responsibly:** Downsampling 600 DPI images to 300 DPI for print or 150 DPI for screens reduces file bulk without harming legibility.
+2. **Use [PDF/A](/guides/pdf-vs-pdf-a/) for Legal & Government Records:** If documents must be preserved for decades, choose PDF/A-1b or PDF/A-2b (or [PDF/X](/guides/what-is-a-pdf-x-file/) for commercial press output).
+3. **Compress Responsibly:** Follow safe [PDF compression practices](/guides/pdf-compression-and-file-size-optimization/)—downsampling 600 DPI images to 300 DPI for print or 150 DPI for screens reduces file bulk without harming legibility.

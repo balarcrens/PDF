@@ -79,5 +79,5 @@ If XLSB is faster and smaller, why didn't Microsoft make it the universal defaul
 
 ## When Should You Use XLSB?
 
-- **Use XLSB if:** You are working locally in Microsoft Excel with massive datasets, heavy financial models, complex VBA macros, or workbooks that take forever to save.
-- **Stick with XLSX if:** You need to share the file with colleagues using Google Sheets, upload to automated web pipelines, or require standard open archival formats.
+- **Use XLSB if:** You are working locally in Microsoft Excel with massive datasets, heavy financial models, complex VBA macros (similar to [`.xlsm`](/guides/what-is-an-xlsm-file/)), or workbooks that take forever to save.
+- **Stick with [XLSX](/guides/what-is-an-xlsx-file/) if:** You need to share the file with colleagues using Google Sheets, upload to automated web pipelines, or require standard open archival formats (or [`.csv`](/guides/what-is-a-csv-file/) for raw data interchange).

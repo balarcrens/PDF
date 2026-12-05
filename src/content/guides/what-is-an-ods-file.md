@@ -22,7 +22,7 @@ references:
     url: "https://documentation.libreoffice.org/en/english-documentation/calc/"
 ---
 
-When downloading public datasets from European governments, academic research portals, or municipal databases, you will frequently find tables saved with the `.ods` extension rather than Microsoft's proprietary `.xlsx`.
+When downloading public datasets from European governments, academic research portals, or municipal databases, you will frequently find tables saved with the `.ods` extension rather than Microsoft's proprietary [`.xlsx`](/guides/what-is-an-xlsx-file/) or plain-text [`.csv`](/guides/what-is-a-csv-file/). (See also [`.odt`](/guides/what-is-an-odt-file/) and [`.odp`](/guides/what-is-an-odp-file/) in the OpenDocument suite.)
 
 What is an ODS file, why is it considered the global benchmark for open, vendor-neutral spreadsheet data, and how does its internal XML architecture compare to Excel?
 

@@ -90,4 +90,4 @@ Modern web platforms (including X/Twitter, Reddit, and Imgur) rarely serve actua
     <source src="animation.mp4" type="video/mp4">
   </video>
   ```
-This delivers fluid, high-fidelity color while saving up to 90% of user data bandwidth.
+This delivers fluid, high-fidelity color while saving up to 90% of user data bandwidth. For static web images and transparent graphics, compare modern alternatives like [WEBP](/guides/what-is-a-webp-file/), [AVIF](/guides/what-is-an-avif-file/), and [SVG vs. PNG vs. WEBP](/guides/svg-vs-png-vs-webp-for-documents-and-web/).

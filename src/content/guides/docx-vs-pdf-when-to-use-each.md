@@ -50,10 +50,10 @@ The fundamental difference lies in how each format positions content:
 ## When You Should Always Send a PDF
 
 1. **Final Contracts, Resumes, & Invoices:** Ensures margins, signatures, and tables never wrap onto an awkward extra page on the recipient's screen.
-2. **Cross-Platform Sharing & Mobile Reading:** Every smartphone and browser opens PDFs immediately without formatting glitches or missing fonts.
-3. **Print Production & Archiving:** PDF/X preserves CMYK color and bleed boxes for commercial presses; PDF/A locks compliance records for decades.
-4. **Confidentiality & Metadata Control:** DOCX files retain hidden revision history, author comments, and deleted drafts unless scrubbed; finalized PDFs (especially after sanitization) prevent accidental exposure of editing history.
+2. **Cross-Platform Sharing & Mobile Reading:** Every smartphone and browser opens [PDF files](/guides/what-is-a-pdf-file/) immediately without formatting glitches or [missing font substitutions](/guides/why-are-fonts-missing-in-my-pdf/).
+3. **Print Production & Archiving:** [PDF/X](/guides/what-is-a-pdf-x-file/) preserves CMYK color and bleed boxes for commercial presses; [PDF/A](/guides/pdf-vs-pdf-a/) locks compliance records for decades.
+4. **Confidentiality & Metadata Control:** DOCX files retain hidden revision history, author comments, and deleted drafts unless scrubbed; finalized PDFs—especially after removing [XMP metadata](/guides/what-is-pdf-metadata/) and applying [true content-stream redaction](/guides/true-pdf-redaction-vs-black-boxes/)—prevent accidental exposure of editing history.
 
 ## Common Mistake: Discarding the DOCX Master
 
-Treat DOCX and PDF as complementary stages rather than replacements. Always archive your editable `.docx` (or `.odt`) master in a working directory, and generate a fresh `.pdf` whenever you need a reliable snapshot for external review, signature, or publication.
+Treat DOCX and PDF as complementary stages rather than replacements. Always archive your editable `.docx` (or [OpenDocument `.odt`](/guides/what-is-an-odt-file/)) master in a working directory, and generate a fresh `.pdf` whenever you need a reliable snapshot for external review, signature, or publication. If you receive a PDF that must be edited extensively and have lost the source file, verify whether the PDF contains selectable vector text or is a [flat scanned image](/guides/searchable-pdf-vs-scanned-pdf/) before attempting conversion.

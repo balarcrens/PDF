@@ -22,7 +22,7 @@ references:
     url: "https://www.rfc-editor.org/rfc/rfc7233"
 ---
 
-When you open a 500-page document or a 200MB technical manual in a web browser, does your browser wait several minutes to download the entire file before displaying page 1? Or does page 1 appear almost instantaneously, allowing you to begin reading while the remaining 499 pages download seamlessly in the background?
+When you open a 500-page document or a 200MB technical manual in a web browser, does your browser wait several minutes to download the entire file before displaying page 1? Or does page 1 appear almost instantaneously, allowing you to begin reading while the remaining 499 pages download seamlessly in the background? That behavior comes from **linearization** in the [PDF file format](/guides/what-is-a-pdf-file/), often paired with [safe PDF size optimization](/guides/pdf-compression-and-file-size-optimization/).
 
 When a PDF renders page 1 immediately over the web, you are experiencing **PDF Linearization**—commonly known in consumer software as **Fast Web View**.
 

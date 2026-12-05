@@ -20,7 +20,7 @@ references:
     url: "https://helpx.adobe.com/acrobat/using/flattening-forms.html"
 ---
 
-When submitting a completed loan application to a bank, an electronic brief to a federal court, or a signed contract to a vendor, you will frequently see the instruction: **"Please submit a flattened PDF."**
+When submitting a completed loan application to a bank, an electronic brief to a federal court, or a signed contract to a vendor, you will frequently see the instruction: **"Please submit a flattened PDF."** Flattening is also helpful when troubleshooting [PDF printing errors](/guides/why-are-pdf-pages-printing-blank-or-cut-off/), though it should never be confused with [true PDF redaction](/guides/true-pdf-redaction-vs-black-boxes/) for hiding confidential text.
 
 To many users, this sounds like compressing a file or converting it into an image. But what does "flattening" actually mean in the context of ISO 32000 PDF architecture, why is it mandatory for legal transactions, and how does it prevent inadvertent form data loss?
 

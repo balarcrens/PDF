@@ -52,10 +52,11 @@ Whenever artwork consists of clean typography, geometric lines, or brand marks, 
 PNG excels when every single pixel matters—such as software UI screenshots, CAD exports, or images containing crisp 1-pixel text lines where lossy JPEG/WEBP artifacts would create fuzzy halos. PNG is also universally supported across every legacy PDF tool, office suite, and email client.
 
 ### Choose WEBP (or AVIF) for Web Delivery and Faster Page Speed
-For website photography, hero banners, and article illustrations, **WEBP** dramatically cuts page load weight while preserving alpha transparency. If you need to insert a `.webp` image into a legacy office document or PDF workflow that rejects `.webp`, convert it to lossless PNG (for graphics) or high-quality JPEG (for photos) first.
+For website photography, hero banners, and article illustrations, [WEBP](/guides/what-is-a-webp-file/) dramatically cuts page load weight while preserving alpha transparency. For maximum compression on modern browsers, [AVIF](/guides/what-is-an-avif-file/) often reduces file size further. If you need to insert a `.webp` image into a legacy office document or PDF workflow that rejects `.webp`, convert it to lossless PNG (for graphics) or high-quality JPEG (for photos) first—or inspect our [PDF compression guide](/guides/pdf-compression-and-file-size-optimization/) to keep embedded images crisp without bloating file size.
 
 ## Quick Decision Rule
 
 1. **Logo, icon, or chart?** &rarr; **SVG**
 2. **UI screenshot or pixel-exact graphic for a document?** &rarr; **PNG**
 3. **Website photo or lightweight web graphic?** &rarr; **WEBP** (or **AVIF** for maximum compression)
+4. **Multi-page archival scan or print plate?** &rarr; [TIFF](/guides/what-is-a-tiff-file/) or [PDF/A](/guides/pdf-vs-pdf-a/)

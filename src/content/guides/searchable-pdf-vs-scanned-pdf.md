@@ -20,7 +20,7 @@ references:
     url: "https://www.pdfa.org/resource/best-practices-for-creating-searchable-pdfs/"
 ---
 
-When digitizing filing cabinets full of paper records, organizations face a critical technological choice: Should files be saved as simple **scanned PDFs**, or should they be processed into **searchable PDFs**?
+When digitizing filing cabinets full of paper records, organizations face a critical technological choice: Should files be saved as simple **scanned PDFs**, or should they be processed into **searchable PDFs** using [OCR technology](/guides/what-is-ocr-technology-in-pdf/)? Understanding this distinction also explains [why Ctrl+F search fails in scanned PDFs](/guides/why-cant-i-search-text-in-a-pdf/).
 
 While both formats present the exact same visual appearance on screen—displaying the original paper texture, company letterhead, handwritten notes, and authorized signatures—their underlying digital architectures could not be more different.
 

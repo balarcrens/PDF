@@ -72,5 +72,6 @@ While modern Microsoft PowerPoint natively opens and saves `.odp` files, subtle 
 
 ## Best Practice: Sharing Slide Decks
 
-- **For Live Editing & Team Collaboration:** Share as **ODP** (for open-source teams) or **PPTX** (for Microsoft 365 environments).
-- **For Final Public Speaking & Presenting:** Always export your finalized slide deck to a **PDF**! When you present from a PDF, every slide is guaranteed to render with exact vector sharpness, zero font substitution, and no slide overflow on any conference hall projector.
+- **For Live Editing & Team Collaboration:** Share as **ODP** (for open-source teams using LibreOffice, alongside [`.odt`](/guides/what-is-an-odt-file/) and [`.ods`](/guides/what-is-an-ods-file/)) or **PPTX** (for Microsoft 365 environments).
+- **For Final Public Speaking & Presenting:** Always export your finalized slide deck to a [PDF](/guides/what-is-a-pdf-file/) with [fonts embedded](/guides/why-are-fonts-missing-in-my-pdf/)! When you present from a PDF, every slide renders with exact vector sharpness, zero font substitution, and no slide overflow on any conference hall projector.
+- **For Long-Term Archival:** If slide decks must be preserved as official public records or academic courseware, export to [PDF/A](/guides/pdf-vs-pdf-a/) so embedded media, color profiles, and fonts remain self-contained.

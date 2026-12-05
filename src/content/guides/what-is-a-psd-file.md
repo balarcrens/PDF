@@ -82,5 +82,5 @@ While PSD is ideal during the creative production cycle, **never use PSD as your
 
 Once your artwork, brochure, or digital banner is finalized:
 - Export as **PNG or WebP** for digital web publishing.
-- Export as **PDF/X-4** for commercial offset printing presses.
-- Keep the master `.psd` file securely backed up in your local archival drive for future design revisions.
+- Export as [PDF/X-4](/guides/what-is-a-pdf-x-file/) for commercial offset printing presses (checking [PDF page boxes](/guides/what-are-pdf-page-boxes/) for trim and bleed).
+- Keep the master `.psd` file securely backed up in your local archival drive for future design revisions, or archive lossless print masters as [TIFF](/guides/what-is-a-tiff-file/).

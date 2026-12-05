@@ -41,7 +41,7 @@ Never begin filenames with `11-14-2026` or `Nov14`. Only `YYYY-MM-DD` (Year-Mont
 Characters such as `/ \ : * ? " < > | # % &` cause broken URLs, script failures, and sync errors across OneDrive, SharePoint, macOS, and Linux. Stick strictly to letters, numbers, hyphens (`-`), and underscores (`_`).
 
 ### 3. Pad Version Numbers With Leading Zeros
-Use `v01`, `v02`, ... `v10` instead of `v1`, `v2`, `v10`. Without zero-padding, alphabetical sorters place `v10` immediately after `v1` and before `v2`. Reserve `FINAL` or `Signed` for immutable archival exports (ideally saved as **PDF/A**).
+Use `v01`, `v02`, ... `v10` instead of `v1`, `v2`, `v10`. Without zero-padding, alphabetical sorters place `v10` immediately after `v1` and before `v2`. Reserve `FINAL` or `Signed` for immutable archival exports (ideally saved as [PDF/A](/guides/pdf-vs-pdf-a/)).
 
 ## Shallow Taxonomies Beat Deep Folder Trees
 
@@ -56,13 +56,14 @@ Windows imposes a historical 260-character path limit (`MAX_PATH`) in many legac
 
 ## Editable Masters vs. Fixed Distribution Copies
 
-Never discard the editable source file (`.docx`, `.odt`, `.xlsx`) when generating a `.pdf`:
+Never discard the editable source file (`.docx`, [`.odt`](/guides/what-is-an-odt-file/), [`.xlsx`](/guides/what-is-an-xlsx-file/)) when generating a [`.pdf`](/guides/what-is-a-pdf-file/):
 - Keep the **working source** clearly labeled (`v01`, `v02`) in a `Drafts` or `Working` subfolder—or rely on native cloud version history.
-- Export **PDF or PDF/A** only for review milestones, external sharing, and signed execution copies.
-- Run **OCR** on any scanned paper documents immediately upon filing so full-text desktop search (Spotlight, Windows Search, or DMS indexing) can locate content inside the page, not just the filename.
+- Export **PDF or PDF/A** only for review milestones, external sharing, and signed execution copies (see our [DOCX vs. PDF workflow guide](/guides/docx-vs-pdf-when-to-use-each/)).
+- Run [Optical Character Recognition (OCR)](/guides/what-is-ocr-technology-in-pdf/) on any scanned paper documents immediately upon filing so full-text desktop search (Spotlight, Windows Search, or DMS indexing) can locate content inside the page, not just the filename.
 
 ## Practical Checklist for Immediate Cleanup
 
 1. Standardize on `YYYY-MM-DD` prefixes for all date-sensitive records (invoices, statements, meeting minutes).
 2. Keep total filename length under 60 characters for clean display on mobile screens and web portals.
-3. Pair readable filenames with accurate PDF **Title** and **Subject** metadata fields so browser tabs and search results display clean labels.
+3. Pair readable filenames with accurate [PDF metadata](/guides/what-is-pdf-metadata/) (`Title` and `Subject` fields) so browser tabs and search results display clean labels.
+4. Define clear [document retention and archiving rules](/guides/what-is-pdf-retention-and-archiving/) so completed records move into read-only archival storage rather than cluttering active working folders.

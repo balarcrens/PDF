@@ -70,5 +70,5 @@ Never distribute a sensitive redacted document without performing these checks o
 
 1. **Text Selection Test:** Press `Ctrl+A` (Select All) and copy the entire document into a plain text editor. Verify none of the redacted words appear.
 2. **Keyword Search Test:** Press `Ctrl+F` and search for exact fragments of the redacted names, numbers, or terms.
-3. **Inspect Metadata & Attachments:** Open Document Properties (`Ctrl+D`) and the Attachments/Comments panels to confirm zero leftover notes or old titles.
+3. **Inspect Metadata & Attachments:** Open Document Properties (`Ctrl+D`) and the Attachments/Comments panels to confirm zero leftover notes or old titles, and review our [PDF metadata sanitization guide](/guides/what-is-pdf-metadata/) before publishing. (Note: [flattening a PDF](/guides/what-is-a-flattened-pdf/) merges annotations, but does **not** remove underlying text unless true redaction deleted those characters first.)
 4. **Check Raw File Size / Incremental History:** Export or save a fresh optimized copy so earlier incremental revision blocks are discarded permanently.

@@ -30,7 +30,7 @@ export const fileExtensionsData: FileExtensionItem[] = [
     categoryLabel: 'Document formats',
     description: 'Zipped XML-based document standard used as the default format for modern Microsoft Word versions.',
     compatibility: 'Microsoft Word, LibreOffice Writer, Google Docs, Apple Pages',
-    guideSlug: 'what-is-an-odt-file',
+    guideSlug: 'docx-vs-pdf-when-to-use-each',
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     standard: 'ISO/IEC 29500 / ECMA-376',
   },

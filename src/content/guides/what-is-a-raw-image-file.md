@@ -86,4 +86,4 @@ Every camera manufacturer uses a proprietary, closed-source RAW format:
 
 Because these formats are proprietary, new camera models frequently cannot be opened by editing software until the software vendor releases a specific camera profile update.
 
-To solve this long-term preservation risk, Adobe created the **DNG (Digital Negative)** format in 2004, releasing it as a publicly documented open standard. DNG wraps raw sensor data, Bayer mosaic metadata, and color matrices inside a documented TIFF 6.0 compatible container, ensuring that raw photos taken today can still be developed by software fifty years from now.
+To solve this long-term preservation risk, Adobe created the **DNG (Digital Negative)** format in 2004, releasing it as a publicly documented open standard. DNG wraps raw sensor data, Bayer mosaic metadata, and color matrices inside a documented [TIFF 6.0](/guides/what-is-a-tiff-file/) compatible container, ensuring that raw photos taken today can still be developed by software fifty years from now. For web sharing after editing, export final images as [WEBP](/guides/what-is-a-webp-file/) or [AVIF](/guides/what-is-an-avif-file/).

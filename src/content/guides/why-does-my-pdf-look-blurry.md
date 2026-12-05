@@ -88,4 +88,4 @@ Web browsers (Chrome, Edge, Safari) use lightweight JavaScript canvas rendering 
 2. Scroll to **Image Size and Quality**.
 3. Check the box: **Do not compress images in file**.
 4. Set default resolution to **High fidelity** (or 330 ppi).
-5. When saving as PDF, choose **Standard (publishing online and printing)** instead of "Minimum size".
+5. When saving as PDF, choose **Standard (publishing online and printing)** instead of "Minimum size"—and follow our [PDF compression guide](/guides/pdf-compression-and-file-size-optimization/) or [SVG vs. PNG vs. WEBP comparison](/guides/svg-vs-png-vs-webp-for-documents-and-web/) to keep embedded graphics vector-sharp without inflating file weight.

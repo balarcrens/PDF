@@ -121,4 +121,4 @@ Fonts Used in this Document:
 2. Under the **Advanced** tab, verify that **Subset fonts when percent of characters used is less than 100%** is set to `100%`. This forces InDesign to embed a subset of every font used.
 
 ### Using PDF/A for Long-Term Safety:
-If a document must be archived or legally filed, always export as **PDF/A-1b or PDF/A-2b**. ISO 19005 strictly forbids saving a PDF/A file if any font cannot be 100% embedded. If a font has a licensing restriction that blocks embedding, the PDF/A preflight validator will halt and warn you immediately, preventing corrupt documents from entering production.
+If a document must be archived or legally filed, always export as [PDF/A-1b or PDF/A-2b](/guides/pdf-vs-pdf-a/). ISO 19005 strictly forbids saving a PDF/A file if any font cannot be 100% embedded. If a font has a licensing restriction that blocks embedding, the PDF/A preflight validator will halt and warn you immediately, preventing corrupt documents—and [garbled square/tofu characters](/guides/why-is-pdf-text-showing-as-squares/)—from entering production.

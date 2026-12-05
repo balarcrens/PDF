@@ -22,7 +22,7 @@ references:
     url: "https://www.archives.gov/records-mgmt/policy/transfer-guidance"
 ---
 
-Organizations generate millions of digital invoices, board minutes, patent filings, employee records, and clinical trial datasets every year. Under legal statutes such as the Sarbanes-Oxley Act, HIPAA, and GDPR, companies are legally mandated to retain specific records for periods ranging from seven years to perpetuity.
+Organizations generate millions of digital invoices, board minutes, patent filings, employee records, and clinical trial datasets every year. Under legal statutes such as the Sarbanes-Oxley Act, HIPAA, and GDPR, companies are legally mandated to retain specific records for periods ranging from seven years to perpetuity—making [PDF/A archival standards](/guides/pdf-vs-pdf-a/) and consistent [digital file naming conventions](/guides/how-to-organize-and-name-digital-documents/) essential.
 
 Yet storing digital documents for decades involves severe technological hazards: storage media degrades, proprietary software becomes defunct, operating systems retire font dependencies, and file formats mutate.
 

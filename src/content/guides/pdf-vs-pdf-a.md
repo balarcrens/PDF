@@ -22,7 +22,7 @@ references:
     url: "https://www.pdfa.org/resource/pdfa-factsheet/"
 ---
 
-When submitting documents to government portals, judicial electronic filing systems (CM/ECF), institutional repositories, or patent offices, you will often find an explicit requirement: **"Files must be submitted in PDF/A format."**
+When submitting documents to government portals, judicial electronic filing systems (CM/ECF), institutional repositories, or patent offices, you will often find an explicit requirement: **"Files must be submitted in PDF/A format."** While a [standard PDF](/guides/what-is-a-pdf-file/) guarantees short-term layout stability, **PDF/A** is engineered specifically for long-term [document retention and archiving](/guides/what-is-pdf-retention-and-archiving/).
 
 Standard PDF files and PDF/A files share the exact same `.pdf` file extension and look identical on screen today. What makes PDF/A different, why was this specialized standard created, and why will standard PDFs eventually fail to render decades in the future?
 

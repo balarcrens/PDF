@@ -47,7 +47,6 @@ export default defineConfig({
       filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
       serialize(item) {
         const path = new URL(item.url).pathname;
-        item.lastmod = new Date().toISOString();
 
         if (path === '/') {
           item.changefreq = 'daily';

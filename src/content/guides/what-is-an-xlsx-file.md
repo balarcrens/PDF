@@ -22,7 +22,7 @@ references:
     url: "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document"
 ---
 
-From financial forecasting models and inventory logs to statistical analyses and scientific data tables, the spreadsheet is the engine of modern business. For the past two decades, the overwhelming majority of these spreadsheets have been saved with the `.xlsx` extension.
+From financial forecasting models and inventory logs to statistical analyses and scientific data tables, the spreadsheet is the engine of modern business. For the past two decades, the overwhelming majority of these spreadsheets have been saved with the `.xlsx` extension—distinct from macro-enabled [`.xlsm`](/guides/what-is-an-xlsm-file/), binary [`.xlsb`](/guides/what-is-an-xlsb-file/), OpenDocument [`.ods`](/guides/what-is-an-ods-file/), and plain-text [`.csv`](/guides/what-is-a-csv-file/).
 
 What is an XLSX file, how does its internal XML architecture differ from legacy binary `.xls` files, and how does it store millions of cells with high efficiency?
 

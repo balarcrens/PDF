@@ -91,4 +91,4 @@ To eliminate all hidden metadata streams safely:
   # Linearize and strip unused objects with qpdf
   qpdf --linearize document.pdf clean_document.pdf
   ```
-- **Virtual Print (Print to PDF):** Printing an existing PDF through a virtual printer driver generates a fresh PDF file that typically discards original XMP streams and internal creation logs (though be cautious: this can also flatten bookmarks and degrade vector fidelity).
+- **Virtual Print (Print to PDF):** Printing an existing PDF through a virtual printer driver generates a fresh PDF file that typically discards original XMP streams and internal creation logs (though be cautious: this [flattening process](/guides/what-is-a-flattened-pdf/) can also discard bookmarks and degrade vector fidelity). If you also need to remove sensitive text on the page itself, follow [true PDF redaction procedures](/guides/true-pdf-redaction-vs-black-boxes/).

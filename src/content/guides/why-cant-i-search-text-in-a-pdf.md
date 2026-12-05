@@ -86,4 +86,4 @@ If your document lacks a text layer, you can restore full searchability using **
 2. Navigate to `Tools > Scan & OCR`.
 3. Select `Recognize Text > In This File`.
 4. Choose your document's primary language and click **Recognize Text**.
-5. Save the file. `Ctrl+F` will now find every word accurately.
+5. Save the file. `Ctrl+F` will now find every word accurately. For deeper detail on how this invisible text layer works, see [what OCR technology in PDF is](/guides/what-is-ocr-technology-in-pdf/) and [searchable vs. scanned PDFs](/guides/searchable-pdf-vs-scanned-pdf/).

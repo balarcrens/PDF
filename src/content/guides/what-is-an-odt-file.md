@@ -78,6 +78,6 @@ Because ODT is an international ISO standard, virtually every modern word proces
 
 ## Best Practice: When to Use ODT vs. PDF
 
-If you are collaborating on a document where other editors need to modify text, rewrite paragraphs, or update numbers, keep the file in **ODT** format. 
+If you are collaborating on a document where other editors need to modify text, rewrite paragraphs, or update numbers, keep the file in **ODT** format (or compare [DOCX vs. PDF workflows](/guides/docx-vs-pdf-when-to-use-each/)).
 
-However, once the document is finalized and ready for legal signing, public distribution, or printing, always export it to **PDF (or PDF/A)** to lock the layout permanently in place.
+However, once the document is finalized and ready for legal signing, public distribution, or printing, always export it to [PDF](/guides/what-is-a-pdf-file/) (or [PDF/A](/guides/pdf-vs-pdf-a/)) to lock the layout permanently in place.

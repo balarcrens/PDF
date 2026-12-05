@@ -96,4 +96,4 @@ To confirm whether a PDF has been properly OCR-processed:
 1. Open the file in your preferred PDF viewer.
 2. Select a sentence with your mouse.
 3. Copy it (`Ctrl + C`) and paste it (`Ctrl + V`) into a plain text editor like Notepad.
-4. If the pasted text matches the visible document accurately, the OCR text layer is properly formed and ready for automated indexing, enterprise search, and accessibility screen readers.
+4. If the pasted text matches the visible document accurately, the OCR text layer is properly formed and ready for automated indexing, enterprise search, and accessibility screen readers. To explore how OCR differs from raw image scans and resolve search failures, read our guides on [searchable vs. scanned PDFs](/guides/searchable-pdf-vs-scanned-pdf/) and [fixing unsearchable PDFs](/guides/why-cant-i-search-text-in-a-pdf/).

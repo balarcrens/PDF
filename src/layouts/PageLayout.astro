@@ -9,6 +9,7 @@ interface Props {
   subheading?: string;
   breadcrumbItems?: { name: string; url: string }[];
   lastUpdated?: string;
+  disableAds?: boolean;
 }
 
 const {
@@ -18,10 +19,11 @@ const {
   subheading,
   breadcrumbItems = [],
   lastUpdated,
+  disableAds = false,
 } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} disableAds={disableAds}>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} />}
 
@@ -36,7 +38,7 @@ const {
       )}
       {lastUpdated && (
         <div class="text-xs text-slate-400 mt-3">
-          Last reviewed and verified: {lastUpdated}
+          Last updated: {lastUpdated}
         </div>
       )}
     </header>

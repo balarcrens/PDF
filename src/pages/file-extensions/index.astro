@@ -27,7 +27,7 @@ const totalExtensions = fileExtensionsData.length;
 
 <BaseLayout
   title="Complete File Extension Directory (A-Z) | iFlexPDF"
-  description="Comprehensive, verified directory of file extensions, document formats, image codecs, office formats, and compatible software. Search and filter by category."
+  description="Comprehensive reference directory of file extensions, document formats, image codecs, office formats, and compatible software. Search and filter by category."
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <!-- Breadcrumbs -->
@@ -36,7 +36,7 @@ const totalExtensions = fileExtensionsData.length;
     <!-- Page Header -->
     <header class="my-6 pb-6 border-b border-slate-200">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-xs font-semibold mb-3">
-        <span>Verified Reference Database &bull; {totalExtensions} Formats Documented</span>
+        <span>Documented Reference Database &bull; {totalExtensions} Formats Listed</span>
       </div>
       <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight mb-4">
         File Extension Directory
@@ -95,6 +95,7 @@ const totalExtensions = fileExtensionsData.length;
           <button
             type="button"
             data-letter="ALL"
+            aria-pressed="true"
             class="letter-filter-btn px-2.5 py-1 text-xs font-semibold rounded bg-navy-900 text-white transition-colors"
           >
             All
@@ -103,6 +104,7 @@ const totalExtensions = fileExtensionsData.length;
             <button
               type="button"
               data-letter={l}
+              aria-pressed="false"
               class="letter-filter-btn px-2.5 py-1 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-blue-100 hover:text-blue-900 transition-colors"
             >
               {l}
@@ -128,6 +130,7 @@ const totalExtensions = fileExtensionsData.length;
       id="extensions-container"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
       role="region"
+      aria-label="File extension directory results"
       aria-live="polite"
     >
       {fileExtensionsData.map((item) => {
@@ -226,7 +229,7 @@ const totalExtensions = fileExtensionsData.length;
         A file extension is a suffix separated by a period from the primary filename (for example, <code>.pdf</code> or <code>.xlsx</code>). Operating systems and desktop applications use file extensions as metadata hints to identify the internal encoding schema, choose appropriate default handler applications, and map correct MIME types for internet transmission.
       </p>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-        All compatibility specifications in this directory are verified against current software releases. For deep architectural explorations of internal streams, byte structures, and compression algorithms, consult our linked <a href="/file-formats/" class="text-blue-700 underline">File Format Guides</a>.
+        Compatibility notes in this directory are compiled from official format specifications and vendor documentation; application support can vary by software version and operating system. For deeper architectural explorations of internal streams, byte structures, and compression algorithms, consult our linked <a href="/file-formats/" class="text-blue-700 underline">File Format Guides</a>.
       </p>
     </section>
   </div>
@@ -307,9 +310,11 @@ const totalExtensions = fileExtensionsData.length;
       letterButtons.forEach(b => {
         b.classList.remove('bg-navy-900', 'text-white');
         b.classList.add('bg-slate-100', 'text-slate-700');
+        b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.remove('bg-slate-100', 'text-slate-700');
       btn.classList.add('bg-navy-900', 'text-white');
+      btn.setAttribute('aria-pressed', 'true');
 
       activeLetter = btn.getAttribute('data-letter') || 'ALL';
       applyFilters();
@@ -325,9 +330,11 @@ const totalExtensions = fileExtensionsData.length;
       if (b.getAttribute('data-letter') === 'ALL') {
         b.classList.remove('bg-slate-100', 'text-slate-700');
         b.classList.add('bg-navy-900', 'text-white');
+        b.setAttribute('aria-pressed', 'true');
       } else {
         b.classList.remove('bg-navy-900', 'text-white');
         b.classList.add('bg-slate-100', 'text-slate-700');
+        b.setAttribute('aria-pressed', 'false');
       }
     });
     applyFilters();

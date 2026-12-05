@@ -83,4 +83,4 @@ If you regularly transfer photos to legacy computers and prefer universal JPEG c
 3. Tap **Formats**.
 4. Select **Most Compatible** (saves as JPEG/H.264) instead of **High Efficiency** (saves as HEIC/H.265).
 
-Alternatively, you can keep High Efficiency enabled on your phone and instruct iOS to convert photos to JPEG automatically when transferring to a PC: go to `Settings > Photos`, scroll to the bottom, and under *Transfer to Mac or PC*, select **Automatic**.
+Alternatively, you can keep High Efficiency enabled on your phone and instruct iOS to convert photos to JPEG automatically when transferring to a PC: go to `Settings > Photos`, scroll to the bottom, and under *Transfer to Mac or PC*, select **Automatic**. For web delivery or camera preservation, compare HEIC with [WEBP](/guides/what-is-a-webp-file/), [AVIF](/guides/what-is-an-avif-file/), and [RAW image files](/guides/what-is-a-raw-image-file/).

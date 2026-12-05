@@ -83,4 +83,4 @@ If a website or desktop application rejects your WEBP upload, you can convert it
 
 ## Summary
 
-The WEBP format represents a major technical evolution in web graphics, combining the photographic efficiency of JPEG with the transparency and crisp edge preservation of PNG. Today, with universal web browser support and broad operating system integration, it serves as an indispensable tool for responsive, high-performance digital publishing.
+The WEBP format represents a major technical evolution in web graphics, combining the photographic efficiency of JPEG with the transparency and crisp edge preservation of PNG. Today, with universal web browser support and broad operating system integration, it serves as an indispensable tool for responsive, high-performance digital publishing—alongside next-generation [AVIF](/guides/what-is-an-avif-file/) and vector [SVG](/guides/svg-vs-png-vs-webp-for-documents-and-web/).

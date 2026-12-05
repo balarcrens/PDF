@@ -75,5 +75,5 @@ Password encryption controls **who can read** a file, whereas a cryptographic **
 
 1. **Always Require a Strong User Password for Confidentiality:** Never rely solely on a permissions password to prevent unauthorized sharing or text extraction.
 2. **Select AES-256 (Acrobat X / PDF 2.0 Compatibility):** Avoid "Acrobat 5/6 compatibility" export presets, which silently downgrade encryption to weak RC4.
-3. **Encrypt Metadata:** Ensure metadata encryption is active so sensitive subject lines or project names do not leak in plaintext XMP packets.
-4. **Sanitize Before Encrypting:** Remove hidden revisions, comments, and embedded attachments first—encryption protects a file in transit, not against an authorized recipient inspecting hidden layers.
+3. **Encrypt Metadata:** Ensure metadata encryption is active so sensitive subject lines or project names do not leak in plaintext [XMP metadata packets](/guides/what-is-pdf-metadata/).
+4. **Sanitize Before Encrypting:** Remove hidden revisions, comments, and embedded attachments first—and apply [true content-stream redaction](/guides/true-pdf-redaction-vs-black-boxes/) before sharing—because encryption protects a file in transit, not against an authorized recipient inspecting hidden layers.

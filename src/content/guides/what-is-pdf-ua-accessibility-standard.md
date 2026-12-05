@@ -26,7 +26,7 @@ A visually polished PDF looks identical to sighted readers whether or not it has
 
 ## PDF/UA vs. a Plain Tagged PDF
 
-Adding basic tags to a PDF does not automatically make it accessible. A PDF can contain tags that are empty, misordered, or missing alternative descriptions. **PDF/UA** closes those loopholes by making normative rules mandatory:
+Adding basic tags to a PDF does not automatically make it accessible (see our overview of [what a tagged PDF is](/guides/what-is-a-tagged-pdf/)). A PDF can contain tags that are empty, misordered, or missing alternative descriptions. **PDF/UA** closes those loopholes by making normative rules mandatory:
 
 | Requirement | Standard PDF | Basic Tagged PDF | PDF/UA (ISO 14289) |
 | :--- | :--- | :--- | :--- |
@@ -46,10 +46,12 @@ Every meaningful element on a page must be assigned an accurate structure tag (`
 In newsletters, academic journals, and financial reports with sidebars and two-column grids, visual coordinates (`x, y`) do not reflect reading flow. PDF/UA requires the logical structure tree to sequence columns top-to-bottom, left-to-right (or right-to-left for RTL languages) independently of how objects were drawn in the page stream.
 
 ### 3. Unicode Mapping and Embedded Fonts
-Every character rendered on screen must map to a valid Unicode value via a `ToUnicode` CMap, and all fonts must be embedded. Without Unicode mapping, assistive tools hear gibberish or silence even if the glyph looks normal visually.
+Every character rendered on screen must map to a valid Unicode value via a `ToUnicode` CMap, and all fonts must be embedded. Without Unicode mapping, assistive tools hear gibberish or silence even if the glyph looks normal visually (the same root cause behind [unsearchable or garbled PDF text](/guides/why-is-pdf-text-showing-as-squares/)).
 
 ### 4. Interactive Forms and Tab Order
 Form fields (`Tx` text inputs, `Btn` checkboxes) must carry descriptive `/TU` tooltip labels and follow a logical keyboard tab order matching the visual form layout.
+
+> **PDF/UA-1 vs. PDF/UA-2:** PDF/UA-1 (ISO 14289-1) builds on PDF 1.7, while PDF/UA-2 (ISO 14289-2) aligns with [PDF 2.0 (ISO 32000-2)](/guides/what-is-a-pdf-file/) and introduces stricter structure-tree semantics and MathML support for scientific notation.
 
 ## Testing Compliance: Automated vs. Manual Checks
 

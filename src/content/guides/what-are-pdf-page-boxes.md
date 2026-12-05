@@ -99,4 +99,4 @@ MediaBox >= CropBox
 In **Adobe Acrobat Pro**:
 1. Open `Tools > Print Production > Set Page Boxes` (or press `Ctrl + Shift + T`).
 2. The dialog displays the exact numeric point dimensions of the MediaBox, CropBox, BleedBox, and TrimBox, along with a visual preview.
-3. Adjust margins or remove unwanted whitespace with millimeter precision.
+3. Adjust margins or remove unwanted whitespace with millimeter precision—especially critical when preparing [PDF/X files for commercial printing](/guides/what-is-a-pdf-x-file/) or diagnosing [PDF pages printing blank or cut off](/guides/why-are-pdf-pages-printing-blank-or-cut-off/).

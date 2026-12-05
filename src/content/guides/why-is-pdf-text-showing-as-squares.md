@@ -86,5 +86,5 @@ If the document displays fine on screen but prints out as squares on your physic
 ### Quick Recovery 3: Re-Run OCR on the Document
 If the PDF contains completely scrambled font encodings that cannot be read:
 1. Flatten or print the document to a high-resolution image PDF.
-2. Run an **Optical Character Recognition (OCR)** tool (such as Adobe Acrobat's *Recognize Text* or open-source *OCRmyPDF*).
-3. The OCR software inspects the visible character shapes independently of the corrupted font dictionaries, generating a fresh, clean Unicode text layer.
+2. Run an [Optical Character Recognition (OCR)](/guides/what-is-ocr-technology-in-pdf/) tool (such as Adobe Acrobat's *Recognize Text* or open-source *OCRmyPDF*).
+3. The OCR software inspects the visible character shapes independently of the corrupted font dictionaries, generating a fresh, clean Unicode text layer. To prevent this issue in future exports, learn [why fonts go missing in PDFs](/guides/why-are-fonts-missing-in-my-pdf/).

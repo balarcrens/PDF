@@ -30,15 +30,6 @@ ErrorDocument 404 /404.html
   AddType application/manifest+json .webmanifest .json
 </IfModule>
 
-# Service Worker (Monetag)
-<Files "sw.js">
-  <IfModule mod_headers.c>
-    Header set Content-Type "application/javascript; charset=utf-8"
-    Header set Service-Worker-Allowed "/"
-    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
-  </IfModule>
-</Files>
-
 # AdSense ads.txt Configuration
 <Files "ads.txt">
   <IfModule mod_headers.c>

@@ -20,7 +20,7 @@ references:
     url: "https://www.loc.gov/preservation/digital/formats/fdd/fdd000030.shtml"
 ---
 
-Email servers reject attachments over 25 MB, web portals enforce strict 5 MB upload caps, and mobile readers stall when downloading bloated reports. Yet blindly running a PDF through an aggressive compressor often turns crisp typography into smeared, unreadable pixels.
+Email servers reject attachments over 25 MB, web portals enforce strict 5 MB upload caps, and mobile readers stall when downloading bloated reports. Yet blindly running a PDF through an aggressive compressor often causes [blurry PDF rendering](/guides/why-does-my-pdf-look-blurry/) by turning crisp typography into smeared pixels.
 
 Effective PDF optimization targets the **actual structural causes of bloat**—high-resolution raster images, duplicated embedded fonts, and unreferenced objects—while leaving vector text untouched.
 
@@ -68,4 +68,4 @@ A complete Unicode typeface like *Noto Sans* or *Arial Unicode* can exceed 15 MB
 2. **Enable Font Subsetting** (typically set to subset when <100% of characters are used).
 3. **Downsample Raster Images** to **150 DPI** for digital reading or **300 DPI** for print, using JPEG quality 75–85% for color photos.
 4. **Remove Duplicate Resources & Incremental History** via "Save As Other -> Reduced Size / Optimized PDF" so unused objects are garbage-collected.
-5. **Enable Linearization (Fast Web View)** if the PDF will be hosted online so page 1 renders immediately via HTTP byte-range requests.
+5. **Enable [Linearization (Fast Web View)](/guides/what-is-a-linearized-pdf/)** if the PDF will be hosted online so page 1 renders immediately via HTTP byte-range requests.

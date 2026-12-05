@@ -97,3 +97,5 @@ You can inspect the tag status of any document in three seconds:
 Creating tags manually after a document is exported is difficult. The most efficient strategy is to **author with accessibility in mind**:
 - **In Microsoft Word:** Use real Word heading styles (Heading 1, Heading 2). Add Alt Text to all images. When exporting, click `File > Export > Create PDF/XPS`, click **Options**, and ensure **Document structure tags for accessibility** is checked.
 - **In Adobe InDesign:** Map paragraph styles to export tags (e.g., map style "SectionTitle" to `H2`). Set up the Articles panel to define reading order, and export with **Create Tagged PDF** selected.
+
+For strict public-sector or assistive compliance beyond basic tags, review the [PDF/UA (ISO 14289) accessibility standard](/guides/what-is-pdf-ua-accessibility-standard/)—and if users struggle to highlight text in an untagged file, see our guide on [why PDF text cannot be selected](/guides/why-cant-i-select-text-in-a-pdf/).

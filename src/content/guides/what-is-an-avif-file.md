@@ -20,7 +20,7 @@ references:
     url: "https://www.w3.org/TR/avif/"
 ---
 
-As digital publishing demands ever-faster page loading and richer color displays, developers have pushed beyond the limits of both JPEG and WebP. The result of this industry-wide collaboration is **AVIF (AV1 Image File Format)**—an open, royalty-free image specification that delivers the most aggressive compression ratios currently available in consumer technology.
+As digital publishing demands ever-faster page loading and richer color displays, developers have pushed beyond the limits of both JPEG and [WebP](/guides/what-is-a-webp-file/). The result of this industry-wide collaboration is **AVIF (AV1 Image File Format)**—an open, royalty-free image specification that delivers the most aggressive compression ratios currently available in consumer technology (compare formats in [SVG vs. PNG vs. WEBP](/guides/svg-vs-png-vs-webp-for-documents-and-web/) and mobile [HEIC](/guides/what-is-a-heic-file/)).
 
 What makes an AVIF file unique, how does it surpass both JPEG and WebP, and why is the tech industry rapidly adopting it?
 

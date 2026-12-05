@@ -83,4 +83,4 @@ When you click "Enable Content" on an XLSM file, the VBA runtime grants the embe
    - Open the file without clicking "Enable Content".
    - Press `Alt + F11` to open the Visual Basic Editor.
    - Inspect the code modules in the project tree to verify what the script actually does.
-3. **Save Finished Workbooks as XLSX:** Once an automated macro has calculated data and the final report is ready to send to clients, use `Save As > Excel Workbook (*.xlsx)` to strip the code and share a safe, clean spreadsheet.
+3. **Save Finished Workbooks as [XLSX](/guides/what-is-an-xlsx-file/):** Once an automated macro has calculated data and the final report is ready to send to clients, use `Save As > Excel Workbook (*.xlsx)` to strip the code and share a safe, clean spreadsheet—or export to [PDF](/guides/what-is-a-pdf-file/) for fixed-layout distribution (and see [`.xlsb`](/guides/what-is-an-xlsb-file/) for binary macro workbooks).

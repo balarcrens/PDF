@@ -22,7 +22,7 @@ references:
     url: "https://www.pdfa.org/resource/pdfx-in-a-nutshell/"
 ---
 
-When you design a magazine cover, corporate brochure, or book packaging and send the digital file to a commercial printing press, printing operators will almost certainly ask for a **PDF/X** compliant file.
+When you design a magazine cover, corporate brochure, or book packaging and send the digital file to a commercial printing press, printing operators will almost certainly ask for a **PDF/X** compliant file—a specialized subset of the [standard PDF architecture](/guides/what-is-a-pdf-file/) that enforces strict CMYK color rules and [PDF page box boundaries (`TrimBox` and `BleedBox`)](/guides/what-are-pdf-page-boxes/).
 
 Standard PDFs and PDF/X files share the `.pdf` extension, but commercial print shops routinely reject standard PDFs. Why? Because an unexpected color profile, an un-embedded font, or an ambiguous bleed margin can ruin an expensive press run of 50,000 physical copies.
 

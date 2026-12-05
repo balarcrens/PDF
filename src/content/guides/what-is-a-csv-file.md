@@ -20,7 +20,7 @@ references:
     url: "https://www.w3.org/TR/tabular-data-model/"
 ---
 
-When exporting customer records from a CRM, downloading bank transaction statements, or transferring tabular data into an SQL database, the universal format of choice is **CSV (Comma-Separated Values)**.
+When exporting customer records from a CRM, downloading bank transaction statements, or transferring tabular data into an SQL database, the universal format of choice is **CSV (Comma-Separated Values)**. For multi-sheet formulas or formatted workbooks, contrast CSV with [`.xlsx`](/guides/what-is-an-xlsx-file/) and [`.ods`](/guides/what-is-an-ods-file/) (or look up other data formats in our [File Extension Directory](/file-extensions/)).
 
 Despite the rise of sophisticated binary formats and relational databases, the humble CSV remains the world's most widely used data interchange standard. What is a CSV file, how do its parsing rules work under RFC 4180, and why does opening a CSV in spreadsheet applications sometimes mangle text formatting?
 

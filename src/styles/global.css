@@ -264,3 +264,28 @@
   color: #0f172a;
   font-weight: 600;
 }
+
+.article-body a {
+  color: #1e40af;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.article-body a:hover {
+  color: #0b1d3a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

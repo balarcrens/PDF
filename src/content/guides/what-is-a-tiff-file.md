@@ -20,7 +20,7 @@ references:
     url: "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml"
 ---
 
-When institutions like the Library of Congress digitize historic manuscripts, medical facilities archive radiography scans, or commercial printing houses prepare large-format posters, you will rarely see them using consumer JPEG files. Instead, they store images in **TIFF (Tagged Image File Format)**.
+When institutions like the Library of Congress digitize historic manuscripts, medical facilities archive radiography scans, or commercial printing houses prepare large-format posters, you will rarely see them using consumer JPEG files. Instead, they store images in **TIFF (Tagged Image File Format)**—often paired with [PDF/A archival wrappers](/guides/pdf-vs-pdf-a/) and [OCR text layers](/guides/what-is-ocr-technology-in-pdf/) for searchable document repositories, or [PDF/X](/guides/what-is-a-pdf-x-file/) for press production.
 
 What is a TIFF file, how is its internal tag-based architecture structured, and why has a format designed in the 1980s remained the undisputed standard for high-fidelity imaging?
 
