@@ -6,7 +6,7 @@ categoryLabel: "PDF Guides"
 publishedDate: 2026-04-10T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "PDF Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF Boxes", "MediaBox", "CropBox", "TrimBox", "BleedBox", "Prepress"]
 keywords: ["what are pdf page boxes", "pdf mediabox vs cropbox", "pdf trimbox bleedbox", "how pdf page boundaries work", "iso 32000 page boxes"]

@@ -6,7 +6,7 @@ categoryLabel: "Document Technology"
 publishedDate: 2026-08-20T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Accessibility Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF/UA", "ISO 14289", "Accessibility", "WCAG"]
 keywords: ["what is pdf/ua", "iso 14289 explained", "accessible pdf standard", "pdf screen reader structure tree", "pdf/ua vs tagged pdf"]

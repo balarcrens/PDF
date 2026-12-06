@@ -6,7 +6,7 @@ categoryLabel: "Troubleshooting"
 publishedDate: 2026-06-05T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Diagnostics Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF Blurry", "DPI", "Vector Graphics", "Troubleshooting", "Export Settings"]
 keywords: ["why does my pdf look blurry", "fix blurry pdf text", "blurry images in pdf", "pdf export resolution", "dpi for pdf"]

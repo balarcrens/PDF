@@ -6,7 +6,7 @@ categoryLabel: "Image Formats"
 publishedDate: 2026-06-01T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Creative Formats Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PSD", "Photoshop", "Image Formats", "Graphic Design", "Layers"]
 keywords: ["what is a psd file", "how to open psd", "photoshop document format", "psd file structure", "psd vs tiff"]

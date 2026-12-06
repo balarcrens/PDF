@@ -1,6 +1,7 @@
 ---
 const categories = [
   { label: 'File Extension Directory (A-Z)', href: '/file-extensions/', highlight: true },
+  { label: 'Browser-Side PDF Tools', href: '/tools/', highlight: true },
   { label: 'PDF Guides & Standards', href: '/pdf-guides/' },
   { label: 'File Formats & Data', href: '/file-formats/' },
   { label: 'Image Formats & Codecs', href: '/image-formats/' },
@@ -11,9 +12,12 @@ const categories = [
 ];
 
 const legalLinks = [
-  { label: 'About Us', href: '/about/' },
+  { label: 'About iFlexPDF', href: '/about/' },
   { label: 'Editorial Policy', href: '/editorial-policy/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Content & AI Disclosure', href: '/ai-disclosure/' },
+  { label: 'Fact-Checking Methodology', href: '/fact-checking-methodology/' },
+  { label: 'Corrections Policy', href: '/corrections-policy/' },
+  { label: 'Contact Us', href: '/contact/' },
   { label: 'Privacy Policy', href: '/privacy-policy/' },
   { label: 'Terms and Conditions', href: '/terms-and-conditions/' },
   { label: 'Disclaimer', href: '/disclaimer/' },
@@ -23,44 +27,44 @@ const legalLinks = [
 ];
 ---
 
-<footer class="bg-navy-950 text-slate-300 mt-20 border-t border-navy-900" aria-labelledby="footer-heading">
+<footer class="bg-navy-950 text-slate-200 mt-20 border-t border-navy-900" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  
+
   <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pb-16">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
       <!-- Col 1: Brand & Purpose -->
       <div class="md:col-span-2 space-y-4">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded bg-blue-700 text-white flex items-center justify-center font-serif text-xl font-bold shadow-xs">
+          <div class="w-9 h-9 rounded bg-blue-700 text-white flex items-center justify-center font-serif text-xl font-bold shadow-xs" aria-hidden="true">
             iF
           </div>
           <span class="font-serif text-2xl font-bold text-white tracking-tight">
             iFlex<span class="text-blue-400">PDF</span>
           </span>
         </div>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-          iFlexPDF is an independent Document Knowledge & Learning Centre dedicated to providing clear, authoritative, and human-useful educational resources on PDF standards, digital document formats, imaging protocols, and modern document workflows.
+        <p class="text-sm text-slate-300 leading-relaxed max-w-md">
+          iFlexPDF is an independent Document Knowledge &amp; Learning Centre providing standards-referenced educational guides on PDF architecture, digital file formats, image codecs, document security, and practical troubleshooting.
         </p>
-        <p class="text-xs text-slate-500 leading-relaxed">
-          Published with strict editorial independence. All technical analyses, format guides, and troubleshooting walkthroughs are independently researched and verified against official standards (such as ISO 32000, ISO 19005, and W3C specifications).
+        <p class="text-xs text-slate-300 leading-relaxed max-w-md">
+          Articles are drafted with AI-assisted research and verified against primary specifications (such as ISO 32000, ISO 19005, ISO 14289, IETF RFCs, W3C recommendations, and official vendor documentation).
         </p>
-        <div class="pt-2 flex items-center gap-3 text-xs text-slate-400">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Free Educational Resource &bull; No Paywalls &bull; Standards-Referenced</span>
+        <div class="pt-2 flex items-center gap-2.5 text-xs text-slate-200">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span>Free Educational Resource &bull; Primary-Source Referenced &bull; Client-Side Tools</span>
         </div>
       </div>
 
       <!-- Col 2: Categories -->
       <div>
         <h3 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-sans">
-          Educational Tracks
+          Resources &amp; Tracks
         </h3>
         <ul class="space-y-2.5 text-sm list-none p-0 m-0">
           {categories.map((cat) => (
             <li>
               <a
                 href={cat.href}
-                class={`transition-colors ${cat.highlight ? 'text-blue-400 font-semibold hover:text-white' : 'text-slate-400 hover:text-white'}`}
+                class={`transition-colors ${cat.highlight ? 'text-blue-300 font-semibold hover:text-white' : 'text-slate-300 hover:text-white'}`}
               >
                 {cat.label}
               </a>
@@ -72,12 +76,12 @@ const legalLinks = [
       <!-- Col 3: Editorial & Legal -->
       <div>
         <h3 class="text-xs font-semibold text-white uppercase tracking-wider mb-4 font-sans">
-          Transparency & Legal
+          Transparency &amp; Legal
         </h3>
         <ul class="space-y-2.5 text-sm list-none p-0 m-0">
           {legalLinks.map((link) => (
             <li>
-              <a href={link.href} class="text-slate-400 hover:text-white transition-colors">
+              <a href={link.href} class="text-slate-300 hover:text-white transition-colors">
                 {link.label}
               </a>
             </li>
@@ -87,12 +91,12 @@ const legalLinks = [
     </div>
 
     <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-navy-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-      <p>
-        &copy; {new Date().getFullYear()} iFlexPDF (iflexpdf.online). All rights reserved.
+    <div class="mt-12 pt-8 border-t border-navy-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-300 gap-4">
+      <p class="m-0">
+        &copy; {new Date().getFullYear()} iFlexPDF (iflexpdf.online). Published by the iFlexPDF Editorial Team.
       </p>
-      <p class="text-center sm:text-right text-slate-400">
-        Empowering users with factual document intelligence &bull; Static, fast, accessible.
+      <p class="text-center sm:text-right text-slate-300 m-0">
+        Standards-referenced document education &bull; Privacy-respecting local tools
       </p>
     </div>
   </div>

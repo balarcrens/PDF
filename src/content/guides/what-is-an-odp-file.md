@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-05-15T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Open Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["ODP", "OpenDocument", "Presentations", "LibreOffice", "ISO 26300"]
 keywords: ["what is an odp file", "opendocument presentation", "how to open odp", "odp vs pptx", "convert odp to pdf"]

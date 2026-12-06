@@ -4,9 +4,9 @@ description: "A deep dive into the classic DOC file format, Microsoft's Compound
 category: "file-formats"
 categoryLabel: "File Formats"
 publishedDate: 2026-05-10T09:00:00Z
-updatedDate: 2026-11-25T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["DOC", "DOCX", "Microsoft Word", "Binary Formats", "File History"]
 keywords: ["what is a doc file", "doc vs docx", "microsoft word 97 2003 format", "open doc file", "compound file binary format"]
@@ -79,4 +79,4 @@ The monolithic binary structure made it trivial to hide malicious shellcode and 
 Today, legacy DOC files should be viewed primarily as archival artifacts:
 1. **Opening in Microsoft Word:** Modern versions of Word open DOC files in **Compatibility Mode**.
 2. **Converting to DOCX:** Simply open the file in Word, click `File > Info > Convert` (or `Save As > Word Document (*.docx)`). This extracts the text and translates it into modern Open XML (learn more in [DOCX vs. PDF](/guides/docx-vs-pdf-when-to-use-each/)), reducing file size and securing the document against binary corruption.
-3. **Exporting to PDF/A:** If the document represents a permanent business or legal record, export it directly to [PDF/A](/guides/pdf-vs-pdf-a/) to guarantee that its layout remains intact for decades to come.
+3. **Exporting to PDF/A:** If the document represents a long-term business or legal record, export it to [PDF/A](/guides/pdf-vs-pdf-a/) so fonts, color profiles, and metadata are self-contained for long-term preservation.

@@ -4,9 +4,9 @@ description: "Discover the technical architecture of Google's WEBP format, how i
 category: "image-formats"
 categoryLabel: "Image Formats"
 publishedDate: 2026-01-20T09:00:00Z
-updatedDate: 2026-11-21T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Image Compression Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["WEBP", "Image Compression", "Web Standards", "Google"]
 keywords: ["what is a webp file", "how to open webp", "webp vs jpeg", "webp compression", "convert webp"]
@@ -33,10 +33,10 @@ The **WEBP** format was developed by Google and announced in September 2010. Its
 Under the hood, WEBP is packaged in a standard **RIFF (Resource Interchange File Format)** container and leverages compression algorithms borrowed directly from video codecs:
 
 ### 1. Lossy WEBP (Based on VP8 Video Codec)
-Lossy WEBP uses predictive intra-frame coding adapted from the VP8 video compression standard. Instead of compressing every pixel independently, the algorithm analyzes adjacent blocks of pixels and predicts the values of neighboring blocks based on surrounding colors and directional gradients. It then encodes only the difference (the "residual") between the predicted block and the actual image. This approach produces files that are **25% to 34% smaller than comparable JPEG images** at equivalent visual quality.
+Lossy WEBP uses predictive intra-frame coding adapted from the VP8 video compression standard. Instead of compressing every pixel independently, the algorithm analyzes adjacent blocks of pixels and predicts the values of neighboring blocks based on surrounding colors and directional gradients. It then encodes only the difference (the "residual") between the predicted block and the actual image. In Google's published WebP comparative studies, lossy WebP images were **25% to 34% smaller** than comparable JPEG images at equivalent SSIM quality index (actual savings vary by image content and quality settings).
 
 ### 2. Lossless WEBP (VP8L Codec)
-Lossless WEBP uses an entirely distinct compression pipeline based on spatial transformations, color cache indexing, subtraction coding, and entropy encoding (Huffman / LZ77). It supports full 8-bit alpha channel transparency while remaining **approx. 26% smaller than standard PNG files**.
+Lossless WEBP uses a distinct compression pipeline based on spatial transformations, color cache indexing, subtraction coding, and entropy encoding (Huffman / LZ77). It supports full 8-bit alpha channel transparency and achieved an average **26% size reduction** compared to PNG in Google's WebP lossless benchmark study.
 
 ## Comparing WEBP to JPEG and PNG
 
@@ -47,7 +47,7 @@ Lossless WEBP uses an entirely distinct compression pipeline based on spatial tr
 | **Alpha Transparency** | Yes (Lossy & Lossless) | No | Yes |
 | **Animation Support** | Yes (Animated WEBP) | No | No (Requires APNG) |
 | **ICC Color Profiles** | Yes | Yes | Yes |
-| **Average File Savings** | Baseline | 25%–35% larger | 25%–40% larger |
+| **Typical File Efficiency** | Compact (see Google WebP study) | Larger for equivalent perceptual quality | Larger for lossless alpha graphics |
 | **Desktop Compatibility** | Modern OS natively | Universal across all devices | Universal across all devices |
 
 ## How to Open a WEBP File on Any Operating System

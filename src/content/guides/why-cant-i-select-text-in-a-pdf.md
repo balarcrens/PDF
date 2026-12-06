@@ -6,7 +6,7 @@ categoryLabel: "Troubleshooting"
 publishedDate: 2026-02-10T09:00:00Z
 updatedDate: 2026-11-22T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Diagnostics Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["PDF Selection", "Troubleshooting", "Permissions", "Document Security"]
 keywords: ["why cant i select text in a pdf", "cannot highlight text in pdf", "pdf copy text disabled", "unlock pdf selection", "pdf permissions"]

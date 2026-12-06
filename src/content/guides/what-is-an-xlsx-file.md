@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-03-05T09:00:00Z
 updatedDate: 2026-11-23T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Data Formats Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["XLSX", "Spreadsheets", "Excel", "Office Open XML", "Data Architecture"]
 keywords: ["what is an xlsx file", "xlsx file format", "how to open xlsx", "xlsx vs xls", "spreadsheetml"]

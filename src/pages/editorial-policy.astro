@@ -3,55 +3,64 @@ import PageLayout from '../layouts/PageLayout.astro';
 ---
 
 <PageLayout
-  title="Editorial Policy & Fact-Checking Standards | iFlexPDF"
-  description="Learn about iFlexPDF's editorial guidelines, technical fact-checking methodology, source citation standards, and corrections policy."
-  heading="Editorial Policy & Standards"
-  subheading="Our commitment to technical precision, authoritative primary sourcing, editorial neutrality, and transparent corrections."
+  title="Editorial Policy | iFlexPDF"
+  description="Read iFlexPDF's editorial policy covering content purpose, topic research, AI-assisted drafting disclosure, technical source selection, updates, and error handling."
+  heading="Editorial Policy"
+  subheading="How iFlexPDF plans, drafts, verifies, updates, and corrects technical documentation."
   breadcrumbItems={[{ name: 'Editorial Policy', url: '/editorial-policy/' }]}
   lastUpdated="December 2026"
 >
-  <h2>Core Editorial Mission</h2>
+  <h2>1. Purpose of iFlexPDF</h2>
   <p>
-    iFlexPDF is founded on the principle that digital document education must be technically accurate, accessible to beginners, and strictly truthful. Document technologies—encompassing PDF specifications, image container codecs, spreadsheet file formats, and document management systems—are governed by precise mathematical and engineering standards. Our writing must reflect that precision.
+    iFlexPDF (<strong>iflexpdf.online</strong>) is an educational reference website focused on PDF technology, file formats, document security, accessibility, and practical document troubleshooting. Our goal is to provide accurate, structured explanations grounded in published technical standards rather than marketing hype.
   </p>
 
-  <h2>Research &amp; Review Standards</h2>
+  <h2>2. How Topics Are Researched</h2>
   <p>
-    Every educational article published on iFlexPDF undergoes a standardized editorial review process before publication:
+    Topics are selected to address common document questions and technical pitfalls—such as why fonts substitute across operating systems, how PDF/A differs from standard PDF, why black rectangles fail to redact text, or which MIME type and specification govern a given file extension.
   </p>
-  <ol>
-    <li><strong>Primary Reference Requirement:</strong> Claims regarding file format structures, compression methods, ISO standards (e.g., ISO 32000-1/2, ISO 19005 for PDF/A), or encryption algorithms must be cross-referenced against primary technical documents, official standards bodies, or official operating system developer documentation (such as Apple Developer, Microsoft Learn, W3C, or Google Open Source).</li>
-    <li><strong>No Speculation or Fabricated Metrics:</strong> We never invent performance numbers, market share percentages, keyword search metrics, or compatibility claims. If software behavior is variable across platforms (such as differences between Windows and macOS font substitution), we document that variance explicitly.</li>
-    <li><strong>Practical Accuracy:</strong> Where troubleshooting steps or file conversion mechanics are described, workflows are cross-checked against official vendor documentation and standard desktop application behavior, with version- or platform-specific limitations noted clearly.</li>
-  </ol>
-
-  <h2>Zero Plagiarism & Originality Commitment</h2>
   <p>
-    iFlexPDF enforces a strict zero-tolerance policy against content copying, scraping, or automated paraphrasing:
+    Before a guide is published or revised, the topic scope is mapped against authoritative documentation from standards bodies and format maintainers to ensure concepts, terminology, and limitations are represented accurately.
+  </p>
+
+  <h2>3. AI-Assisted Content Creation</h2>
+  <p>
+    iFlexPDF uses AI tools as part of its drafting, outlining, and editorial workflow. We disclose this openly rather than attributing articles to fictional human specialists or invented credentials. All published articles are attributed truthfully to the <strong>iFlexPDF Editorial Team</strong>.
+  </p>
+  <p>
+    For full details, see our <a href="/ai-disclosure/">Content Creation &amp; AI Disclosure</a>.
+  </p>
+
+  <h2>4. Source Selection &amp; Fact-Checking</h2>
+  <p>
+    When technical specifications exist, iFlexPDF prioritizes primary standards and official vendor documentation over secondary blogs. Key source categories include:
   </p>
   <ul>
-    <li>All articles are drafted with independent editorial structure, original explanations, custom comparison tables, and purpose-built scenarios.</li>
-    <li>We never copy competitors' articles or duplicate third-party text.</li>
-    <li>Every guide is written to satisfy human search intent comprehensively, providing direct answers without unnecessary introductory filler.</li>
+    <li>International Organization for Standardization (ISO) standards (e.g., ISO 32000, ISO 19005, ISO 14289, ISO 15930, ISO/IEC 29500, ISO/IEC 26300).</li>
+    <li>IETF Request for Comments (RFC) specifications (e.g., RFC 4180, RFC 8259, RFC 9639, RFC 9649).</li>
+    <li>PDF Association technical notes and Adobe Acrobat / PDF SDK documentation.</li>
+    <li>W3C specifications and accessibility guidelines (WCAG, SVG, PNG, WebP).</li>
+    <li>Library of Congress Sustainability of Digital Formats and MDN Web Docs.</li>
   </ul>
-
-  <h2>Commercial Independence & Advertising Disclosure</h2>
   <p>
-    To maintain complete editorial integrity:
+    Claims that cannot be verified against reliable documentation—such as unsubstantiated compression percentages, invented performance benchmarks, or absolute compatibility guarantees—are removed or qualified. Read more in our <a href="/fact-checking-methodology/">Fact-Checking Methodology</a>.
   </p>
-  <ul>
-    <li>We do not accept payment to review software, promote specific commercial PDF conversion tools, or alter our technical conclusions.</li>
-    <li>Any advertisements displayed on the website are clearly separated from editorial content with visible boundaries and labeled as advertisements or sponsorships.</li>
-    <li>We do not publish deceptive download links, fake conversion buttons, or misleading call-to-actions.</li>
-  </ul>
 
-  <h2>Corrections & Revision Tracking</h2>
+  <h2>5. Originality &amp; Copyright Compliance</h2>
   <p>
-    Technical standards evolve over time. When an article is updated to reflect new software capabilities, updated ISO revisions, or user-submitted errata:
+    iFlexPDF writes original educational explanations and comparison tables. We do not copy or scrape third-party articles, reproduce proprietary specifications verbatim, or reuse copyrighted screenshots or illustrations without rights. Primary technical standards are cited and linked directly for readers who wish to consult the official texts.
   </p>
-  <ul>
-    <li>The article's updated date is recorded in the page byline and structured metadata.</li>
-    <li>Substantive technical changes are noted in the revision history.</li>
-    <li>Readers can submit corrections directly to <a href="mailto:editorial@iflexpdf.online" class="text-blue-700 underline">editorial@iflexpdf.online</a>.</li>
-  </ul>
+
+  <h2>6. Updates &amp; Corrections</h2>
+  <p>
+    File formats, browser support, and specifications change over time. When a guide is revised for technical accuracy, clarity, or updated standards (such as PDF 2.0 or new RFCs), its <code>updatedDate</code> is updated in the article header and structured metadata.
+  </p>
+  <p>
+    Readers can report technical errors or outdated details at any time. See our <a href="/corrections-policy/">Corrections Policy</a> or email <a href="mailto:editorial@iflexpdf.online">editorial@iflexpdf.online</a>.
+  </p>
+
+  <h2>7. Advertising &amp; Editorial Independence</h2>
+  <p>
+    We do not accept paid placements, sponsored product reviews, or payments to alter technical conclusions. Any display advertising served on the site is kept visually distinct from editorial content and clearly labeled, and is disabled on institutional policy and contact pages.
+  </p>
 </PageLayout>

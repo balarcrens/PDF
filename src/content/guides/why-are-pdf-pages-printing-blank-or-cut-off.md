@@ -6,7 +6,7 @@ categoryLabel: "Troubleshooting"
 publishedDate: 2026-09-15T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Diagnostics Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF Printing", "Troubleshooting", "Page Boxes", "Fonts"]
 keywords: ["pdf printing blank pages", "pdf margins cut off when printing", "fix pdf not printing text", "pdf print as image", "mediabox cropbox printing"]

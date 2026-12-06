@@ -6,7 +6,7 @@ categoryLabel: "Document Management"
 publishedDate: 2026-08-12T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Information Governance Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["Document Management", "File Naming", "ISO 8601", "Records Governance"]
 keywords: ["document naming conventions", "how to organize pdf files", "iso 8601 file naming", "digital document version control", "records management best practices"]

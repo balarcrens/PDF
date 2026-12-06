@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-02-25T09:00:00Z
 updatedDate: 2026-11-23T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Image Formats Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["TIFF", "Archiving", "File Formats", "Scanning", "Prepress"]
 keywords: ["what is a tiff file", "tagged image file format", "how to open tiff", "tiff vs jpeg", "multi page tiff"]

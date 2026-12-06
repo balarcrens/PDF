@@ -6,7 +6,7 @@ categoryLabel: "Image Formats"
 publishedDate: 2026-05-20T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Image Compression Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["RAW", "Photography", "Demosaicing", "Image Sensors", "DNG"]
 keywords: ["what is a raw image file", "raw vs jpeg", "camera raw format", "bayer filter demosaicing", "dng format"]

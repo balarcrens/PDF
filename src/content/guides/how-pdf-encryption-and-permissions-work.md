@@ -6,7 +6,7 @@ categoryLabel: "Document Security"
 publishedDate: 2026-07-10T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Security Specialist"
+authorRole: "Editorial Publication"
 readingTime: "8 min read"
 tags: ["PDF Security", "AES-256", "ISO 32000", "Encryption"]
 keywords: ["pdf encryption explained", "pdf user vs owner password", "aes-256 pdf security", "pdf permissions lock", "iso 32000 encryption"]

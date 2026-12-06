@@ -4,9 +4,9 @@ description: "Discover how Optical Character Recognition (OCR) converts scanned 
 category: "document-technology"
 categoryLabel: "Document Technology"
 publishedDate: 2026-02-15T09:00:00Z
-updatedDate: 2026-11-22T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Technology Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["OCR", "Document Technology", "PDF Search", "Machine Learning"]
 keywords: ["what is ocr technology in pdf", "optical character recognition pdf", "how ocr works pdf", "searchable pdf text layer", "tesseract ocr"]
@@ -84,7 +84,7 @@ The text is literally rendered as **invisible**, perfectly aligned over the visu
 
 ## Key Factors That Determine OCR Accuracy
 
-While modern neural-network OCR can achieve recognition rates exceeding 99% on pristine printed documents, accuracy drops dramatically under poor conditions:
+While modern neural-network OCR achieves high recognition accuracy on clean, high-contrast printed documents, accuracy drops substantially under poor conditions:
 
 1. **Resolution (DPI):** Scans below 200 DPI lack sufficient pixel data to separate small serif letters (like distinguishing lowercase "e", "c", and "o"). The optimal industry sweet spot is **300 DPI to 400 DPI**.
 2. **Physical Contrast:** Faded ink, yellowed newsprint, or low-contrast paper reduces recognition confidence.

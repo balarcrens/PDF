@@ -67,7 +67,7 @@ const breadcrumbItems = [
   category={displayCategory}
   keywords={allKeywords}
 >
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
     <!-- Breadcrumb Navigation -->
     <Breadcrumbs items={breadcrumbItems} />
 
@@ -80,34 +80,34 @@ const breadcrumbItems = [
         >
           {displayCategory}
         </a>
-        <span class="text-slate-400">&bull;</span>
-        <span class="text-slate-500">{readingTime}</span>
+        <span class="text-slate-400" aria-hidden="true">&bull;</span>
+        <span class="text-slate-600">{readingTime}</span>
       </div>
 
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-navy-950 leading-[1.18] mb-4">
+      <h1 class="text-3xl sm:text-[2.5rem] font-serif font-bold text-navy-950 leading-[1.18] mb-4">
         {title}
       </h1>
 
-      <p class="text-lg sm:text-xl text-slate-600 font-sans leading-relaxed mb-6">
+      <p class="text-base sm:text-lg text-slate-600 font-sans leading-relaxed mb-6">
         {description}
       </p>
 
       <!-- Byline & Verification Meta -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs">
-            {author.slice(0, 2).toUpperCase()}
+          <div class="w-8 h-8 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs" aria-hidden="true">
+            iF
           </div>
           <div>
             <div class="font-bold text-navy-900">{author}</div>
-            <div class="text-[11px] text-slate-500">{authorRole}</div>
+            <div class="text-[11px] text-slate-600">{authorRole}</div>
           </div>
         </div>
 
         <div class="flex flex-col sm:items-end text-xs">
-          <div>Published: <time datetime={publishedDate.toISOString()} class="text-slate-700 font-medium">{formattedPublishDate}</time></div>
+          <div>Published: <time datetime={publishedDate.toISOString()} class="text-slate-800 font-medium">{formattedPublishDate}</time></div>
           {formattedUpdateDate && (
-            <div class="text-[11px] text-slate-400 mt-0.5">
+            <div class="text-[11px] text-slate-600 mt-0.5">
               Updated: <time datetime={updatedDate?.toISOString()}>{formattedUpdateDate}</time>
             </div>
           )}
@@ -122,7 +122,7 @@ const breadcrumbItems = [
     <TableOfContents headings={headings} />
 
     <!-- Article Content Body -->
-    <div class="article-body max-w-none prose prose-slate mt-8">
+    <div class="article-body mt-8">
       <slot />
     </div>
 
@@ -146,18 +146,18 @@ const breadcrumbItems = [
         <h2 id="references-heading" class="text-base font-serif font-bold text-navy-900 mb-3 border-none p-0 m-0">
           References & Technical Standards
         </h2>
-        <p class="text-xs text-slate-500 mb-3">
-          This article is compiled strictly from published specifications, RFCs, and international document standards:
+        <p class="text-xs text-slate-600 mb-3">
+          Sources cited from official specifications, RFCs, standards bodies, and vendor documentation:
         </p>
-        <ul class="space-y-1.5 text-xs text-slate-600 m-0 p-0 list-none">
+        <ul class="space-y-1.5 text-xs text-slate-700 m-0 p-0 list-none">
           {references.map((ref) => (
             <li class="flex items-start gap-2">
-              <span class="text-blue-700 font-bold">&bull;</span>
+              <span class="text-blue-700 font-bold" aria-hidden="true">&bull;</span>
               <a
                 href={ref.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-blue-700 hover:text-navy-900 underline break-all"
+                class="text-blue-700 hover:text-navy-900 underline break-words"
               >
                 {ref.title}
               </a>

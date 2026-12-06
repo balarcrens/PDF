@@ -1,0 +1,38 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Fact-Checking Methodology | iFlexPDF"
+  description="How iFlexPDF verifies technical specifications, MIME types, ISO PDF standards, security behaviors, and file format compatibility."
+  heading="Fact-Checking Methodology"
+  subheading="Our verification workflow and hierarchy of authoritative primary technical references."
+  breadcrumbItems={[{ name: 'Fact-Checking Methodology', url: '/fact-checking-methodology/' }]}
+  lastUpdated="December 2026"
+>
+  <h2>Source Hierarchy</h2>
+  <p>
+    Whenever an official specification or maintainer documentation exists, iFlexPDF treats it as the primary authority rather than relying on third-party blogs or marketing pages. Our reference hierarchy prioritizes:
+  </p>
+  <ol>
+    <li><strong>International &amp; Internet Standards Bodies:</strong> ISO (e.g., <a href="https://www.iso.org/" target="_blank" rel="noopener noreferrer">ISO 32000, ISO 19005, ISO 14289, ISO 15930</a>), <a href="https://www.rfc-editor.org/" target="_blank" rel="noopener noreferrer">IETF RFCs</a> (e.g., RFC 4180, RFC 8259, RFC 9639, RFC 9649), and <a href="https://www.w3.org/WAI/standards-guidelines/" target="_blank" rel="noopener noreferrer">W3C specifications</a>.</li>
+    <li><strong>Standards Consortia &amp; Preservation Authorities:</strong> <a href="https://pdfa.org/" target="_blank" rel="noopener noreferrer">PDF Association</a> technical guides and the <a href="https://www.loc.gov/preservation/digital/formats/" target="_blank" rel="noopener noreferrer">Library of Congress Sustainability of Digital Formats</a>.</li>
+    <li><strong>Format Maintainers &amp; Vendor Documentation:</strong> <a href="https://helpx.adobe.com/acrobat/" target="_blank" rel="noopener noreferrer">Adobe Acrobat documentation</a>, Microsoft Learn Open Specifications, OASIS OpenDocument documentation, and <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>.</li>
+  </ol>
+
+  <h2>Verification Checks Applied to Articles &amp; Directory Entries</h2>
+  <ul>
+    <li><strong>Conditional &amp; Variable Behavior:</strong> Features that depend on creation settings or software—such as PDF font embedding, color management, or viewer rendering—are described conditionally rather than as universal guarantees.</li>
+    <li><strong>Security &amp; Cryptographic Accuracy:</strong> Visual marks (such as graphic signatures, black rectangles, or flattened annotations) are strictly distinguished from cryptographic digital signatures, true content-stream redaction, and AES-256 encryption.</li>
+    <li><strong>Standards &amp; MIME Precision:</strong> File extension entries use complete IANA/registered MIME types where applicable (such as <code>application/pdf</code>, <code>text/csv</code>, <code>audio/flac</code>) and current standard identifiers (such as RFC 9639 for FLAC).</li>
+    <li><strong>No Unverified Benchmarks:</strong> Comparative performance or compression numbers are omitted unless backed by an attributable specification or reproducible documentation; otherwise, differences are explained architecturally.</li>
+  </ul>
+
+  <h2>Handling Uncertainty</h2>
+  <p>
+    If a proprietary behavior or software limitation varies across operating systems or versions, or cannot be verified against reliable documentation, iFlexPDF qualifies the statement explicitly or omits the unsupported claim.
+  </p>
+  <p>
+    If you notice any claim that requires clarification or an updated citation, please report it via our <a href="/corrections-policy/">Corrections Policy</a>.
+  </p>
+</PageLayout>

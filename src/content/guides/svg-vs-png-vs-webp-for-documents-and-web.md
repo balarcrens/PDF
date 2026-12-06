@@ -4,9 +4,9 @@ description: "Compare vector SVG paths, lossless PNG bitmaps, and modern WEBP co
 category: "image-formats"
 categoryLabel: "Image Formats"
 publishedDate: 2026-09-04T09:00:00Z
-updatedDate: 2026-12-01T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Digital Imaging Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["SVG", "PNG", "WEBP", "Image Formats"]
 keywords: ["svg vs png vs webp", "best image format for documents", "vector vs raster graphics", "webp vs png size", "svg in pdf documents"]
@@ -28,7 +28,7 @@ Using the wrong image format slows down websites, bloats PDF attachments, and le
 
 - **SVG (Scalable Vector Graphics):** Stores shapes, curves, gradients, and text as declarative XML math instructions (`<path>`, `<circle>`). You can zoom an SVG to 1,600% or print it on a billboard with **zero blurriness**.
 - **PNG (Portable Network Graphics):** Stores a rectangular grid of pixels using lossless DEFLATE compression. Razor-sharp for UI screenshots, diagrams, and transparent overlays, but pixelates if scaled beyond its native resolution.
-- **WEBP:** A modern RIFF-based raster format supporting both lossy (VP8) and lossless (VP8L) compression plus alpha transparency—typically **25–35% smaller than PNG** and **25–34% smaller than JPEG** at equivalent visual quality.
+- **WEBP:** A modern RIFF-based raster format supporting both lossy (VP8) and lossless (VP8L) compression plus alpha transparency—offering substantially smaller files than PNG and JPEG in Google's WebP evaluations depending on image content and quality settings.
 
 ## Technical Comparison Matrix
 

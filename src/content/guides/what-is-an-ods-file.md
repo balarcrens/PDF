@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-05-05T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Open Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["ODS", "OpenDocument", "LibreOffice", "Spreadsheets", "ISO 26300"]
 keywords: ["what is an ods file", "opendocument spreadsheet", "how to open ods", "ods vs xlsx", "libreoffice calc format"]

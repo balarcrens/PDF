@@ -6,7 +6,7 @@ categoryLabel: "PDF Guides"
 publishedDate: 2026-04-01T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "PDF Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF", "Linearized PDF", "Fast Web View", "Web Performance", "HTTP 206"]
 keywords: ["what is a linearized pdf", "fast web view pdf", "how linearized pdf works", "byte range request pdf", "linearize pdf"]

@@ -51,7 +51,7 @@ export default defineConfig({
         if (path === '/') {
           item.changefreq = 'daily';
           item.priority = 1.0;
-        } else if (path === '/file-extensions/') {
+        } else if (path === '/file-extensions/' || path === '/tools/') {
           item.changefreq = 'weekly';
           item.priority = 0.95;
         } else if (

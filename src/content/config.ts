@@ -18,7 +18,7 @@ const guidesCollection = defineCollection({
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('iFlexPDF Editorial Team'),
-    authorRole: z.string().default('Document Technology Specialist'),
+    authorRole: z.string().default('Editorial Publication'),
     featuredImage: z.string().optional(),
     imageAlt: z.string().optional(),
     readingTime: z.string().default('6 min read'),

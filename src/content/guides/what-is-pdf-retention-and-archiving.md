@@ -4,9 +4,9 @@ description: "A technical guide to digital document governance, legal retention 
 category: "document-management"
 categoryLabel: "Document Management"
 publishedDate: 2026-06-15T09:00:00Z
-updatedDate: 2026-11-25T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Records Management Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["Document Management", "Archiving", "Compliance", "Retention", "Records Management"]
 keywords: ["pdf archiving standards", "document retention policy", "iso 19005 compliance", "records management pdf", "digital preservation"]
@@ -53,10 +53,10 @@ To fulfill these four criteria, the International Organization for Standardizati
 
 ```
 [ ARCHIVAL PRESERVATION CRITERIA UNDER ISO 19005 ]
-├── 100% Embedded Fonts       (Guarantees identical typographic reproduction)
+├── Embedded Fonts            (Supports consistent typographic reproduction)
 ├── Banned Code Execution     (Zero JavaScript, preventing dynamic alteration)
-├── Banned Encryption         (Guarantees passwords are never lost to time)
-├── Standard ICC Profiles     (Guarantees exact physical color reproduction)
+├── Banned Encryption         (Prevents password lockouts over long timeframes)
+├── Standard ICC Profiles     (Supports consistent device-independent color)
 └── Structured XMP Metadata   (Machine-readable cataloging and retention tags)
 ```
 
@@ -101,7 +101,7 @@ Critical corporate and medical records are committed to WORM storage (such as cl
 
 | Feature | Standard Business PDF | Archival PDF/A (ISO 19005) |
 | :--- | :--- | :--- |
-| **Font Inclusion** | May reference system fonts | **100% Mandatory complete or subset embedding** |
+| **Font Inclusion** | May reference system fonts | **Mandatory complete or subset embedding** |
 | **JavaScript Scripts** | Allowed (Can alter data dynamically) | **Strictly prohibited** |
 | **Password Locking** | Supported | **Prohibited** (Files must be permanently readable) |
 | **Color Spaces** | Device-dependent RGB/CMYK allowed | **Mandatory ICC color profile tagging** |

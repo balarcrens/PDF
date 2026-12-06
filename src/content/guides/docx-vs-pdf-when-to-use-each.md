@@ -4,9 +4,9 @@ description: "A technical comparison between Microsoft Word Open XML (.docx) and
 category: "file-formats"
 categoryLabel: "File Formats"
 publishedDate: 2026-08-28T09:00:00Z
-updatedDate: 2026-12-01T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Formats Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["DOCX", "PDF", "OOXML", "ISO 32000"]
 keywords: ["docx vs pdf", "difference between word and pdf", "when to send pdf vs docx", "ooxml vs iso 32000", "reflowable vs fixed layout"]
@@ -18,6 +18,8 @@ references:
     url: "https://www.iso.org/standard/71691.html"
   - title: "ISO 32000-2:2020 — Portable Document Format (PDF 2.0)"
     url: "https://www.iso.org/standard/75839.html"
+  - title: "Adobe Acrobat User Guide — PDF fonts and embedding"
+    url: "https://helpx.adobe.com/acrobat/using/pdf-fonts.html"
 ---
 
 Choosing between sending a **.docx** file and exporting a **.pdf** is one of the most common decisions in office, academic, and legal workflows. Although both are international ISO standards capable of displaying rich text, tables, and embedded images, they were engineered for completely opposite phases of a document's lifecycle: **collaborative authoring** versus **immutable presentation**.
@@ -27,7 +29,7 @@ Choosing between sending a **.docx** file and exporting a **.pdf** is one of the
 The fundamental difference lies in how each format positions content:
 
 - **DOCX (ISO/IEC 29500 — Office Open XML):** A compressed ZIP archive containing semantic XML files (`word/document.xml`, `styles.xml`, media assets). It stores paragraphs, styles, and tables—**not fixed page coordinates**. When opened on a computer with different printer drivers or missing fonts, Word dynamically reflows lines and shifts page breaks.
-- **PDF (ISO 32000):** A self-contained fixed-layout coordinate container. Every character, vector line, and image is anchored to exact `(x, y)` coordinates on a rigid page canvas (`MediaBox`), with fonts embedded directly inside the file.
+- **PDF (ISO 32000):** A fixed-layout coordinate container. Text, vector paths, and raster images are placed at explicit `(x, y)` coordinates on a fixed page canvas (`MediaBox`). Whether fonts are stored inside the file depends on the export settings used when creating the PDF: some PDFs embed full or subsetted font programs, while others only reference font names on the host system.
 
 ## Side-by-Side Technical Comparison
 
@@ -35,11 +37,21 @@ The fundamental difference lies in how each format positions content:
 | :--- | :--- | :--- |
 | **Primary Purpose** | Authoring, drafting, redlining & editing | Distribution, signing, printing & archiving |
 | **Container Architecture** | ZIP package of XML schemas & media | Binary/ASCII object tree + compressed streams |
-| **Layout Stability** | Reflows across OS, Word versions, and printers | Pixel-identical across Windows, macOS, iOS, Linux |
-| **Font Dependency** | Usually relies on system-installed fonts | Embeds font subsets directly in the file |
-| **Change Tracking** | Native Track Changes & inline comments | Annotation layer & formal digital signatures |
-| **Viewer Availability** | Requires Word, LibreOffice, or Docs | Built natively into every modern web browser |
-| **Archival Standard** | Not designed for 50-year preservation | **PDF/A (ISO 19005)** guarantees long-term fidelity |
+| **Layout Stability** | Reflows across OS, Word versions, and printers | Preserves page coordinates and pagination; visual consistency still depends on embedded fonts and viewer rendering |
+| **Font Dependency** | Usually relies on system-installed fonts unless font embedding is enabled in Word | Can embed font subsets directly in the file, depending on PDF export settings |
+| **Change Tracking** | Native Track Changes & inline comments | Annotation layer & cryptographic digital signatures |
+| **Viewer Availability** | Requires Word, LibreOffice, or compatible editor | Widely supported in desktop readers and modern web browsers |
+| **Archival Standard** | Not designed for long-term static preservation | **PDF/A (ISO 19005)** is designed for long-term preservation by requiring self-contained fonts, color profiles, and metadata |
+
+## Layout Preservation vs. Identical Rendering
+
+A common misconception is that every PDF renders identically down to the pixel on every operating system and PDF viewer. While PDF preserves **page geometry and coordinate placement** much more reliably than reflowable `.docx` files, minor rendering differences can still occur across viewers:
+
+- **Unembedded Fonts:** If a PDF was created with "minimum size" or non-embedding export settings, a viewer on another device will substitute a missing typeface, altering line spacing or character appearance.
+- **Anti-Aliasing and Subpixel Hinting:** macOS Preview, Windows Edge, Chrome PDFium, and Adobe Acrobat use different rasterizers and font-hinting engines, which can make text weight look slightly crisper or heavier across screens.
+- **Color Profiles:** Without calibrated ICC profiles (or [PDF/A](/guides/pdf-vs-pdf-a/) / [PDF/X](/guides/what-is-a-pdf-x-file/) output intents), RGB and CMYK colors can shift slightly between displays and printers.
+
+To maximize consistency, enable **font subset embedding** in your PDF export settings and verify the Fonts tab in Document Properties (`Ctrl+D` / `Cmd+D`).
 
 ## When You Should Send a DOCX
 

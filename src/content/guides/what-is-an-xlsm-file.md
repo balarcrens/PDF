@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-04-25T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Data Formats Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["XLSM", "Excel", "VBA", "Macros", "Cybersecurity", "Spreadsheets"]
 keywords: ["what is an xlsm file", "xlsm vs xlsx", "excel macro enabled format", "open xlsm safely", "vbaProject bin"]

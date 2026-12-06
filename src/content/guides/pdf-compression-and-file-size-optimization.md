@@ -6,7 +6,7 @@ categoryLabel: "Document Management"
 publishedDate: 2026-08-02T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Management Specialist"
+authorRole: "Editorial Publication"
 readingTime: "8 min read"
 tags: ["PDF Compression", "Optimization", "DPI", "Document Management"]
 keywords: ["pdf compression explained", "reduce pdf file size without losing quality", "jbig2 vs jpeg pdf", "pdf font subsetting", "optimize pdf dpi"]

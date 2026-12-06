@@ -3,59 +3,58 @@ import PageLayout from '../layouts/PageLayout.astro';
 ---
 
 <PageLayout
-  title="About iFlexPDF | Independent Document Knowledge & Learning Centre"
-  description="Learn about iFlexPDF, our mission to demystify digital documents, file formats, PDF standards, and document workflows."
+  title="About iFlexPDF | Document Knowledge & Learning Centre"
+  description="Learn about iFlexPDF, our educational mission, how our guides are researched and verified against technical standards, and how to contact us."
   heading="About iFlexPDF"
-  subheading="An independent educational publishing initiative demystifying digital documents, open file formats, and document management technology."
+  subheading="An independent digital reference publication explaining PDF standards, file formats, document security, and troubleshooting."
   breadcrumbItems={[{ name: 'About', url: '/about/' }]}
   lastUpdated="December 2026"
 >
-  <h2>Our Mission</h2>
+  <h2>Our Purpose</h2>
   <p>
-    Digital documents are the backbone of modern civilization. From government filings, legal contracts, and corporate financial ledgers to academic research papers and medical records, society relies on file formats like PDF, TIFF, XLSX, and ODT to preserve and transmit human knowledge.
+    Digital documents underpin everyday communication—from contracts, academic papers, and government filings to technical specifications and web graphics. Yet when fonts substitute unexpectedly, a scanned PDF cannot be searched, or an archive fails validation, most online advice stops at surface-level marketing claims.
   </p>
   <p>
-    Yet despite their ubiquity, document technologies are frequently misunderstood. Users struggle with rasterized scans that cannot be searched, missing fonts that distort print layouts, opaque compression algorithms that degrade image clarity, and conflicting PDF standards (such as PDF 1.7, PDF 2.0, PDF/A-1b, and PDF/X).
+    <strong>iFlexPDF (iflexpdf.online)</strong> exists to bridge that gap with clear, neutral, standards-referenced educational guides, a searchable <a href="/file-extensions/">File Extension Directory</a>, and privacy-respecting browser-side utilities.
   </p>
-  <p>
-    <strong>iFlexPDF (iflexpdf.online)</strong> was established to provide an authoritative, neutral, and clear educational resource. Our goal is to explain how digital files operate beneath the user interface—without corporate jargon, vendor bias, or superficial AI summaries.
-  </p>
+
+  <h2>Who iFlexPDF Is For</h2>
+  <ul>
+    <li><strong>Everyday Professionals &amp; Students:</strong> Practical guidance for choosing between formats (such as DOCX vs. PDF or WebP vs. AVIF), reducing file sizes without blurring text, and fixing printing or font errors.</li>
+    <li><strong>Legal, Administrative &amp; Compliance Teams:</strong> Clear explanations of PDF/A archival standards, metadata privacy risks, flattening vs. cryptographic signatures, and true content-stream redaction.</li>
+    <li><strong>Developers &amp; Technical Writers:</strong> Accurate references on ISO 32000 object architecture, MIME types, encoding containers, and PDF/UA accessibility requirements.</li>
+  </ul>
 
   <h2>What We Cover</h2>
   <p>
-    Our learning centre is structured into seven specialized educational tracks:
+    Our documentation is organized into seven core subject tracks plus reference tools:
   </p>
   <ul>
-    <li><strong>PDF Standards & Guides:</strong> Deconstructing ISO 32000 specifications, object streams, font embedding, raster graphics vs vector paths, and document linearization.</li>
-    <li><strong>Open & Proprietary File Formats:</strong> In-depth architectural analysis of ODT, XLSX, CSV, DOCX, and legacy binary office structures.</li>
-    <li><strong>Modern Image Formats:</strong> Technical comparisons of next-generation raster and vector compression, including WEBP, HEIC, AVIF, and multi-page TIFF.</li>
-    <li><strong>Document Technology & OCR:</strong> Optical Character Recognition engines, coordinate mapping, hidden text layer structures, and document indexing pipelines.</li>
-    <li><strong>Document Security & Privacy:</strong> Metadata hygiene, true redaction vs graphical overlays, cryptographic signatures, and PDF permission dictionaries.</li>
-    <li><strong>Document Troubleshooting:</strong> Practical, engineering-grounded solutions for corrupted headers, missing embedded glyphs, rendering mismatches, and search failures.</li>
-    <li><strong>Digital Document Management:</strong> Long-term archival preservation principles, ISO compliance, records management, and lifecycle workflows.</li>
+    <li><strong><a href="/pdf-guides/">PDF Guides &amp; Standards:</a></strong> ISO 32000 fundamentals, page boxes, linearization, PDF/X prepress rules, and form flattening.</li>
+    <li><strong><a href="/file-formats/">File Formats &amp; Data:</a></strong> OOXML and OpenDocument containers (DOCX, ODT, XLSX, XLSB, ODS, ODP) and plain-text data formats like CSV.</li>
+    <li><strong><a href="/image-formats/">Image Formats &amp; Codecs:</a></strong> Raster and vector formats including SVG, PNG, JPEG, GIF, WEBP, AVIF, HEIC, TIFF, PSD, and camera RAW.</li>
+    <li><strong><a href="/document-technology/">Document Technology &amp; Archiving:</a></strong> OCR text layers, PDF/A (ISO 19005) preservation, and PDF/UA (ISO 14289) accessibility.</li>
+    <li><strong><a href="/document-security/">Document Security &amp; Privacy:</a></strong> Encryption dictionaries, permission flags vs. open passwords, XMP metadata scrubbing, and true redaction.</li>
+    <li><strong><a href="/document-troubleshooting/">Document Troubleshooting:</a></strong> Diagnosing unsearchable scans, missing fonts, garbled glyphs ("tofu"), blurry exports, and print failures.</li>
+    <li><strong><a href="/document-management/">Document Management:</a></strong> File naming conventions, retention workflows, and responsible PDF optimization.</li>
   </ul>
 
-  <h2>Our Editorial Principles</h2>
+  <h2>Publisher Identity &amp; Transparency</h2>
   <p>
-    In an era saturated with generic, automated content farms, iFlexPDF operates under strict editorial values:
+    iFlexPDF is an independent online publication published under the <strong>iFlexPDF Editorial Team</strong> banner. We do not invent fictional human authors, fake specialist biographies, or unverified testing credentials.
   </p>
-  <ol>
-    <li><strong>Grounded in Official Standards:</strong> Every claim, specification, and comparison we publish is verified against official reference standards, including the International Organization for Standardization (ISO), W3C recommendations, and RFC technical memorandums.</li>
-    <li><strong>Vendor Independence:</strong> We do not accept sponsored reviews, paid software placements, or biased benchmarking. Our guides evaluate technologies based strictly on architectural merits and user utility.</li>
-    <li><strong>Zero Artificial Filler:</strong> We reject inflated word counts, repetitive phrasing, and generic AI filler. If a technical answer takes three clear paragraphs, we present it in three clear paragraphs with supporting diagrams and tables.</li>
-    <li><strong>Clarity for All Skill Levels:</strong> We bridge the gap between low-level technical documentation and real-world everyday problems, ensuring beginners and professionals alike gain practical comprehension.</li>
-  </ol>
+  <p>
+    To maintain full transparency about how content is researched, drafted, checked, and corrected, please review our dedicated documentation:
+  </p>
+  <ul>
+    <li><a href="/editorial-policy/">Editorial Policy</a> — Our publishing principles, source hierarchy, and independence standards.</li>
+    <li><a href="/ai-disclosure/">Content Creation &amp; AI Disclosure</a> — How AI tools assist our workflow and how technical claims are verified.</li>
+    <li><a href="/fact-checking-methodology/">Fact-Checking Methodology</a> — Primary references used (ISO, IETF RFCs, W3C, Adobe, Library of Congress, MDN).</li>
+    <li><a href="/corrections-policy/">Corrections Policy</a> — How technical errors are reported, verified, and updated.</li>
+  </ul>
 
-  <h2>Editorial Leadership & Authorship</h2>
+  <h2>Contact &amp; Feedback</h2>
   <p>
-    All content published on iFlexPDF is produced, reviewed, and maintained by the <strong>iFlexPDF Editorial Team</strong>—a collective of technical writers, software engineers, and digital document specialists passionate about digital preservation and open documentation.
-  </p>
-  <p>
-    To review our editorial verification process, source citation policies, and corrections procedure, please visit our dedicated <a href="/editorial-policy/">Editorial Policy</a>.
-  </p>
-
-  <h2>Contact & Feedback</h2>
-  <p>
-    We welcome suggestions, technical corrections, and inquiries from document specialists, archivists, and developers. Visit our <a href="/contact/">Contact Page</a> to reach our editorial desk.
+    If you spot a technical inaccuracy, outdated specification, or broken link, please let us know via our <a href="/contact/">Contact Page</a>.
   </p>
 </PageLayout>

@@ -4,9 +4,9 @@ description: "Understand why fonts appear distorted, substituted, or completely 
 category: "document-troubleshooting"
 categoryLabel: "Troubleshooting"
 publishedDate: 2026-03-25T09:00:00Z
-updatedDate: 2026-11-24T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Diagnostics Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["Fonts", "PDF Troubleshooting", "Typography", "Preflight", "Embedding"]
 keywords: ["why are fonts missing in my pdf", "pdf font substitution", "pdf font not embedded", "fix missing fonts in pdf", "font subsetting pdf"]
@@ -56,7 +56,7 @@ Recipient's computer uses the embedded font outlines inside the PDF
                  │
                  ▼
 Viewer renders exact vector curves designed by the typographer
-Result: 100% identical reproduction on every machine worldwide.
+Result: Consistent typographic reproduction across operating systems.
 ```
 
 ### 1. The Referenced Font (Not Embedded)
@@ -65,7 +65,7 @@ When a PDF authoring tool is configured to optimize for minimum file size, it ma
 - If the recipient does not have that exact font, the PDF viewer is forced to guess. It executes **font substitution**, selecting the nearest available system font (often a Multiple Master font like *Adobe Sans MM* or a generic fallback). Because character widths (metrics) rarely match, text overflows its containers.
 
 ### 2. Fully Embedded Fonts
-When a font is fully embedded, the authoring application embeds the complete TrueType (`.ttf`) or OpenType (`.otf`) font file inside the PDF stream. Every single character—from letters and numbers to punctuation marks and accents—is included. This guarantees total device independence, but can add 2 MB to 10 MB per font to the file size.
+When a font is fully embedded, the authoring application embeds the complete TrueType (`.ttf`) or OpenType (`.otf`) font file inside the PDF stream. Every character in the font is included, improving portability across devices, though embedding large font files can noticeably increase PDF size.
 
 ### 3. Embedded Subsets (The Industry Standard)
 To achieve complete device independence without bloating file sizes, ISO 32000 provides **Font Subsetting**:
@@ -102,7 +102,7 @@ You can verify the font embedding status of any PDF in five seconds:
 
 ```
 Fonts Used in this Document:
-├── ArialMT (Embedded Subset)             <-- SAFE: Renders identically everywhere
+├── ArialMT (Embedded Subset)             <-- SAFE: Font glyphs stored inside the PDF
 ├── MinionPro-Regular (Embedded Subset)   <-- SAFE
 └── CustomCorporateSerif                  <-- DANGER: Not embedded; will fail on other PCs!
 ```
@@ -121,4 +121,4 @@ Fonts Used in this Document:
 2. Under the **Advanced** tab, verify that **Subset fonts when percent of characters used is less than 100%** is set to `100%`. This forces InDesign to embed a subset of every font used.
 
 ### Using PDF/A for Long-Term Safety:
-If a document must be archived or legally filed, always export as [PDF/A-1b or PDF/A-2b](/guides/pdf-vs-pdf-a/). ISO 19005 strictly forbids saving a PDF/A file if any font cannot be 100% embedded. If a font has a licensing restriction that blocks embedding, the PDF/A preflight validator will halt and warn you immediately, preventing corrupt documents—and [garbled square/tofu characters](/guides/why-is-pdf-text-showing-as-squares/)—from entering production.
+If a document must be archived or legally filed, always export as [PDF/A-1b or PDF/A-2b](/guides/pdf-vs-pdf-a/). ISO 19005 prohibits saving a PDF/A file if any required font cannot be embedded. If a font has a licensing restriction that blocks embedding, the PDF/A preflight validator will halt and warn you immediately, preventing unembedded font issues—and [garbled square/tofu characters](/guides/why-is-pdf-text-showing-as-squares/)—from entering production.

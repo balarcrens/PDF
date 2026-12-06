@@ -4,9 +4,9 @@ description: "Understand the structural differences between pure scanned PDFs an
 category: "pdf-guides"
 categoryLabel: "PDF Guides"
 publishedDate: 2026-03-20T09:00:00Z
-updatedDate: 2026-11-24T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF Guides", "Scanned PDF", "Searchable PDF", "OCR", "Document Storage"]
 keywords: ["searchable pdf vs scanned pdf", "difference between scanned and searchable pdf", "make scanned pdf searchable", "two layer pdf", "ocr pdf"]
@@ -64,17 +64,16 @@ When a user drags their mouse cursor across a line of text, the PDF reader highl
 | **Copy & Paste to Clipboard** | Impossible (requires manual retyping) | Instant (copies recognized text) |
 | **Enterprise Database Indexing** | Requires manual metadata entry | Automated full-text indexing (Elasticsearch, etc.) |
 | **Accessibility for Visually Impaired** | Completely incompatible with screen readers | Screen readers can read the text layer aloud |
-| **Typical File Size Overhead** | Baseline image size | Minimal increase (+2% to +5% for the text layer) |
+| **Typical File Size Overhead** | Baseline image size | Small text-layer increase (depends on page density) |
 | **Creation Processing Time** | Instant (hardware scan speed) | Requires CPU processing for OCR recognition |
 
 ## File Size Implications: Does Searchability Bloat Files?
 
 A common industry myth is that adding an OCR text layer will double or triple the document's file size.
 
-In reality, **text data is extremely lightweight**:
-- The raster image makes up **95% to 98%** of a PDF's total file size. For example, a 300 DPI color scanned page might weigh 850 KB.
-- The invisible text layer, which consists of plain ASCII/Unicode strings and coordinate bounding boxes compressed with zlib/Flate, typically adds only **15 KB to 35 KB per page**.
-- Therefore, converting a 10-page scanned document from flat image to searchable PDF usually increases file size by less than 5%—a negligible cost for universal searchability.
+In reality, **text data is compact compared to high-resolution page images**:
+- A 300 DPI scanned raster page image typically accounts for the overwhelming majority of a PDF's byte size.
+- The invisible OCR text layer, which consists of compressed Unicode strings and bounding-box coordinates (`FlateDecode`), usually adds only a small fraction of the image's footprint per page—far from doubling the file size.
 
 ## Legal Discovery and Archival Compliance
 

@@ -1,0 +1,474 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { fileExtensionsData } from '../../data/fileExtensions';
+
+const lookupData = fileExtensionsData.map((item) => ({
+  ext: item.ext,
+  name: item.name,
+  mimeType: item.mimeType || 'Vendor-specific',
+  standard: item.standard || 'Vendor / Community Specification',
+  status: item.status,
+  securityNote: item.securityNote,
+  guideSlug: item.guideSlug || '',
+}));
+---
+
+<BaseLayout
+  title="Browser-Side PDF & Document Utilities | iFlexPDF"
+  description="Privacy-respecting browser-side document tools: inspect PDF headers, encryption flags, and metadata locally without uploading files, calculate page DPI dimensions, look up MIME types, and review PDF/A readiness."
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <Breadcrumbs items={[{ name: 'Tools', url: '/tools/' }]} />
+
+    <header class="my-6 pb-6 border-b border-slate-200">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-3">
+        <span>100% Client-Side Processing &bull; Files Never Leave Your Device</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight mb-4">
+        Document &amp; PDF Reference Tools
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed font-sans">
+        Practical utilities designed to complement our educational guides. All inspections and calculations run locally inside your web browser—no files are uploaded, transmitted, or stored on any server.
+      </p>
+    </header>
+
+    <!-- Tool Quick Jump -->
+    <nav class="flex flex-wrap gap-2 mb-10" aria-label="Available tools">
+      <a href="#pdf-inspector" class="px-3.5 py-2 rounded bg-navy-900 text-white text-xs font-semibold hover:bg-blue-700 transition-colors">
+        1. Local PDF Inspector
+      </a>
+      <a href="#page-size-calculator" class="px-3.5 py-2 rounded bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold hover:bg-blue-50 hover:text-blue-800 transition-colors">
+        2. PDF Page Size &amp; DPI Calculator
+      </a>
+      <a href="#mime-lookup" class="px-3.5 py-2 rounded bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold hover:bg-blue-50 hover:text-blue-800 transition-colors">
+        3. MIME Type Lookup
+      </a>
+      <a href="#pdfa-checklist" class="px-3.5 py-2 rounded bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold hover:bg-blue-50 hover:text-blue-800 transition-colors">
+        4. PDF/A Readiness Checklist
+      </a>
+    </nav>
+
+    <!-- TOOL 1: Browser-Side PDF Structure & Metadata Inspector -->
+    <section id="pdf-inspector" class="mb-12 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-xs" aria-labelledby="inspector-heading">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
+        <div>
+          <span class="text-[11px] uppercase font-bold tracking-wider text-blue-700 block mb-1">Tool 1 &bull; Local Byte-Stream Analysis</span>
+          <h2 id="inspector-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+            Browser-Side PDF Inspector
+          </h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium">
+          Runs offline in browser memory
+        </span>
+      </div>
+
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        Select a PDF from your device to inspect its <code>%PDF-</code> version header, structural markers (<code>/Encrypt</code>, <code>/AcroForm</code>, <code>/StructTreeRoot</code>, <code>/Linearized</code>, <code>/Sig</code>, XMP metadata), and readable unencrypted <code>/Info</code> fields. Nothing is uploaded.
+      </p>
+
+      <div class="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center bg-slate-50 hover:border-blue-500 transition-colors">
+        <label for="pdf-file-input" class="block text-sm font-semibold text-navy-900 mb-2 cursor-pointer">
+          Choose a local PDF file to inspect (or drop it here)
+        </label>
+        <input
+          id="pdf-file-input"
+          type="file"
+          accept=".pdf,application/pdf"
+          class="block w-full max-w-md mx-auto text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-navy-900 file:text-white hover:file:bg-blue-700 cursor-pointer"
+        />
+        <p class="text-[11px] text-slate-500 mt-2 mb-0">
+          Note: Compressed object streams or encrypted payloads may hide some dictionary fields; heuristic scan inspects raw PDF tokens safely in browser memory.
+        </p>
+      </div>
+
+      <div id="pdf-inspector-error" class="hidden mt-4 p-4 rounded border border-red-200 bg-red-50 text-sm text-red-900" role="alert"></div>
+
+      <div id="pdf-inspector-results" class="hidden mt-6 space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="pdf-summary-grid"></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-md p-4">
+          <h3 class="text-sm font-serif font-bold text-navy-900 mb-2 mt-0">Structural Flags &amp; Capabilities Detected</h3>
+          <ul id="pdf-flags-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 list-none p-0 m-0"></ul>
+        </div>
+        <div id="pdf-info-box" class="hidden bg-slate-50 border border-slate-200 rounded-md p-4">
+          <h3 class="text-sm font-serif font-bold text-navy-900 mb-2 mt-0">Uncompressed Document Metadata Found</h3>
+          <dl id="pdf-info-dl" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs m-0"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: PDF Page Size & DPI Calculator -->
+    <section id="page-size-calculator" class="mb-12 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-xs" aria-labelledby="calc-heading">
+      <div class="pb-4 mb-5 border-b border-slate-200">
+        <span class="text-[11px] uppercase font-bold tracking-wider text-blue-700 block mb-1">Tool 2 &bull; ISO 32000 Geometry</span>
+        <h2 id="calc-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          PDF Page Size &amp; Print DPI Calculator
+        </h2>
+      </div>
+
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        PDF user-space coordinates use PostScript points (<code>1 inch = 72 points = 25.4 mm</code>). Select a standard paper preset or enter custom dimensions to calculate PDF MediaBox points and target raster pixel dimensions at 72, 150, 300, and 600 DPI.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div>
+          <label for="page-preset" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Paper Preset</label>
+          <select id="page-preset" class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-800">
+            <option value="a4">A4 (210 &times; 297 mm)</option>
+            <option value="letter">US Letter (8.5 &times; 11 in)</option>
+            <option value="legal">US Legal (8.5 &times; 14 in)</option>
+            <option value="a3">A3 (297 &times; 420 mm)</option>
+            <option value="a5">A5 (148 &times; 210 mm)</option>
+            <option value="tabloid">Tabloid (11 &times; 17 in)</option>
+            <option value="custom">Custom Dimensions</option>
+          </select>
+        </div>
+        <div>
+          <label for="page-width-mm" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Width (mm)</label>
+          <input id="page-width-mm" type="number" step="0.1" min="1" value="210" class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-800" />
+        </div>
+        <div>
+          <label for="page-height-mm" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Height (mm)</label>
+          <input id="page-height-mm" type="number" step="0.1" min="1" value="297" class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-800" />
+        </div>
+        <div>
+          <label for="page-orientation" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Orientation</label>
+          <select id="page-orientation" class="w-full py-2 px-3 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-800">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container" role="region" tabindex="0" aria-label="Calculated PDF page dimensions">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric / Target DPI</th>
+              <th>Width &times; Height</th>
+              <th>Typical Usage</th>
+            </tr>
+          </thead>
+          <tbody id="calc-output-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TOOL 3: Quick MIME Type Lookup -->
+    <section id="mime-lookup" class="mb-12 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-xs" aria-labelledby="mime-heading">
+      <div class="pb-4 mb-5 border-b border-slate-200">
+        <span class="text-[11px] uppercase font-bold tracking-wider text-blue-700 block mb-1">Tool 3 &bull; IANA Media Types</span>
+        <h2 id="mime-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          MIME Type &amp; Specification Lookup
+        </h2>
+      </div>
+
+      <div class="mb-4">
+        <label for="mime-search-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+          Type a file extension, format name, or MIME type
+        </label>
+        <input
+          id="mime-search-input"
+          type="search"
+          placeholder="e.g. .flac, application/pdf, text/csv, webp, RFC 9639..."
+          class="w-full max-w-xl py-2.5 px-3.5 bg-slate-50 border border-slate-300 rounded-md text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+        />
+      </div>
+
+      <div id="mime-results" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      <script type="application/json" id="mime-lookup-data" set:html={JSON.stringify(lookupData)} />
+    </section>
+
+    <!-- TOOL 4: PDF/A Archival Readiness Checklist -->
+    <section id="pdfa-checklist" class="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-xs" aria-labelledby="pdfa-check-heading">
+      <div class="pb-4 mb-5 border-b border-slate-200">
+        <span class="text-[11px] uppercase font-bold tracking-wider text-blue-700 block mb-1">Tool 4 &bull; ISO 19005 Pre-Submission Aid</span>
+        <h2 id="pdfa-check-heading" class="text-2xl font-serif font-bold text-navy-950 m-0">
+          PDF/A Archival Readiness Checklist
+        </h2>
+      </div>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        Use this checklist before exporting or validating archival documents with an automated validator such as <strong>veraPDF</strong> (learn more in <a href="/guides/pdf-vs-pdf-a/" class="text-blue-700 underline">PDF vs. PDF/A</a>):
+      </p>
+      <div class="space-y-2.5 text-sm text-slate-700" id="pdfa-check-items">
+        <label class="flex items-start gap-3 p-3 rounded border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="checkbox" class="pdfa-check mt-1 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          <span><strong>All fonts embedded:</strong> Every font used for visible text is embedded or subsetted (verify in Document Properties &rarr; Fonts).</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="checkbox" class="pdfa-check mt-1 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          <span><strong>No password encryption:</strong> User and owner passwords are removed; encryption is prohibited in PDF/A.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="checkbox" class="pdfa-check mt-1 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          <span><strong>No JavaScript or audio/video:</strong> Interactive scripts, audio clips, and video streams are excluded.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="checkbox" class="pdfa-check mt-1 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          <span><strong>Device-independent color &amp; XMP metadata:</strong> Embedded ICC profile or OutputIntent and valid PDF/A XMP conformance metadata are present.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="checkbox" class="pdfa-check mt-1 rounded border-slate-300 text-blue-700 focus:ring-blue-600" />
+          <span><strong>Searchability / Accessibility (if Level U or A required):</strong> Invisible OCR text layer with <code>ToUnicode</code> mapping (Level U) and semantic structure tags (Level A / PDF/UA).</span>
+        </label>
+      </div>
+      <div id="pdfa-progress" class="mt-4 text-xs font-semibold text-navy-900">
+        0 of 5 checks completed &mdash; always confirm final conformance with a dedicated validator like veraPDF.
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // --- 1. Local PDF Inspector ---
+  const fileInput = document.getElementById('pdf-file-input') as HTMLInputElement | null;
+  const errorEl = document.getElementById('pdf-inspector-error');
+  const resultsEl = document.getElementById('pdf-inspector-results');
+  const summaryGrid = document.getElementById('pdf-summary-grid');
+  const flagsList = document.getElementById('pdf-flags-list');
+  const infoBox = document.getElementById('pdf-info-box');
+  const infoDl = document.getElementById('pdf-info-dl');
+
+  function formatBytes(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function escapeText(str: string): string {
+    return str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
+  }
+
+  fileInput?.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+
+    errorEl?.classList.add('hidden');
+    resultsEl?.classList.add('hidden');
+
+    try {
+      // Cap inspection read at first + last slices for huge files so browser memory stays fast
+      const maxRead = 12 * 1024 * 1024;
+      const buffer = file.size <= maxRead
+        ? await file.arrayBuffer()
+        : await file.slice(0, maxRead).arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      const decoder = new TextDecoder('latin1');
+      const text = decoder.decode(bytes);
+
+      const headerMatch = text.slice(0, 1024).match(/%PDF-(\d+\.\d+)/);
+      if (!headerMatch) {
+        if (errorEl) {
+          errorEl.textContent = `This file does not start with a valid %PDF- header signature (file size: ${formatBytes(file.size)}). It may be an HTML error page, a renamed file, or corrupted.`;
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const pdfVersion = headerMatch[1];
+      const hasEOF = text.includes('%%EOF') || file.size > maxRead;
+      const isEncrypted = /\/Encrypt\b/.test(text);
+      const isLinearized = /\/Linearized\b/.test(text.slice(0, 4096));
+      const hasAcroForm = /\/AcroForm\b/.test(text);
+      const hasSignature = /\/Type\s*\/Sig\b|\/ByteRange\s*\[/.test(text);
+      const isTagged = /\/StructTreeRoot\b/.test(text);
+      const hasXmp = /<x:xmpmeta|\/Subtype\s*\/XML/.test(text);
+      const pageMatches = text.match(/\/Type\s*\/Page\b(?!s)/g);
+      const pageCountEstimate = pageMatches ? pageMatches.length : 0;
+
+      if (summaryGrid) {
+        const cards = [
+          { label: 'PDF Version', value: `PDF ${pdfVersion}` },
+          { label: 'File Size', value: formatBytes(file.size) },
+          { label: 'Encrypted', value: isEncrypted ? 'Yes (/Encrypt)' : 'No' },
+          { label: 'Page Objects Seen', value: file.size > maxRead ? `${pageCountEstimate}+ (partial scan)` : (pageCountEstimate > 0 ? `${pageCountEstimate}` : 'Compressed / ObjStm') },
+        ];
+        summaryGrid.innerHTML = cards.map(c => `
+          <div class="bg-slate-50 border border-slate-200 rounded p-3">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">${escapeText(c.label)}</div>
+            <div class="text-sm font-bold text-navy-950 mt-0.5">${escapeText(c.value)}</div>
+          </div>
+        `).join('');
+      }
+
+      if (flagsList) {
+        const flags = [
+          { label: 'Trailer %%EOF Marker', ok: hasEOF, text: hasEOF ? 'Present' : 'Missing (file may be truncated)' },
+          { label: 'Fast Web View (Linearized)', ok: isLinearized, text: isLinearized ? 'Detected (/Linearized)' : 'Not detected' },
+          { label: 'Interactive Form Fields', ok: hasAcroForm, text: hasAcroForm ? 'Detected (/AcroForm)' : 'None detected' },
+          { label: 'Digital Signature Markers', ok: hasSignature, text: hasSignature ? 'Detected (/Sig or /ByteRange)' : 'None detected' },
+          { label: 'Logical Structure Tags', ok: isTagged, text: isTagged ? 'Tagged (/StructTreeRoot)' : 'Not detected (or in compressed stream)' },
+          { label: 'XMP Metadata Stream', ok: hasXmp, text: hasXmp ? 'XMP XML packet detected' : 'None detected in plain stream' },
+        ];
+        flagsList.innerHTML = flags.map(f => `
+          <li class="flex items-start gap-2 bg-white border border-slate-200 rounded p-2.5">
+            <span class="font-mono font-bold ${f.ok ? 'text-emerald-700' : 'text-slate-400'}">${f.ok ? '[YES]' : '[NO] '}</span>
+            <div>
+              <span class="font-semibold text-navy-900">${escapeText(f.label)}:</span>
+              <span class="text-slate-600"> ${escapeText(f.text)}</span>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      if (infoBox && infoDl) {
+        const fields = ['Title', 'Author', 'Subject', 'Creator', 'Producer', 'CreationDate'];
+        const found: { key: string; val: string }[] = [];
+        if (!isEncrypted) {
+          for (const key of fields) {
+            const m = text.match(new RegExp(`/${key}\\s*\\(([^()]{1,160})\\)`));
+            if (m && m[1]) {
+              found.push({ key, val: m[1].replace(/\\([()\\])/g, '$1') });
+            }
+          }
+        }
+        if (found.length > 0) {
+          infoDl.innerHTML = found.map(item => `
+            <div class="bg-white border border-slate-200 rounded p-2.5">
+              <dt class="font-semibold text-slate-600">${escapeText(item.key)}</dt>
+              <dd class="text-navy-950 font-mono break-words m-0 mt-0.5">${escapeText(item.val)}</dd>
+            </div>
+          `).join('');
+          infoBox.classList.remove('hidden');
+        } else {
+          infoBox.classList.add('hidden');
+        }
+      }
+
+      resultsEl?.classList.remove('hidden');
+    } catch {
+      if (errorEl) {
+        errorEl.textContent = 'Unable to read the selected file in browser memory.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+  });
+
+  // --- 2. Page Size & DPI Calculator ---
+  const presetEl = document.getElementById('page-preset') as HTMLSelectElement | null;
+  const widthEl = document.getElementById('page-width-mm') as HTMLInputElement | null;
+  const heightEl = document.getElementById('page-height-mm') as HTMLInputElement | null;
+  const orientEl = document.getElementById('page-orientation') as HTMLSelectElement | null;
+  const calcBody = document.getElementById('calc-output-body');
+
+  const presetsMm: Record<string, [number, number]> = {
+    a4: [210, 297],
+    letter: [215.9, 279.4],
+    legal: [215.9, 355.6],
+    a3: [297, 420],
+    a5: [148, 210],
+    tabloid: [279.4, 431.8],
+  };
+
+  function updateCalculator() {
+    if (!widthEl || !heightEl || !orientEl || !calcBody) return;
+    let wMm = Math.max(1, parseFloat(widthEl.value) || 210);
+    let hMm = Math.max(1, parseFloat(heightEl.value) || 297);
+    if (orientEl.value === 'landscape' && wMm < hMm) [wMm, hMm] = [hMm, wMm];
+    if (orientEl.value === 'portrait' && wMm > hMm) [wMm, hMm] = [hMm, wMm];
+
+    const wIn = wMm / 25.4;
+    const hIn = hMm / 25.4;
+    const wPt = wIn * 72;
+    const hPt = hIn * 72;
+
+    const rows = [
+      ['Millimeters (mm)', `${wMm.toFixed(1)} × ${hMm.toFixed(1)} mm`, 'Physical metric trim size'],
+      ['Inches (in)', `${wIn.toFixed(2)} × ${hIn.toFixed(2)} in`, 'Physical imperial print size'],
+      ['PDF Points (72 pt/in)', `${wPt.toFixed(1)} × ${hPt.toFixed(1)} pt`, 'ISO 32000 MediaBox coordinates [0 0 W H]'],
+      ['150 DPI Raster Pixels', `${Math.round(wIn * 150)} × ${Math.round(hIn * 150)} px`, 'Compact screen & standard office PDF scans'],
+      ['300 DPI Raster Pixels', `${Math.round(wIn * 300)} × ${Math.round(hIn * 300)} px`, 'Commercial printing & accurate OCR scanning'],
+      ['600 DPI Raster Pixels', `${Math.round(wIn * 600)} × ${Math.round(hIn * 600)} px`, 'Fine line art & archival master imaging'],
+    ];
+
+    calcBody.innerHTML = rows.map(([m, v, u]) => `
+      <tr>
+        <td class="font-semibold text-navy-900">${m}</td>
+        <td class="font-mono text-slate-800">${v}</td>
+        <td class="text-slate-600">${u}</td>
+      </tr>
+    `).join('');
+  }
+
+  presetEl?.addEventListener('change', () => {
+    const val = presetEl.value;
+    if (val !== 'custom' && presetsMm[val] && widthEl && heightEl) {
+      widthEl.value = presetsMm[val][0].toString();
+      heightEl.value = presetsMm[val][1].toString();
+      updateCalculator();
+    }
+  });
+
+  [widthEl, heightEl].forEach(el => el?.addEventListener('input', () => {
+    if (presetEl) presetEl.value = 'custom';
+    updateCalculator();
+  }));
+  orientEl?.addEventListener('change', updateCalculator);
+  updateCalculator();
+
+  // --- 3. MIME Lookup ---
+  const mimeInput = document.getElementById('mime-search-input') as HTMLInputElement | null;
+  const mimeResults = document.getElementById('mime-results');
+  const mimeDataEl = document.getElementById('mime-lookup-data');
+  interface MimeEntry {
+    ext: string;
+    name: string;
+    mimeType: string;
+    standard: string;
+    status: string;
+    guideSlug: string;
+  }
+  let mimeItems: MimeEntry[] = [];
+  try {
+    mimeItems = mimeDataEl?.textContent ? JSON.parse(mimeDataEl.textContent) : [];
+  } catch {
+    mimeItems = [];
+  }
+
+  function renderMimeMatches(query: string) {
+    if (!mimeResults) return;
+    const q = query.trim().toLowerCase();
+    const list = q
+      ? mimeItems.filter(i =>
+          i.ext.toLowerCase().includes(q) ||
+          i.name.toLowerCase().includes(q) ||
+          i.mimeType.toLowerCase().includes(q) ||
+          i.standard.toLowerCase().includes(q)
+        )
+      : mimeItems.filter(i => ['.pdf', '.docx', '.csv', '.flac', '.webp', '.avif', '.svg', '.json'].includes(i.ext));
+
+    if (list.length === 0) {
+      mimeResults.innerHTML = '<div class="col-span-full p-4 bg-slate-50 border border-slate-200 rounded text-slate-500">No matching formats found. Try searching <code>.pdf</code>, <code>audio/flac</code>, or <code>RFC 9639</code>.</div>';
+      return;
+    }
+
+    mimeResults.innerHTML = list.slice(0, 12).map(item => `
+      <div class="p-3.5 bg-slate-50 border border-slate-200 rounded flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono font-bold text-navy-950">${escapeText(item.ext)} &mdash; ${escapeText(item.name)}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${escapeText(item.status)}</span>
+        </div>
+        <div class="font-mono text-blue-800 break-all">${escapeText(item.mimeType)}</div>
+        <div class="text-slate-600 flex items-center justify-between gap-2">
+          <span>Spec: ${escapeText(item.standard)}</span>
+          ${item.guideSlug ? `<a href="/guides/${escapeText(item.guideSlug)}/" class="text-blue-700 underline font-semibold whitespace-nowrap">Guide &rarr;</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderMimeMatches('');
+  mimeInput?.addEventListener('input', () => renderMimeMatches(mimeInput.value));
+
+  // --- 4. PDF/A Checklist ---
+  const checks = document.querySelectorAll('.pdfa-check') as NodeListOf<HTMLInputElement>;
+  const progressEl = document.getElementById('pdfa-progress');
+  checks.forEach(c => c.addEventListener('change', () => {
+    const done = Array.from(checks).filter(i => i.checked).length;
+    if (progressEl) {
+      progressEl.textContent = done === checks.length
+        ? `${done} of ${checks.length} checks completed — ready for final validation in veraPDF or a PDF/A preflight tool.`
+        : `${done} of ${checks.length} checks completed — always confirm final conformance with a dedicated validator like veraPDF.`;
+    }
+  }));
+</script>

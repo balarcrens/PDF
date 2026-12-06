@@ -4,9 +4,9 @@ description: "A technical guide to the PDF/X family of standards (ISO 15930), co
 category: "pdf-guides"
 categoryLabel: "PDF Guides"
 publishedDate: 2026-04-05T09:00:00Z
-updatedDate: 2026-11-25T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Prepress & Print Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF/X", "Printing", "ISO 15930", "Prepress", "CMYK", "Color Management"]
 keywords: ["what is a pdf x file", "pdf x standard", "pdf x 1a vs pdf x 4", "pdf for printing", "cmyk pdf"]
@@ -43,11 +43,11 @@ To eliminate these expensive errors, the graphic arts industry and ISO establish
 
 For a PDF file to earn certified PDF/X status, it must satisfy strict physical printing constraints:
 
-### 1. 100% Mandatory Font Embedding
-Every font glyph used in the design must be embedded inside the file. No exceptions.
+### 1. Mandatory Font Embedding
+Every font used for visible text in the design must be embedded inside the file.
 
 ### 2. Standardized Color & Output Intent
-The file must contain an **Output Intent Dictionary** (`/OutputIntent`) specifying the exact printing condition and target press standard (e.g., *FOGRA39*, *FOGRA51*, or *GRACoL 2006*). This guarantees that ink densities and dot gain curves match the physical press calibration.
+The file must contain an **Output Intent Dictionary** (`/OutputIntent`) specifying the exact printing condition and target press standard (e.g., *FOGRA39*, *FOGRA51*, or *GRACoL 2006*). This communicates the intended color reproduction conditions to the print RIP so ink values are interpreted consistently.
 
 ### 3. Explicit Page Geometry (BleedBox & TrimBox)
 A PDF/X file must explicitly define where the final paper will be trimmed:

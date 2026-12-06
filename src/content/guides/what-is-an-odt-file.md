@@ -6,7 +6,7 @@ categoryLabel: "File Formats"
 publishedDate: 2026-03-01T09:00:00Z
 updatedDate: 2026-11-23T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Open Document Standards Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["ODT", "OpenDocument", "LibreOffice", "ISO 26300", "Office Formats"]
 keywords: ["what is an odt file", "opendocument text", "how to open odt", "odt vs docx", "convert odt to pdf"]

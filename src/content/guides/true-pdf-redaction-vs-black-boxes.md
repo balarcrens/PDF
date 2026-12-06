@@ -6,7 +6,7 @@ categoryLabel: "Document Security"
 publishedDate: 2026-07-18T09:00:00Z
 updatedDate: 2026-12-01T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Security Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["Redaction", "Privacy", "PDF Security", "Sanitization"]
 keywords: ["true pdf redaction", "pdf black box data leak", "how to redact pdf safely", "remove hidden text pdf", "pdf sanitization checklist"]

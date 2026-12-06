@@ -6,23 +6,26 @@ interface Props {
 
 const {
   author = 'iFlexPDF Editorial Team',
-  role = 'Document Technology Research Group',
+  role = 'Editorial Publication',
 } = Astro.props;
 ---
 
-<div class="bg-slate-50 border border-slate-200 rounded-md p-5 sm:p-6 my-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-  <div class="w-12 h-12 rounded-full bg-navy-900 text-white flex-shrink-0 flex items-center justify-center font-serif font-bold text-lg">
-    {author.slice(0, 2).toUpperCase()}
+<aside class="bg-slate-50 border border-slate-200 rounded-md p-5 sm:p-6 my-8 flex flex-col sm:flex-row items-start sm:items-center gap-4" aria-label="Publisher attribution">
+  <div class="w-12 h-12 rounded-full bg-navy-900 text-white flex-shrink-0 flex items-center justify-center font-serif font-bold text-lg" aria-hidden="true">
+    iF
   </div>
-  <div class="flex-1">
-    <div class="flex flex-wrap items-center gap-2 mb-1">
+  <div class="flex-1 min-w-0">
+    <div class="flex flex-wrap items-center gap-2 mb-1.5">
       <span class="font-bold text-navy-900 text-base">{author}</span>
-      <span class="text-xs text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded">
+      <span class="text-xs text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
         {role}
       </span>
     </div>
     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
-      The iFlexPDF Editorial Team is dedicated to creating transparent, independently researched educational documentation regarding digital file architectures, open document standards (ISO 32000 / PDF 2.0), image compression, and desktop interoperability. Read our <a href="/editorial-policy/" class="text-blue-700 underline hover:text-navy-900">editorial standards and review workflow</a>.
+      Published by the iFlexPDF Editorial Team. Articles are drafted with AI-assisted research and verified against primary technical specifications (ISO, IETF RFCs, W3C, and vendor documentation). See our
+      <a href="/editorial-policy/" class="text-blue-700 underline hover:text-navy-900">Editorial Policy</a>,
+      <a href="/ai-disclosure/" class="text-blue-700 underline hover:text-navy-900">AI Disclosure</a>, and
+      <a href="/fact-checking-methodology/" class="text-blue-700 underline hover:text-navy-900">Fact-Checking Methodology</a>.
     </p>
   </div>
-</div>
+</aside>

@@ -1,0 +1,35 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Corrections Policy | iFlexPDF"
+  description="How iFlexPDF receives, investigates, and applies technical corrections and specification updates across guides and the file extension directory."
+  heading="Corrections Policy"
+  subheading="Our process for reviewing errata reports, fixing technical inaccuracies, and recording updates."
+  breadcrumbItems={[{ name: 'Corrections Policy', url: '/corrections-policy/' }]}
+  lastUpdated="December 2026"
+>
+  <h2>Commitment to Accuracy</h2>
+  <p>
+    Technical documentation is only useful when it is trustworthy. Despite careful verification against primary standards, errors can occur—and specifications, MIME registrations, and software behaviors continue to evolve. When an error is identified, we prioritize correcting it promptly and transparently.
+  </p>
+
+  <h2>How to Report an Error</h2>
+  <p>
+    If you find a factual mistake, an outdated standard reference, a broken link, or an unclear technical explanation, please email <a href="mailto:editorial@iflexpdf.online">editorial@iflexpdf.online</a> or visit our <a href="/contact/">Contact Page</a>. Helpful reports include:
+  </p>
+  <ul>
+    <li>The page URL where the issue appears.</li>
+    <li>The exact statement, table cell, or directory entry in question.</li>
+    <li>A reference to the relevant primary specification, RFC, or official documentation if available.</li>
+  </ul>
+
+  <h2>How Corrections Are Reviewed and Applied</h2>
+  <ol>
+    <li><strong>Verification:</strong> The reported claim is checked against primary specifications (ISO, IETF, W3C, Library of Congress, MDN, or official vendor documentation).</li>
+    <li><strong>Correction:</strong> Confirmed inaccuracies are corrected directly in the article, directory entry, or comparison table.</li>
+    <li><strong>Date &amp; Metadata Update:</strong> When substantive technical changes are made to a guide, the article's <code>updatedDate</code> timestamp is updated in both the visible page header and structured metadata.</li>
+    <li><strong>Scope Notes:</strong> When a correction involves an important nuance (such as software-dependent behavior or newly superseded specifications), the revised explanation clarifies the boundary conditions so readers are not misled.</li>
+  </ol>
+</PageLayout>

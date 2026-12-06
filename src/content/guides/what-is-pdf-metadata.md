@@ -4,9 +4,9 @@ description: "Learn what hidden metadata lurks inside PDF documents, how Info di
 category: "document-security"
 categoryLabel: "Document Security"
 publishedDate: 2026-03-15T09:00:00Z
-updatedDate: 2026-11-23T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Security Specialist"
+authorRole: "Editorial Publication"
 readingTime: "7 min read"
 tags: ["PDF Metadata", "Document Security", "XMP", "Privacy", "Redaction"]
 keywords: ["what is pdf metadata", "pdf hidden data", "remove metadata from pdf", "xmp metadata pdf", "sanitize pdf"]
@@ -69,7 +69,7 @@ Because modern PDF specifications support both the legacy `Info` dictionary and 
 
 One of the most dangerous errors in document security is confusing a visual mask with true sanitization:
 - **The Black Rectangle Mistake:** A user draws a black rectangular vector shape over an account number or social security number. The underlying text remains completely intact in the content stream. Anyone who copies the text or inspects the PDF's text layer will extract the hidden data immediately.
-- **True Redaction:** Requires permanently destroying the text characters, removing the vector paths from the content stream, and re-rasterizing the underlying visual pixels so no underlying data remains.
+- **True Redaction:** Requires permanently removing the text characters and vector paths intersecting the marked region from the content stream, and overwriting or stripping intersecting raster image pixels so no underlying data remains.
 
 ## How to Inspect and Sanitize PDF Metadata
 

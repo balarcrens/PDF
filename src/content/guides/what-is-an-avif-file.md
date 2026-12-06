@@ -4,9 +4,9 @@ description: "An in-depth analysis of AVIF (AV1 Image File Format), its royalty-
 category: "image-formats"
 categoryLabel: "Image Formats"
 publishedDate: 2026-02-01T09:00:00Z
-updatedDate: 2026-11-21T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Image Compression Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["AVIF", "AV1", "Image Formats", "Open Standards", "HDR"]
 keywords: ["what is an avif file", "avif vs webp", "avif vs jpeg", "how to open avif", "av1 image format"]
@@ -48,17 +48,17 @@ Standard web formats like JPEG are strictly limited to Standard Dynamic Range (S
 ### 3. Directional Filtering (CDEF and Restoration Filters)
 AVIF features constrained directional enhancement filtering (CDEF) and Wiener loop restoration. These filters smooth out compression noise along sharp edges and text borders without blurring fine textures.
 
-## Performance Benchmark: AVIF vs. WEBP vs. JPEG
+## Feature & Efficiency Comparison: AVIF vs. WEBP vs. JPEG
 
-Independent compression benchmarks consistently show that AVIF achieves significant file size savings over prior generations:
+Evaluations using AV1 intra-frame coding demonstrate substantially smaller file sizes than baseline JPEG at comparable perceptual quality, though exact savings depend on image content, resolution, and encoder settings:
 
 | Metric | AVIF | WEBP | JPEG |
 | :--- | :--- | :--- | :--- |
-| **Patent / Royalty Status** | 100% Royalty-Free (AOMedia) | Royalty-Free (Google) | Expired Patents / Open |
+| **Patent / Royalty Status** | Royalty-Free (AOMedia) | Royalty-Free (Google) | Expired Patents / Open |
 | **Max Color Bit Depth** | 12-bit | 8-bit | 8-bit |
 | **HDR Support** | Native | No | No |
 | **Alpha Transparency** | Full (Lossy & Lossless) | Full (Lossy & Lossless) | None |
-| **Compression vs. JPEG** | ~50% smaller | ~30% smaller | Baseline |
+| **Relative Compression Efficiency** | Highest (AV1 intra-frame coding) | High (VP8 / VP8L) | Baseline (1992 DCT) |
 | **Encoding Speed** | Slower (computationally intensive) | Fast | Very fast |
 
 ## Browser Support and Practical Usage

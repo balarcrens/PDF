@@ -4,9 +4,9 @@ description: "A technical breakdown of the HEIC image format, how HEIF container
 category: "image-formats"
 categoryLabel: "Image Formats"
 publishedDate: 2026-01-25T09:00:00Z
-updatedDate: 2026-11-21T10:00:00Z
+updatedDate: 2026-12-06T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Image Compression Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["HEIC", "HEIF", "Apple", "Image Formats", "Smartphones"]
 keywords: ["what is a heic file", "how to open heic", "heic vs jpg", "heic on windows", "high efficiency image format"]
@@ -47,21 +47,21 @@ Standard JPEG technology relies on the Discrete Cosine Transform (DCT) operating
 In contrast, HEIC uses **High Efficiency Video Coding (H.265 / HEVC)** intra-prediction algorithms:
 - **Variable Block Sizes:** Instead of fixed 8x8 blocks, HEVC evaluates coding tree units (CTUs) ranging from 4x4 up to 64x64 pixels. This allows flat areas (such as a clear blue sky) to be compressed as large blocks with virtually zero overhead, while complex textures (such as foliage or text) receive high-granularity sub-blocks.
 - **Advanced Directional Prediction:** The encoder predicts pixel patterns in 35 different angular directions, dramatically reducing redundant data.
-- **16-Bit Color Depth:** While standard JPEG is strictly limited to 8-bit color (256 shades per channel / 16.7 million total colors), HEIC supports up to 16-bit color, preventing color banding in skies and smooth gradients.
+- **Higher Color Bit Depth:** While baseline JPEG is limited to 8-bit color per channel, HEVC-based HEIC commonly supports 10-bit color (and higher bit depths in extended profiles), reducing color banding in skies and smooth gradients.
 
-The result is that **a HEIC photo is approximately 50% smaller than an identical JPEG photo**, allowing users to store twice as many high-resolution photos in the same device storage.
+Because of intra-frame prediction and larger variable block sizes, Apple and MPEG documentation describe HEIF/HEIC as capable of storing images at roughly half the file size of comparable baseline JPEGs—though actual savings vary with scene detail, encoder quality settings, and whether Live Photo video or depth maps are bundled inside the container.
 
 ## HEIC vs. JPEG: Direct Feature Comparison
 
 | Specification | HEIC (HEIF / H.265) | JPEG (JFIF) |
 | :--- | :--- | :--- |
-| **Release Year** | 2017 (Apple integration) | 1992 |
+| **Release Year** | 2017 (Apple iOS 11 adoption; ISO standard 2015) | 1992 |
 | **Underlying Standard** | ISO/IEC 23008-12 | ISO/IEC 10918-1 |
-| **Color Bit Depth** | Up to 16-bit color | 8-bit color |
-| **Typical File Size (12MP)** | 1.5 MB – 2.5 MB | 3.5 MB – 5.5 MB |
+| **Color Bit Depth** | 8-bit, 10-bit (common HDR), and extended profiles | 8-bit color |
+| **Compression Efficiency** | Substantially smaller at comparable perceptual quality | Baseline (larger files for equal detail) |
 | **Multiple Images in One File** | Yes (Bursts, Live Photos) | No |
 | **Stores Depth Maps** | Yes (Portrait metadata) | No |
-| **Universal Compatibility** | Limited to modern OS & devices | Universal across all systems |
+| **Compatibility** | Modern OS & devices (older Windows/tools may require codecs) | Broad support across legacy and modern systems |
 
 ## How to Open HEIC Photos on Windows
 

@@ -6,7 +6,7 @@ categoryLabel: "Troubleshooting"
 publishedDate: 2026-06-10T09:00:00Z
 updatedDate: 2026-11-25T10:00:00Z
 author: "iFlexPDF Editorial Team"
-authorRole: "Document Diagnostics Specialist"
+authorRole: "Editorial Publication"
 readingTime: "6 min read"
 tags: ["PDF Fonts", "Tofu Glyph", "Troubleshooting", "Character Encoding", "ToUnicode"]
 keywords: ["why is pdf text showing as squares", "pdf font boxes instead of letters", "tofu characters in pdf", "notdef glyph pdf", "fix broken pdf text"]

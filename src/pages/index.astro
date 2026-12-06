@@ -77,7 +77,7 @@ const diagnosticQuickLookup = [
 const homepageFaqs = [
   {
     q: 'What is the difference between a standard PDF and a PDF/A file?',
-    a: 'A standard PDF (ISO 32000) can reference external fonts, include JavaScript, or rely on device-dependent color profiles. PDF/A (ISO 19005) is an archival subset that requires all fonts, color profiles, and metadata to be embedded inside the file so it renders identically decades from now.',
+    a: 'A standard PDF (ISO 32000) can reference external system fonts, include JavaScript, or rely on device-dependent color profiles. PDF/A (ISO 19005) is an archival subset that requires fonts, color profiles, and metadata to be embedded inside the file while banning JavaScript and encryption so compliant viewers can reproduce the document consistently over time.',
   },
   {
     q: 'Why can’t I search or select text inside some PDF documents?',
@@ -89,11 +89,11 @@ const homepageFaqs = [
   },
   {
     q: 'Which image format is smaller and better for web performance: WEBP or AVIF?',
-    a: 'AVIF (based on the AV1 video codec) generally achieves 20–30% smaller file sizes than WEBP at equivalent visual quality and supports 10-bit/12-bit HDR color, while WEBP offers near-universal legacy browser support and faster encoding speeds.',
+    a: 'AVIF (based on the AV1 video codec) supports 10-bit and 12-bit HDR color and typically achieves stronger compression on complex photography at the cost of slower encoding, while WEBP offers fast encoding and broad legacy support.',
   },
   {
     q: 'Should I send a resume, contract, or report as DOCX or PDF?',
-    a: 'Send DOCX only when the recipient needs to actively edit or Track Changes. For final resumes, contracts, invoices, and reports, always export to PDF so margins, pagination, and typography remain identical on every computer and phone.',
+    a: 'Send DOCX only when the recipient needs to actively edit or Track Changes. For final resumes, contracts, invoices, and reports, export to PDF with font embedding enabled so margins, pagination, and typography remain consistent across computers and phones.',
   },
   {
     q: 'How can I reduce a large PDF file size without making text blurry?',
@@ -150,29 +150,31 @@ const homepageKeywords = [
   <section class="bg-gradient-to-b from-slate-50 to-[#fdfdfc] border-b border-slate-200 py-12 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-800 text-xs font-semibold mb-4">
-        <span>ISO Standards &bull; {allGuides.length} In-Depth Guides &bull; {totalExtensions} File Extensions</span>
+        <span>Standards-Referenced &bull; {allGuides.length} Educational Guides &bull; {totalExtensions} File Extensions</span>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-serif font-bold text-navy-950 tracking-tight leading-[1.15] mb-4">
-        Authoritative PDF Standards, File Formats &amp; Document Intelligence
+      <h1 class="text-3xl sm:text-[2.75rem] font-serif font-bold text-navy-950 tracking-tight leading-[1.15] mb-4">
+        PDF Standards, File Formats &amp; Document Technology Reference
       </h1>
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
-        Understand how digital files actually work. Explore ISO 32000 PDF internals, AES-256 encryption &amp; redaction, PDF/A archival compliance, OCR text layers, modern image codecs (SVG, WEBP, AVIF, HEIC), and practical troubleshooting.
+        An independent learning centre for professionals, students, developers, and records teams. Learn how PDFs work under ISO 32000, troubleshoot missing fonts or unsearchable scans, compare document and image formats, and verify file types safely.
       </p>
 
       <!-- Prominent Search Bar -->
       <SearchBar />
 
       <!-- Quick topic pills -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-500">
-        <span class="font-medium text-slate-400">Popular lookups:</span>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-600">
+        <span class="font-semibold text-slate-700">Where to start:</span>
         <a href="/file-extensions/" class="text-blue-700 font-semibold underline">File Directory (A-Z)</a>
-        <span>&bull;</span>
+        <span aria-hidden="true">&bull;</span>
+        <a href="/tools/" class="text-emerald-800 font-semibold underline">Browser PDF Tools</a>
+        <span aria-hidden="true">&bull;</span>
         <a href="/guides/pdf-vs-pdf-a/" class="hover:text-blue-700 underline">PDF vs PDF/A</a>
-        <span>&bull;</span>
-        <a href="/guides/true-pdf-redaction-vs-black-boxes/" class="hover:text-blue-700 underline">True PDF Redaction</a>
-        <span>&bull;</span>
+        <span aria-hidden="true">&bull;</span>
+        <a href="/guides/digital-signatures-vs-electronic-signatures/" class="hover:text-blue-700 underline">Digital Signatures</a>
+        <span aria-hidden="true">&bull;</span>
         <a href="/guides/pdf-compression-and-file-size-optimization/" class="hover:text-blue-700 underline">Reduce PDF Size</a>
-        <span>&bull;</span>
+        <span aria-hidden="true">&bull;</span>
         <a href="/guides/why-cant-i-search-text-in-a-pdf/" class="hover:text-blue-700 underline">Fix Unsearchable PDF</a>
       </div>
     </div>
@@ -224,26 +226,49 @@ const homepageKeywords = [
       </div>
     </section>
 
-    <!-- Prominent File Extension Directory Feature Callout -->
-    <section class="my-14 bg-gradient-to-r from-navy-950 to-navy-900 text-white rounded-lg p-6 sm:p-10 shadow-sm">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-3">
+    <!-- Prominent File Extension Directory & Tools Callout -->
+    <section class="my-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-navy-950 text-white rounded-lg p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30 mb-3">
             <span>Reference Database</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white mb-2 border-none p-0">
             A-Z File Extension Directory
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed m-0">
-            Looking up an unknown extension? Explore our comprehensive directory covering {totalExtensions} document, spreadsheet, presentation, image, audio, video, archive, and data formats with documented compatibility and MIME type details.
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed m-0">
+            Look up any of {totalExtensions} document, spreadsheet, presentation, image, audio, video, archive, ebook, and data formats with complete MIME types, official specifications, lifecycle status, and security notes.
           </p>
         </div>
-        <div class="flex-shrink-0">
+        <div>
           <a
             href="/file-extensions/"
             class="inline-flex items-center gap-2 px-5 py-3 rounded bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors shadow-xs"
           >
             <span>Explore {totalExtensions} Extensions</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-emerald-950 text-white rounded-lg p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 mb-3">
+            <span>100% Browser-Side</span>
+          </div>
+          <h2 class="text-2xl font-serif font-bold text-white mb-2 border-none p-0">
+            Local PDF &amp; Format Tools
+          </h2>
+          <p class="text-slate-200 text-sm leading-relaxed m-0">
+            Inspect PDF version headers, encryption, tags, and metadata locally without uploading files, calculate print DPI dimensions, or look up MIME types.
+          </p>
+        </div>
+        <div>
+          <a
+            href="/tools/"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-xs"
+          >
+            <span>Open Browser Tools</span>
             <span>&rarr;</span>
           </a>
         </div>
@@ -572,12 +597,15 @@ const homepageKeywords = [
           Every organization, student, and legal team handles digital documents daily, yet when a font refuses to render, an image bloats a file to 50MB, or a government portal rejects an unstandardized PDF, most users find only surface-level marketing advice.
         </p>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-          <strong>iFlexPDF</strong> bridges this gap. We dissect underlying specifications such as ISO 32000 (PDF), ISO 19005 (PDF/A), ISO 14289 (PDF/UA), and W3C image codecs into accessible, actionable guidance so you can make informed decisions about security, transmission, compression, and archival permanence.
+          <strong>iFlexPDF</strong> breaks down specifications such as ISO 32000 (PDF), ISO 19005 (PDF/A), ISO 14289 (PDF/UA), IETF RFCs, and W3C image standards into clear, verifiable guidance. Articles are drafted with AI assistance and verified against primary specifications.
         </p>
         <div class="flex flex-wrap gap-4 text-xs font-semibold">
           <a href="/file-extensions/" class="text-blue-700 hover:text-navy-950 underline">Search File Extension Directory &rarr;</a>
-          <a href="/about/" class="text-blue-700 hover:text-navy-950 underline">Read Our Complete Story &rarr;</a>
-          <a href="/editorial-policy/" class="text-blue-700 hover:text-navy-950 underline">Our Editorial Standards &rarr;</a>
+          <a href="/tools/" class="text-blue-700 hover:text-navy-950 underline">Browser-Side PDF Tools &rarr;</a>
+          <a href="/about/" class="text-blue-700 hover:text-navy-950 underline">About iFlexPDF &rarr;</a>
+          <a href="/editorial-policy/" class="text-blue-700 hover:text-navy-950 underline">Editorial Policy &rarr;</a>
+          <a href="/ai-disclosure/" class="text-blue-700 hover:text-navy-950 underline">AI &amp; Content Disclosure &rarr;</a>
+          <a href="/fact-checking-methodology/" class="text-blue-700 hover:text-navy-950 underline">Fact-Checking Methodology &rarr;</a>
         </div>
       </div>
     </section>
@@ -589,14 +617,14 @@ const homepageKeywords = [
     archive: {
       badge: '.PDF/A (ISO 19005)',
       sub: 'Recommended Standard: PDF/A-2b or PDF/A-1b',
-      desc: 'Embeds every font, color profile, and metadata tag directly inside the file while banning JavaScript and external dependencies so court records, tax filings, and institutional documents remain readable decades from now.',
+      desc: 'Embeds fonts, color profiles, and metadata directly inside the file while banning JavaScript and encryption so court records, tax filings, and institutional documents remain self-contained for long-term preservation.',
       href: '/guides/pdf-vs-pdf-a/',
       linkText: 'Read PDF vs PDF/A Guide',
     },
     share: {
       badge: '.PDF (ISO 32000-2)',
       sub: 'Recommended: Standard PDF with Embedded Fonts & AES-256 if Confidential',
-      desc: 'Anchors typography, tables, and signatures to exact page coordinates so contracts, resumes, and invoices look identical across Windows, macOS, Android, and iOS—unlike reflowable Word files.',
+      desc: 'Anchors typography, tables, and graphics to fixed page coordinates so contracts, resumes, and invoices preserve pagination across Windows, macOS, Android, and iOS—provided fonts are embedded.',
       href: '/guides/docx-vs-pdf-when-to-use-each/',
       linkText: 'Compare DOCX vs PDF',
     },
@@ -610,21 +638,21 @@ const homepageKeywords = [
     print: {
       badge: '.PDF/X (ISO 15930)',
       sub: 'Recommended Standard: PDF/X-1a or PDF/X-4',
-      desc: 'Enforces CMYK or spot color spaces, full font embedding, and explicit TrimBox/BleedBox boundaries so commercial printing presses reproduce colors and margins accurately.',
+      desc: 'Enforces CMYK or spot color spaces, full font embedding, and explicit TrimBox/BleedBox boundaries so commercial printing presses interpret colors and trim margins consistently.',
       href: '/guides/what-is-a-pdf-x-file/',
       linkText: 'Read PDF/X Prepress Guide',
     },
     webimg: {
       badge: '.SVG / .WEBP / .AVIF',
       sub: 'Recommended: SVG for Logos/Diagrams, WEBP or AVIF for Photos',
-      desc: 'Vector SVG stays infinitely sharp at any zoom for logos and icons, while WEBP and AVIF cut photographic payload sizes by 25–50% compared to legacy PNG and JPEG for faster Core Web Vitals.',
+      desc: 'Vector SVG stays sharp at any zoom for logos and icons, while WEBP and AVIF substantially reduce photographic payload sizes compared to legacy PNG and JPEG for faster Core Web Vitals.',
       href: '/guides/svg-vs-png-vs-webp-for-documents-and-web/',
       linkText: 'Compare SVG vs PNG vs WEBP',
     },
     data: {
       badge: '.XLSX / .XLSB / .CSV',
-      sub: 'Recommended: CSV for Interchange, XLSX for Formulas, XLSB for 100MB+ Models',
-      desc: 'Plain-text RFC 4180 CSV works universally with databases and scripts, XLSX provides transparent Open XML formulas, and binary XLSB opens massive Excel workbooks significantly faster.',
+      sub: 'Recommended: CSV for Interchange, XLSX for Formulas, XLSB for Massive Models',
+      desc: 'Plain-text RFC 4180 CSV works broadly with databases and scripts, XLSX provides transparent Open XML formulas, and binary XLSB reduces XML parsing overhead in large Excel workbooks.',
       href: '/guides/what-is-an-xlsb-file/',
       linkText: 'Read XLSB vs XLSX Guide',
     },

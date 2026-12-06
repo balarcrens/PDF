@@ -17,14 +17,14 @@ const guidesIndex = allGuides
   }));
 
 const {
-  placeholder = `Search ${guidesIndex.length} document guides (e.g. PDF, AES-256, Redaction, WEBP, OCR, Tofu, DPI)...`,
+  placeholder = `Search ${guidesIndex.length} document guides (e.g. PDF, AES-256, Redaction, WEBP, OCR, MIME)...`,
 } = Astro.props;
 ---
 
 <div class="relative w-full max-w-2xl mx-auto my-4">
   <form id="guide-search-form" class="relative" onsubmit="event.preventDefault();">
     <div class="relative">
-      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
@@ -32,10 +32,10 @@ const {
       <input
         type="search"
         id="search-input"
-        class="block w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all shadow-xs"
+        class="block w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all shadow-xs"
         placeholder={placeholder}
         autocomplete="off"
-        aria-label="Search guides"
+        aria-label="Search document guides"
       />
     </div>
   </form>
@@ -46,7 +46,6 @@ const {
     aria-label="Guide search results"
     aria-live="polite"
   >
-    <!-- Results populated dynamically -->
   </div>
   <script type="application/json" id="guides-search-index" set:html={JSON.stringify(guidesIndex)} />
 </div>
@@ -58,6 +57,10 @@ const {
     category: string;
     desc: string;
     terms: string;
+  }
+
+  function escapeHtml(text: string): string {
+    return text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
   }
 
   const input = document.getElementById('search-input') as HTMLInputElement | null;
@@ -90,18 +93,18 @@ const {
       );
 
       if (matches.length === 0) {
-        resultsBox.innerHTML = '<div class="p-4 text-xs text-slate-500 text-center">No matching document guides found. Try searching the <a href="/file-extensions/" class="text-blue-700 underline font-semibold">A-Z File Extension Directory</a>.</div>';
+        resultsBox.innerHTML = '<div class="p-4 text-xs text-slate-600 text-center">No matching document guides found. Try searching the <a href="/file-extensions/" class="text-blue-700 underline font-semibold">A-Z File Extension Directory</a>.</div>';
         resultsBox.classList.remove('hidden');
         return;
       }
 
       resultsBox.innerHTML = matches.slice(0, 12).map((m) => `
-        <a href="/guides/${m.slug}/" class="block p-3 border-b border-slate-100 last:border-b-0 hover:bg-slate-50 transition-colors">
+        <a href="/guides/${escapeHtml(m.slug)}/" class="block p-3 border-b border-slate-100 last:border-b-0 hover:bg-slate-50 transition-colors">
           <div class="flex items-center justify-between text-[11px] text-blue-700 font-semibold mb-0.5">
-            <span>${m.category}</span>
+            <span>${escapeHtml(m.category)}</span>
           </div>
-          <div class="text-sm font-serif font-bold text-navy-900">${m.title}</div>
-          <div class="text-xs text-slate-500 truncate mt-0.5">${m.desc}</div>
+          <div class="text-sm font-serif font-bold text-navy-900">${escapeHtml(m.title)}</div>
+          <div class="text-xs text-slate-600 truncate mt-0.5">${escapeHtml(m.desc)}</div>
         </a>
       `).join('');
       resultsBox.classList.remove('hidden');
