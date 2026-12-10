@@ -20,7 +20,7 @@
 # Custom Error Document
 ErrorDocument 404 /404.html
 
-# Correct MIME Types for AdSense, Sitemaps, and Feeds
+# Correct MIME Types for Sitemaps and Feeds
 <IfModule mod_mime.c>
   AddType text/plain .txt
   AddType application/xml .xml
@@ -28,15 +28,6 @@ ErrorDocument 404 /404.html
   AddType image/svg+xml .svg
   AddType application/manifest+json .webmanifest .json
 </IfModule>
-
-# AdSense ads.txt Configuration
-<Files "ads.txt">
-  <IfModule mod_headers.c>
-    Header set Content-Type "text/plain; charset=utf-8"
-    Header set Access-Control-Allow-Origin "*"
-    Header set Cache-Control "public, max-age=3600"
-  </IfModule>
-</Files>
 
 # Robots.txt Configuration
 <Files "robots.txt">
@@ -81,7 +72,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
   
-  # Data, Feeds, and Ads
+  # Data and Feeds
   ExpiresByType text/plain "access plus 1 hour"
   ExpiresByType application/xml "access plus 1 hour"
   ExpiresByType application/rss+xml "access plus 1 hour"

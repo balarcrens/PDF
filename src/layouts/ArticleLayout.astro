@@ -3,7 +3,6 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import AuthorBio from '../components/AuthorBio.astro';
-import AdPlacement from '../components/AdPlacement.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import type { CollectionEntry } from 'astro:content';
 
@@ -115,9 +114,6 @@ const breadcrumbItems = [
       </div>
     </header>
 
-    <!-- Top Ad Placeholder -->
-    <AdPlacement slotId="article-top" format="horizontal" />
-
     <!-- Table of Contents -->
     <TableOfContents headings={headings} />
 
@@ -169,9 +165,6 @@ const breadcrumbItems = [
 
     <!-- Author Attribution Box -->
     <AuthorBio author={author} role={authorRole} />
-
-    <!-- Bottom Ad Placeholder -->
-    <AdPlacement slotId="article-bottom" format="horizontal" />
 
     <!-- Related Articles -->
     {relatedGuides.length > 0 && (

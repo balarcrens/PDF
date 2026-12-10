@@ -1,6 +1,95 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+
+const SITE_URL = 'https://iflexpdf.online';
+
+const CATEGORY_PATHS = new Set([
+  '/pdf-guides/',
+  '/file-formats/',
+  '/image-formats/',
+  '/document-technology/',
+  '/document-security/',
+  '/document-troubleshooting/',
+  '/document-management/',
+]);
+
+const EDITORIAL_PATHS = new Set([
+  '/about/',
+  '/editorial-policy/',
+  '/ai-disclosure/',
+  '/fact-checking-methodology/',
+  '/corrections-policy/',
+  '/contact/',
+]);
+
+const LEGAL_PATHS = new Set([
+  '/privacy-policy/',
+  '/terms-and-conditions/',
+  '/disclaimer/',
+]);
+
+/**
+ * Reads published guide frontmatter dates so the XML sitemap includes accurate
+ * per-guide and per-category `<lastmod>` timestamps.
+ */
+function loadGuideSitemapMetadata() {
+  const guidesDir = path.resolve(process.cwd(), 'src/content/guides');
+  const guideLastmodByPath = new Map();
+  const categoryLatestTime = new Map();
+  let latestSiteTime = 0;
+
+  if (!fs.existsSync(guidesDir)) {
+    return { guideLastmodByPath, categoryLatestByPath: new Map(), siteLatestDate: undefined };
+  }
+
+  for (const file of fs.readdirSync(guidesDir)) {
+    if (!file.endsWith('.md')) continue;
+
+    const raw = fs.readFileSync(path.join(guidesDir, file), 'utf8');
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) continue;
+
+    const fm = fmMatch[1];
+    if (/^draft:\s*true\s*$/m.test(fm)) continue;
+
+    const categoryMatch = fm.match(/^category:\s*['"]?([a-z0-9-]+)['"]?\s*$/m);
+    const updatedMatch = fm.match(/^updatedDate:\s*['"]?([^\r\n'"]+)['"]?\s*$/m);
+    const publishedMatch = fm.match(/^publishedDate:\s*['"]?([^\r\n'"]+)['"]?\s*$/m);
+
+    const rawDate = updatedMatch?.[1] || publishedMatch?.[1];
+    if (!rawDate) continue;
+
+    const parsedDate = new Date(rawDate);
+    if (Number.isNaN(parsedDate.getTime())) continue;
+
+    const iso = parsedDate.toISOString();
+    const time = parsedDate.getTime();
+    const slug = file.replace(/\.md$/, '');
+
+    guideLastmodByPath.set(`/guides/${slug}/`, iso);
+
+    if (categoryMatch?.[1]) {
+      const catPath = `/${categoryMatch[1]}/`;
+      const prev = categoryLatestTime.get(catPath) ?? 0;
+      if (time > prev) categoryLatestTime.set(catPath, time);
+    }
+
+    if (time > latestSiteTime) latestSiteTime = time;
+  }
+
+  const categoryLatestByPath = new Map();
+  for (const [catPath, time] of categoryLatestTime.entries()) {
+    categoryLatestByPath.set(catPath, new Date(time).toISOString());
+  }
+
+  const siteLatestDate = latestSiteTime > 0 ? new Date(latestSiteTime).toISOString() : undefined;
+  return { guideLastmodByPath, categoryLatestByPath, siteLatestDate };
+}
+
+const { guideLastmodByPath, categoryLatestByPath, siteLatestDate } = loadGuideSitemapMetadata();
 
 /**
  * Rehype plugin that wraps every Markdown <table> in a scrollable
@@ -34,8 +123,11 @@ function rehypeResponsiveTables() {
 }
 
 export default defineConfig({
-  site: 'https://iflexpdf.online',
+  site: SITE_URL,
   trailingSlash: 'always',
+  build: {
+    format: 'directory',
+  },
   markdown: {
     rehypePlugins: [rehypeResponsiveTables],
   },
@@ -44,39 +136,50 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return (
+          pathname !== '/404/' &&
+          pathname !== '/404.html' &&
+          pathname !== '/500/' &&
+          pathname !== '/500.html'
+        );
+      },
       serialize(item) {
-        const path = new URL(item.url).pathname;
+        const pathname = new URL(item.url).pathname;
 
-        if (path === '/') {
-          item.changefreq = 'daily';
-          item.priority = 1.0;
-        } else if (path === '/file-extensions/' || path === '/tools/') {
+        if (pathname === '/') {
           item.changefreq = 'weekly';
-          item.priority = 0.95;
-        } else if (
-          [
-            '/pdf-guides/',
-            '/file-formats/',
-            '/image-formats/',
-            '/document-technology/',
-            '/document-security/',
-            '/document-troubleshooting/',
-            '/document-management/',
-          ].includes(path)
-        ) {
+          item.priority = 1.0;
+          if (siteLatestDate) item.lastmod = siteLatestDate;
+        } else if (pathname === '/file-extensions/' || pathname === '/tools/') {
           item.changefreq = 'weekly';
           item.priority = 0.9;
-        } else if (path.startsWith('/guides/')) {
+        } else if (CATEGORY_PATHS.has(pathname)) {
+          item.changefreq = 'weekly';
+          item.priority = 0.9;
+          const catDate = categoryLatestByPath.get(pathname);
+          if (catDate) item.lastmod = catDate;
+        } else if (pathname.startsWith('/guides/')) {
           item.changefreq = 'monthly';
-          item.priority = 0.85;
-        } else if (['/privacy-policy/', '/terms-and-conditions/', '/disclaimer/'].includes(path)) {
+          item.priority = 0.8;
+          const guideDate = guideLastmodByPath.get(pathname);
+          if (guideDate) item.lastmod = guideDate;
+        } else if (EDITORIAL_PATHS.has(pathname)) {
+          item.changefreq = 'monthly';
+          item.priority = 0.5;
+        } else if (pathname === '/sitemap/') {
+          item.changefreq = 'weekly';
+          item.priority = 0.4;
+          if (siteLatestDate) item.lastmod = siteLatestDate;
+        } else if (LEGAL_PATHS.has(pathname)) {
           item.changefreq = 'yearly';
           item.priority = 0.3;
         } else {
           item.changefreq = 'monthly';
           item.priority = 0.5;
         }
+
         return item;
       },
     }),

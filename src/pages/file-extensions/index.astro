@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import AdPlacement from '../../components/AdPlacement.astro';
 import { fileExtensionsData } from '../../data/fileExtensions';
 
 const letters = Array.from(new Set(
@@ -139,8 +138,6 @@ function statusBadgeClass(status: 'Active' | 'Legacy' | 'Specialized') {
         Need to inspect a file header or look up MIME types? Try our <a href="/tools/" class="text-blue-700 underline font-semibold">Browser-Side Tools</a>.
       </div>
     </div>
-
-    <AdPlacement slotId="directory-top" format="horizontal" />
 
     <!-- File Extension Grid -->
     <div

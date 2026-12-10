@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SearchBar from '../components/SearchBar.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import AdPlacement from '../components/AdPlacement.astro';
 import { getCollection } from 'astro:content';
 import { fileExtensionsData } from '../data/fileExtensions';
 
@@ -439,9 +438,6 @@ const homepageKeywords = [
         </table>
       </div>
     </section>
-
-    <!-- Ad Placement Unit (renders only when numeric AdSense slot is set; Auto Ads active in head) -->
-    <AdPlacement format="horizontal" />
 
     <!-- Browse By Category Section -->
     <section class="my-14" aria-labelledby="categories-heading">

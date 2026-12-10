@@ -1,8 +1,7 @@
 # Sitemaps: Rewrite /sitemap.xml to /sitemap-index.xml (200 OK)
 /sitemap.xml    /sitemap-index.xml    200
 
-# AdSense and Search Console files
-/ads.txt        /ads.txt              200
+# Search Console files
 /robots.txt     /robots.txt           200
 
 # Custom 404 error page for static hosting

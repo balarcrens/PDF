@@ -1,15 +1,17 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { getCollection } from 'astro:content';
+import { fileExtensionsData } from '../data/fileExtensions';
 
 const guides = await getCollection('guides', ({ data }) => !data.draft);
+const totalExtensions = fileExtensionsData.length;
 
 // Sort alphabetically
 const sortedGuides = guides.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const mainPages = [
   { title: 'Homepage', url: '/', desc: 'Document Knowledge & Learning Centre home.' },
-  { title: 'File Extension Directory (A-Z)', url: '/file-extensions/', desc: 'Searchable index of 62 file extensions with full MIME types and security notes.' },
+  { title: 'File Extension Directory (A-Z)', url: '/file-extensions/', desc: `Searchable index of ${totalExtensions} file extensions with full MIME types and security notes.` },
   { title: 'Browser-Side PDF & Format Tools', url: '/tools/', desc: 'Local PDF inspector, page DPI calculator, MIME lookup, and PDF/A checklist.' },
   { title: 'About iFlexPDF', url: '/about/', desc: 'Our mission, publisher identity, and editorial principles.' },
   { title: 'Editorial Policy', url: '/editorial-policy/', desc: 'Publishing principles, source selection, updates, and independence.' },
@@ -17,7 +19,7 @@ const mainPages = [
   { title: 'Fact-Checking Methodology', url: '/fact-checking-methodology/', desc: 'Primary source hierarchy (ISO, IETF RFCs, W3C, Adobe, LoC, MDN).' },
   { title: 'Corrections Policy', url: '/corrections-policy/', desc: 'How errata reports are reviewed, corrected, and timestamped.' },
   { title: 'Contact Us', url: '/contact/', desc: 'Editorial inquiries, errata reporting, and publisher correspondence.' },
-  { title: 'Privacy Policy', url: '/privacy-policy/', desc: 'Data privacy, local tools, analytics, and advertising cookie disclosure.' },
+  { title: 'Privacy Policy', url: '/privacy-policy/', desc: 'Data privacy, local browser-side tools, technical logs, and analytics disclosure.' },
   { title: 'Terms and Conditions', url: '/terms-and-conditions/', desc: 'Educational terms of use and trademark attributions.' },
   { title: 'Disclaimer', url: '/disclaimer/', desc: 'Technical troubleshooting liability and public sector notices.' },
   { title: 'HTML Sitemap', url: '/sitemap/', desc: 'This complete directory of all pages and guides.' },
@@ -41,7 +43,6 @@ const categories = [
   subheading="Complete index of all educational guides, file extension reference pages, and institutional policies on iFlexPDF."
   breadcrumbItems={[{ name: 'Sitemap', url: '/sitemap/' }]}
   lastUpdated="December 2026"
-  disableAds={true}
 >
   <h2>Core Institutional & Reference Pages</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4 not-prose">
